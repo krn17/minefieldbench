@@ -34,9 +34,9 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://krn17.github.io/minefieldbench/"
+Homepage = "https://security.domainfa.com/minefieldbench"
 Repository = "https://github.com/krn17/minefieldbench"
-Documentation = "https://krn17.github.io/minefieldbench/"
+Documentation = "https://security.domainfa.com/minefieldbench"
 SecurityPractice = "https://security.domainfa.com/"
 Organization = "https://domainfa.com"
 

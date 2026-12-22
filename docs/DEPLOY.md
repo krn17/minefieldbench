@@ -2,12 +2,11 @@
 
 MinefieldBench requires **zero GPU** to host — both the static explorer (`docs/index.html`) and the live `labyrinth_sdk/` HTTP sandbox run on pure CPU with `< 20 MB` RAM (`14.77 KB` net heap across 100,000 Sybils).
 
-## Option 1: Live Static Showcase (`$0/mo` — Live on GitHub Pages + Optional Custom Subdomain)
+## Option 1: Host Directly Under `https://security.domainfa.com/minefieldbench` (`$0/mo`, Zero GPU)
 
-`docs/` is live on **GitHub Pages** at `https://krn17.github.io/minefieldbench/`. To bind a custom DomainFA subdomain (without touching the existing `https://security.domainfa.com/` practice site):
+`docs/` is 100% self-contained with relative `assets/` paths and strict CSP `script-src 'self'` compliance (matching `security.domainfa.com`'s live `Content-Security-Policy` header):
 
-- **Dedicated Subdomain (`minefieldbench.domainfa.com`):** Add a Cloudflare DNS `CNAME` record `minefieldbench` → `krn17.github.io` and set Custom Domain = `minefieldbench.domainfa.com` in GitHub Repo Settings → Pages.
-- **Or Mount Under `security.domainfa.com/minefieldbench`:** Serve the static `docs/` directory at `/minefieldbench` on your existing `security.domainfa.com` origin (zero backend/GPU needed).
+- **Subpath Mount:** Copy `docs/` into the `security.domainfa.com` static webroot as `minefieldbench/` so `https://security.domainfa.com/minefieldbench` serves `index.html` and `assets/*` directly from your primary security domain (keeping `https://github.com/krn17/minefieldbench` strictly for MIT code, tasks, receipts, and `amd64` CI).
 
 Includes the interactive browser-side Labyrinth Prime simulator, blinded failure trace explorer, and all 3 receipt-driven SVG charts with zero backend attack surface.
 

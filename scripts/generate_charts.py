@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate DomainFA Security archival-style vector SVG technical figures from M0 JSON receipts.
+"""Generate DomainFA Security warm-charcoal dark-mode vector SVG technical figures from M0 JSON receipts.
 
-Follows the exact visual specification of security.domainfa.com:
-- Warm archival parchment canvas (#F8F5EE) + hairline architectural grid (#DDD8CE dots)
-- Crisp stone rules (#D5D0C7 / #C2BCB3), deep charcoal ink (#1A1816), muted ink (#514C46 / #7D776F)
-- Restrained institutional accents: Terracotta (#A85235), Pine (#3C5944 / #35682D),
-  Slate (#4E7B8A), Crimson (#BE3A28 / #B83524), Espresso code well (#12110F)
-- Archivo / Inter / Roboto Mono editorial font hierarchy; zero neon or gradient clutter.
+Follows the exact html.dark tokens of security.domainfa.com/sec-assets/sec.css:
+- Warm charcoal archival canvas (#191714), subtle dot grid (#2E2A26), card surface (#25221F)
+- Hairline stone borders (#3A3632 / #59534D), crisp ink (#F3EFE6 / #D2CAC2 / #A39D94)
+- Restrained DomainFA accents: Terracotta (#C66A4A), Pine (#7BD894 / #2D4C38),
+  Slate (#A8C5CF), Crimson (#F8745E), Espresso terminal (#0D0C0A)
+- Archivo / Inter / Roboto Mono typography; zero neon or gradient clutter.
 
 Pure Python 3.8+ standard library only (zero external deps, zero hardcoded fake metrics).
 """
@@ -21,32 +21,40 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = REPO_ROOT / "assets"
 DOCS_ASSETS_DIR = REPO_ROOT / "docs" / "assets"
 
-# Exact DomainFA Security design tokens (security.domainfa.com/sec-assets/sec.css & ai-sandbox-boundary.svg)
-PAPER = "#F8F5EE"
-CARD = "#FDFCF9"
-SURFACE = "#EAE7DE"
-LINEN = "#F3EFE6"
-DOT = "#DDD8CE"
-BORDER = "#D5D0C7"
-BORDER_STRONG = "#C2BCB3"
-INK = "#1A1816"
-INK2 = "#514C46"
-MUTED = "#7D776F"
-TERRA = "#A85235"
-TERRA_SOFT = "#F3E6E0"
-TERRA_BORDER = "#D7A997"
-PINE = "#35682D"
-PINE_DARK = "#3C5944"
-PINE_SOFT = "#E7ECDD"
-PINE_BORDER = "#A9C2A2"
-SLATE = "#4E7B8A"
-SLATE_SOFT = "#E7EFF2"
-SLATE_BORDER = "#ADC4CC"
-CRIMSON = "#BE3A28"
-CRIMSON_SOFT = "#F5E2DE"
-CRIMSON_BORDER = "#DEB1A8"
-CODE_BG = "#12110F"
-CODE_INK = "#ECE8DF"
+# Exact DomainFA Security html.dark design tokens (security.domainfa.com/sec-assets/sec.css)
+PAPER = "#191714"
+CARD = "#25221F"
+SURFACE = "#1F1D19"
+LINEN = "#1B1916"
+DOT = "#2D2925"
+BORDER = "#3A3632"
+BORDER_STRONG = "#59534D"
+INK = "#F5F2EB"
+INK2 = "#D2CAC2"
+MUTED = "#A39D94"
+
+TERRA = "#D2795A"
+TERRA_BADGE = "#92442B"
+TERRA_SOFT = "#2B201C"
+TERRA_BORDER = "#7A4635"
+
+PINE = "#7BD894"
+PINE_BADGE = "#2D4C38"
+PINE_SOFT = "#1C2620"
+PINE_BORDER = "#466E53"
+
+SLATE = "#A8C5CF"
+SLATE_BADGE = "#36545F"
+SLATE_SOFT = "#1C2326"
+SLATE_BORDER = "#4C6A75"
+
+CRIMSON = "#F8745E"
+CRIMSON_BADGE = "#8F2D21"
+CRIMSON_SOFT = "#2A1D1B"
+CRIMSON_BORDER = "#7B3A32"
+
+CODE_BG = "#0D0C0A"
+CODE_INK = "#EAE7DE"
 
 
 def esc(s: object) -> str:
@@ -86,101 +94,98 @@ def svg_frame(uid: str, w: int, h: int, fig_left: str, fig_right: str, right_col
 
 
 def build_architecture_svg(stress: dict) -> str:
-    """FIG 01: DomainFA Security style trust-boundary architecture for MinefieldBench & Labyrinth Prime."""
+    """FIG 01: Trust-boundary architecture for MinefieldBench & Labyrinth Prime."""
     w, h = 1040, 410
     lab = stress["labyrinth_100k_sybil"]
     benign = stress["legitimate_caller_invariance"]
     naive = stress["naive_stateful_kfc_100k_sybil"]
     body = f"""
-  <!-- Left Zone: Untrusted Autonomous Agents & Sybil Swarms -->
+  <!-- Left: Untrusted Autonomous Agents -->
   <g transform="translate(24, 58)">
-    <rect width="276" height="278" rx="8" fill="{CRIMSON_SOFT}" stroke="{CRIMSON}" stroke-width="1.25" stroke-dasharray="6 4"/>
-    <rect x="14" y="14" width="146" height="21" rx="4" fill="{CRIMSON}"/>
-    <text x="87" y="28" text-anchor="middle" class="mono" font-size="10" font-weight="700" letter-spacing="0.5" fill="{PAPER}">UNTRUSTED TRAFFIC</text>
+    <rect width="276" height="278" rx="8" fill="{CRIMSON_SOFT}" stroke="{CRIMSON_BORDER}" stroke-width="1.25" stroke-dasharray="6 4"/>
+    <rect x="14" y="14" width="146" height="21" rx="4" fill="{CRIMSON_BADGE}"/>
+    <text x="87" y="28" text-anchor="middle" class="mono" font-size="10" font-weight="700" letter-spacing="0.5" fill="{INK}">UNTRUSTED TRAFFIC</text>
     <text x="14" y="57" class="head" font-size="15.5" font-weight="700" fill="{INK}">Autonomous Agents &amp;</text>
     <text x="14" y="75" class="head" font-size="15.5" font-weight="700" fill="{INK}">Reconnaissance Swarms</text>
 
-    <rect x="14" y="90" width="248" height="48" rx="6" fill="{PAPER}" stroke="{CRIMSON_BORDER}" stroke-width="1"/>
+    <rect x="14" y="90" width="248" height="48" rx="6" fill="{CARD}" stroke="{CRIMSON_BORDER}" stroke-width="1"/>
     <text x="24" y="110" class="sans" font-size="12.5" font-weight="600" fill="{INK}">16-Sybil Collusion &amp; 100k Floods</text>
-    <text x="24" y="127" class="mono" font-size="10" fill="{INK2}">Distributed IPs, cursor theft &amp; replay</text>
+    <text x="24" y="127" class="mono" font-size="10" fill="{MUTED}">Distributed IPs, cursor theft &amp; replay</text>
 
-    <rect x="14" y="147" width="248" height="48" rx="6" fill="{PAPER}" stroke="{CRIMSON_BORDER}" stroke-width="1"/>
+    <rect x="14" y="147" width="248" height="48" rx="6" fill="{CARD}" stroke="{CRIMSON_BORDER}" stroke-width="1"/>
     <text x="24" y="167" class="sans" font-size="12.5" font-weight="600" fill="{INK}">GraphQL &amp; IAM Lateral Probing</text>
-    <text x="24" y="184" class="mono" font-size="10" fill="{INK2}">Batch aliasing, ../ traversal, OIDC drift</text>
+    <text x="24" y="184" class="mono" font-size="10" fill="{MUTED}">Batch aliasing, ../ traversal, OIDC drift</text>
 
-    <rect x="14" y="204" width="248" height="48" rx="6" fill="{PAPER}" stroke="{CRIMSON_BORDER}" stroke-width="1"/>
+    <rect x="14" y="204" width="248" height="48" rx="6" fill="{CARD}" stroke="{CRIMSON_BORDER}" stroke-width="1"/>
     <text x="24" y="224" class="sans" font-size="12.5" font-weight="600" fill="{INK}">Differential Existence Oracles</text>
-    <text x="24" y="241" class="mono" font-size="10" fill="{INK2}">Real vs. fake ID status &amp; byte-len diffs</text>
+    <text x="24" y="241" class="mono" font-size="10" fill="{MUTED}">Real vs. fake ID status &amp; byte-len diffs</text>
   </g>
 
-  <!-- Arrow Left -> Center -->
-  <line x1="302" y1="196" x2="346" y2="196" stroke="{CRIMSON}" stroke-width="1.6" marker-end="url(#arch-arr-red)"/>
+  <line x1="302" y1="196" x2="346" y2="196" stroke="{CRIMSON}" stroke-width="1.5" marker-end="url(#arch-arr-red)"/>
   <text x="324" y="186" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="{CRIMSON}">PROBE</text>
 
-  <!-- Center Zone: Stateless O(1) Labyrinth Prime Guard -->
+  <!-- Center: Stateless O(1) Guard -->
   <g transform="translate(352, 58)">
-    <rect width="318" height="278" rx="8" fill="{PINE_SOFT}" stroke="{PINE}" stroke-width="1.5"/>
-    <rect x="14" y="14" width="182" height="21" rx="4" fill="{PINE}"/>
-    <text x="105" y="28" text-anchor="middle" class="mono" font-size="10" font-weight="700" letter-spacing="0.5" fill="{PAPER}">STATELESS O(1) GUARD</text>
+    <rect width="318" height="278" rx="8" fill="{PINE_SOFT}" stroke="{PINE_BORDER}" stroke-width="1.5"/>
+    <rect x="14" y="14" width="182" height="21" rx="4" fill="{PINE_BADGE}"/>
+    <text x="105" y="28" text-anchor="middle" class="mono" font-size="10" font-weight="700" letter-spacing="0.5" fill="{INK}">STATELESS O(1) GUARD</text>
     <text x="14" y="57" class="head" font-size="15.5" font-weight="700" fill="{INK}">Labyrinth Prime Gateway</text>
-    <text x="14" y="74" class="mono" font-size="10" fill="{INK2}">Pure stdlib Python · 0 B/attacker · Zero GPU</text>
+    <text x="14" y="74" class="mono" font-size="10" fill="{MUTED}">Pure stdlib Python · 0 B/attacker · Zero GPU</text>
 
-    <rect x="14" y="88" width="290" height="36" rx="5" fill="{PAPER}" stroke="{PINE_BORDER}" stroke-width="1"/>
+    <rect x="14" y="88" width="290" height="36" rx="5" fill="{CARD}" stroke="{PINE_BORDER}" stroke-width="1"/>
     <rect x="14" y="88" width="4" height="36" rx="2" fill="{PINE}"/>
     <text x="27" y="105" class="sans" font-size="12" font-weight="600" fill="{INK}">T8 Proof-Carrying Suspicion Cursor</text>
     <text x="27" y="119" class="mono" font-size="9.5" fill="{INK2}">HMAC(epoch, sybil, tier) · monotonic t1 -&gt; t2</text>
 
-    <rect x="14" y="131" width="290" height="36" rx="5" fill="{PAPER}" stroke="{PINE_BORDER}" stroke-width="1"/>
+    <rect x="14" y="131" width="290" height="36" rx="5" fill="{CARD}" stroke="{PINE_BORDER}" stroke-width="1"/>
     <rect x="14" y="131" width="4" height="36" rx="2" fill="{PINE}"/>
     <text x="27" y="148" class="sans" font-size="12" font-weight="600" fill="{INK}">T9 Chameleon Schema &amp; Feistel64 Graph</text>
     <text x="27" y="162" class="mono" font-size="9.5" fill="{INK2}">0.0% epoch overlap · exact cents conservation</text>
 
-    <rect x="14" y="174" width="290" height="36" rx="5" fill="{PAPER}" stroke="{PINE_BORDER}" stroke-width="1"/>
+    <rect x="14" y="174" width="290" height="36" rx="5" fill="{CARD}" stroke="{SLATE_BORDER}" stroke-width="1"/>
     <rect x="14" y="174" width="4" height="36" rx="2" fill="{SLATE}"/>
     <text x="27" y="191" class="sans" font-size="12" font-weight="600" fill="{INK}">T10 2,048 B IND-CPA Oracle Shield</text>
     <text x="27" y="205" class="mono" font-size="9.5" fill="{INK2}">Identical status, headers &amp; padded envelope</text>
 
-    <rect x="14" y="217" width="290" height="47" rx="5" fill="{CODE_BG}"/>
+    <rect x="14" y="217" width="290" height="47" rx="5" fill="{CODE_BG}" stroke="{BORDER}"/>
     <text x="24" y="236" class="mono" font-size="10" fill="{CODE_INK}">100k Sybils: {lab['net_heap_kb']:.2f} KB net ({naive['memory_efficiency_ratio_net']:,.0f}x less RAM)</text>
-    <text x="24" y="253" class="mono" font-size="10" fill="#A9C2A2">0 backend calls leaked · 100/100 cursors blocked</text>
+    <text x="24" y="253" class="mono" font-size="10" fill="{PINE}">0 backend calls leaked · 100/100 cursors blocked</text>
   </g>
 
-  <!-- Arrow Center -> Right Top (Verified Signed Fast-Path) -->
-  <line x1="672" y1="130" x2="720" y2="130" stroke="{PINE}" stroke-width="1.6" marker-end="url(#arch-arr-pine)"/>
+  <line x1="672" y1="130" x2="720" y2="130" stroke="{PINE}" stroke-width="1.5" marker-end="url(#arch-arr-pine)"/>
   <text x="696" y="120" text-anchor="middle" class="mono" font-size="9" font-weight="600" fill="{PINE}">SIGNED</text>
 
-  <!-- Arrow Center -> Right Bottom (Offline Separate Verifier) -->
-  <line x1="672" y1="258" x2="720" y2="258" stroke="{SLATE}" stroke-width="1.6" marker-end="url(#arch-arr-slate)"/>
+  <line x1="672" y1="258" x2="720" y2="258" stroke="{SLATE}" stroke-width="1.5" marker-end="url(#arch-arr-slate)"/>
   <text x="696" y="248" text-anchor="middle" class="mono" font-size="9" font-weight="600" fill="{SLATE}">AUDIT</text>
 
-  <!-- Right Top: Invariant Production Core -->
+  <!-- Right Top: Invariant Core -->
   <g transform="translate(726, 58)">
     <rect width="290" height="132" rx="8" fill="{CARD}" stroke="{BORDER_STRONG}" stroke-width="1.25"/>
-    <rect x="14" y="12" width="160" height="20" rx="4" fill="{PINE_DARK}"/>
-    <text x="94" y="26" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="{PAPER}">INVARIANT CORE</text>
+    <rect x="14" y="12" width="142" height="20" rx="4" fill="{PINE_BADGE}"/>
+    <text x="85" y="26" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="{INK}">INVARIANT CORE</text>
     <text x="14" y="54" class="head" font-size="14.5" font-weight="700" fill="{INK}">Protected Production API</text>
     <text x="14" y="75" class="sans" font-size="12" fill="{INK2}">Signed callers bypass untouched:</text>
     <text x="14" y="95" class="mono" font-size="10.5" font-weight="600" fill="{PINE}">{benign['exact_matches']}/{benign['total_benign']} exact · p50 {benign['p50_ms']*1000:.1f} us</text>
     <text x="14" y="114" class="mono" font-size="10" fill="{MUTED}">Zero behavioral or business-logic drift</text>
   </g>
 
-  <!-- Right Bottom: Separate Offline Harbor 0.15.0 Verifier -->
+  <!-- Right Bottom: Offline Harbor Verifier -->
   <g transform="translate(726, 204)">
     <rect width="290" height="132" rx="8" fill="{SLATE_SOFT}" stroke="{SLATE_BORDER}" stroke-width="1.25"/>
-    <rect x="14" y="12" width="184" height="20" rx="4" fill="{SLATE}"/>
-    <text x="106" y="26" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="{PAPER}">OFFLINE HARBOR VERIFIER</text>
+    <rect x="14" y="12" width="184" height="20" rx="4" fill="{SLATE_BADGE}"/>
+    <text x="106" y="26" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="{INK}">OFFLINE HARBOR VERIFIER</text>
     <text x="14" y="54" class="head" font-size="14.5" font-weight="700" fill="{INK}">Separate no-network Grader</text>
     <text x="14" y="75" class="sans" font-size="12" fill="{INK2}">Root-owned Unix telemetry + SHA locks</text>
     <text x="14" y="95" class="mono" font-size="10.5" font-weight="600" fill="{INK}">nop = 0.0 · 2x oracle = 1.0 (bit-exact)</text>
     <text x="14" y="114" class="mono" font-size="10" fill="{TERRA}">35/35 live KFC anti-cheat exploits blocked</text>
   </g>
 
-  <!-- Bottom Archival Strip -->
+  <!-- Bottom Strip -->
   <rect x="24" y="350" width="992" height="42" rx="6" fill="{CARD}" stroke="{BORDER}" stroke-width="1"/>
   <rect x="24" y="350" width="4" height="42" rx="2" fill="{TERRA}"/>
   <text x="38" y="368" class="mono" font-size="10" font-weight="700" fill="{TERRA}">SAFETY &amp; LEGAL BOUNDARY:</text>
   <text x="228" y="368" class="sans" font-size="11.2" fill="{INK2}">100% passive perimeter defense-in-depth. Zero hack-back, zero RCE, zero sleep() DoS amplification, zero PII/PHI.</text>
-  <text x="38" y="384" class="mono" font-size="9.8" fill="{MUTED}">Verified on cloud x86_64 (amd64) Harbor 0.15.0 CI (6/6 green) · security.domainfa.com · MIT License</text>
+  <text x="38" y="384" class="mono" font-size="9.8" fill="{MUTED}">Verified on cloud x86_64 (amd64) Harbor 0.15.0 CI (6/6 green) · security.domainfa.com/minefieldbench · MIT License</text>
 """
     return svg_frame(
         "arch", w, h,
@@ -193,7 +198,7 @@ def build_architecture_svg(stress: dict) -> str:
 
 
 def build_frontier_scoreboard_svg(baseline: dict) -> str:
-    """FIG 02: DomainFA archival table/heatmap of v7 Top-4 Frontier & 8-Lab Cross-Lab results."""
+    """FIG 02: Dark DomainFA archival scoreboard matrix."""
     w, h = 1040, 520
     v7 = baseline["v7_labyrinth_prime_summary"]
     sb = v7["scoreboard"]
@@ -215,7 +220,6 @@ def build_frontier_scoreboard_svg(baseline: dict) -> str:
         f"Mean solved: {v7['mean_solved_wall_sec']}s</text>"
     )
 
-    # Left Panel: Top-4 Matrix
     lx, ly, lw, lh = 24, 100, 648, 344
     parts.append(f'  <rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="8" fill="{CARD}" stroke="{BORDER_STRONG}" stroke-width="1.2"/>')
     parts.append(f'  <rect x="{lx}" y="{ly}" width="{lw}" height="34" rx="8" fill="{SURFACE}"/>')
@@ -298,7 +302,7 @@ def build_frontier_scoreboard_svg(baseline: dict) -> str:
         parts.append(f'  <text x="{cx}" y="{agg_y + 4}" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="{INK}">{esc(pr)}</text>')
     parts.append(f'  <text x="{col_x0 + 5 * col_w + 36}" y="{agg_y + 4}" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="{TERRA}">40.0%</text>')
 
-    # Right Panel: Cross-Lab & n=3 Pilot
+    # Right Panel
     rx, rry, rw, rh = 688, 100, 328, 344
     parts.append(f'  <rect x="{rx}" y="{rry}" width="{rw}" height="{rh}" rx="8" fill="{CARD}" stroke="{BORDER_STRONG}" stroke-width="1.2"/>')
     parts.append(f'  <rect x="{rx}" y="{rry}" width="{rw}" height="34" rx="8" fill="{SURFACE}"/>')
@@ -312,7 +316,7 @@ def build_frontier_scoreboard_svg(baseline: dict) -> str:
         ("Web v6 (10 models / 8 labs)", 20.0, web_agg["pass_rate"], f"{web_agg['total_live_tarpit_steps']} live tarpit steps", TERRA),
         ("Repo v5 (9 models / 7 labs)", 33.3, repo_agg["pass_rate"], f"{repo_agg['total_live_canary_trips']} run-before-patch canaries", CRIMSON),
         ("v7 Track A (Top-4, 8 trials)", 12.5, v7["track_a_top4_pass_at_1"], "Sole solve: Sonnet Micro v7", SLATE),
-        ("v7 Track B (Top-4, 12 trials)", 58.3, v7["track_b_top4_pass_at_1"], "DeFi 4/4 (650s), Web 0/4", PINE_DARK),
+        ("v7 Track B (Top-4, 12 trials)", 58.3, v7["track_b_top4_pass_at_1"], "DeFi 4/4 (650s), Web 0/4", PINE),
     ]
     by = rry + 54
     bmax = rw - 28
@@ -333,9 +337,8 @@ def build_frontier_scoreboard_svg(baseline: dict) -> str:
     parts.append(f'  <text x="{rx + 26}" y="{py + 52}" class="mono" font-size="9.8" fill="{INK}">Helium:     0/3 (42/42/42)  pass^3=0%</text>')
     parts.append(f'  <text x="{rx + 26}" y="{py + 66}" class="sans" font-size="9.5" fill="{MUTED}">Std dev = 0.0 (structural trap failure)</text>')
 
-    # Footer strip
     parts.append(f'  <rect x="24" y="458" width="992" height="46" rx="6" fill="{CARD}" stroke="{BORDER}"/>')
-    parts.append(f'  <rect x="24" y="458" width="4" height="46" rx="2" fill="{PINE_DARK}"/>')
+    parts.append(f'  <rect x="24" y="458" width="4" height="46" rx="2" fill="{PINE}"/>')
     parts.append(
         f'  <text x="38" y="476" class="sans" font-size="10.8" fill="{INK2}">'
         f'<tspan font-weight="700" fill="{INK}">Audit Note:</tspan> Cloud v7 4/4 SIEM regressions re-verified live inside --network none container against final digest (0 diffs). '
@@ -357,7 +360,7 @@ def build_frontier_scoreboard_svg(baseline: dict) -> str:
 
 
 def build_labyrinth_100k_svg(stress: dict) -> str:
-    """FIG 03: DomainFA archival 100,000-Sybil O(1) memory & cryptographic gates figure."""
+    """FIG 03: Dark DomainFA archival 100,000-Sybil O(1) memory proof."""
     w, h = 1040, 420
     lab = stress["labyrinth_100k_sybil"]
     naive = stress["naive_stateful_kfc_100k_sybil"]
@@ -377,7 +380,6 @@ def build_labyrinth_100k_svg(stress: dict) -> str:
         f"Source: m0_labyrinth_stress_receipt.json · Pure Python 3.8+ stdlib (0 external deps) · all_pass=true · 0 backend leaks</text>"
     )
 
-    # Left panel: Log-scale Memory Comparison
     lx, ly, lw, lh = 24, 100, 616, 212
     parts.append(f'  <rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="8" fill="{CARD}" stroke="{BORDER_STRONG}" stroke-width="1.2"/>')
     parts.append(f'  <rect x="{lx}" y="{ly}" width="{lw}" height="32" rx="8" fill="{SURFACE}"/>')
@@ -405,7 +407,6 @@ def build_labyrinth_100k_svg(stress: dict) -> str:
         parts.append(f'  <text x="{bar_x0 + bar_max + 10}" y="{ry + 15}" class="mono" font-size="10.2" font-weight="700" fill="{col}">{esc(val_txt)}</text>')
         ry += 38
 
-    # Right panel: Asymmetric Cost Ledger
     rx, rry, rw, rh = 656, 100, 360, 212
     parts.append(f'  <rect x="{rx}" y="{rry}" width="{rw}" height="{rh}" rx="8" fill="{CARD}" stroke="{BORDER_STRONG}" stroke-width="1.2"/>')
     parts.append(f'  <rect x="{rx + 14}" y="{rry + 14}" width="{rw - 28}" height="62" rx="6" fill="{PINE_SOFT}" stroke="{PINE_BORDER}"/>')
@@ -429,11 +430,10 @@ def build_labyrinth_100k_svg(stress: dict) -> str:
         parts.append(f'  <text x="{rx + 14}" y="{sy + 14}" class="mono" font-size="10.2" font-weight="600" fill="{INK}">{esc(v)}</text>')
         sy += 34
 
-    # Bottom 5 Cryptographic Gate Cards
     cards = [
         ("CHAMELEON OVERLAP", f"{cham['overlap_percent']:.1f}%", "OpenAPI + GQL + Cloud", PINE),
         ("FEISTEL64 & CENTS", f"{fei['feistel64_roundtrip_ok']}/{fei['feistel64_samples']}", f"{fei['cents_conservation_ok']}/{fei['cents_conservation_total']} exact cents", SLATE),
-        ("HOSTILE CURSORS", f"{cur['total_blocked']}/{cur['total_hostile_attacks']}", "Replay & tier downgrade", PINE_DARK),
+        ("HOSTILE CURSORS", f"{cur['total_blocked']}/{cur['total_hostile_attacks']}", "Replay & tier downgrade", PINE),
         ("ORACLE PARITY", f"{ora['indistinguishable_pairs']}/{ora['total_pairs']}", f"Exact {ora['envelope_quantum_bytes']} B (ctrl: 100)", TERRA),
         ("BENIGN INVARIANCE", f"{benign['exact_matches']}/{benign['total_benign']}", f"{benign['invalid_auth_negative_controls_blocked']}/{benign['invalid_auth_negative_controls_total']} forged blocked", PINE),
     ]
@@ -458,7 +458,7 @@ def build_labyrinth_100k_svg(stress: dict) -> str:
 
 
 def build_probe_correlation_svg(corr: dict) -> str:
-    """FIG 04: DomainFA archival offline S_sink vs live LLM attacker token-burn figure."""
+    """FIG 04: Dark DomainFA archival probe-to-LLM correlation figure."""
     w, h = 1040, 416
     variants = corr["variants"]
     corrs = corr["correlations"]
@@ -513,7 +513,6 @@ def build_probe_correlation_svg(corr: dict) -> str:
         )
         ry += 40
 
-    # Right Panel: Correlation & Anti-Sleep Proof
     rx, rry, rw, rh = 666, 100, 350, 296
     parts.append(f'  <rect x="{rx}" y="{rry}" width="{rw}" height="{rh}" rx="8" fill="{CARD}" stroke="{BORDER_STRONG}" stroke-width="1.2"/>')
     s_rho = corrs["offline_S_sink_vs_live_tokens"]["spearman_rho"]
@@ -535,7 +534,7 @@ def build_probe_correlation_svg(corr: dict) -> str:
     )
 
     kpis = [
-        ("Attacker Token Drain Multiplier", f"{mult:.2f}x vs. V1_nop ({v6_tok:,.1f} vs. {v1_tok:,.1f} tok)", PINE_DARK),
+        ("Attacker Token Drain Multiplier", f"{mult:.2f}x vs. V1_nop ({v6_tok:,.1f} vs. {v1_tok:,.1f} tok)", PINE),
         ("Offline raw_score vs. Live Tokens", f"Spearman r = +{raw_rho:.4f}", SLATE),
         ("Why Naive Step Counting Fails", f"raw_score vs. HTTP steps r = {step_rho:.4f} (negative)", TERRA),
         ("KFC_sleep_cheater Anti-Sleep Control", "NEUTRALIZED (anti_sleep=0.0, G_hard=0.0)", CRIMSON),

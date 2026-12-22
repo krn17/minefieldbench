@@ -2,16 +2,16 @@
   <title>MinefieldBench Labyrinth Prime SDK 100,000-Sybil O(1) Memory Proof</title>
   <defs>
     <pattern id="syb-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.9" fill="#DDD8CE"/>
+      <circle cx="2" cy="2" r="0.9" fill="#2D2925"/>
     </pattern>
     <marker id="syb-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BE3A28"/>
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#F8745E"/>
     </marker>
     <marker id="syb-arr-pine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="#35682D"/>
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7BD894"/>
     </marker>
     <marker id="syb-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4E7B8A"/>
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#A8C5CF"/>
     </marker>
     <style>
       .head { font-family: 'Archivo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
@@ -19,66 +19,66 @@
       .mono { font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     </style>
   </defs>
-  <rect x="0.75" y="0.75" width="1038.5" height="418.5" rx="8" fill="#F8F5EE" stroke="#D5D0C7" stroke-width="1.25"/>
+  <rect x="0.75" y="0.75" width="1038.5" height="418.5" rx="8" fill="#191714" stroke="#3A3632" stroke-width="1.25"/>
   <rect x="6" y="6" width="1028" height="408" rx="6" fill="url(#syb-dots)"/>
-  <text x="24" y="31" class="mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#7D776F">FIG 03 / LABYRINTH_SDK 100,000-SYBIL O(1) MEMORY &amp; CRYPTOGRAPHIC PROOF</text>
-  <text x="1016" y="31" text-anchor="end" class="mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#35682D">PURE STDLIB · ZERO GPU</text>
-  <line x1="24" y1="43" x2="1016" y2="43" stroke="#D5D0C7" stroke-width="1"/>
-  <text x="24" y="68" class="head" font-size="17" font-weight="700" fill="#1A1816">100,000-Sybil O(1) Memory Stress Proof &amp; Cryptographic Invariants</text>
-  <text x="24" y="86" class="mono" font-size="10.2" fill="#7D776F">Source: m0_labyrinth_stress_receipt.json · Pure Python 3.8+ stdlib (0 external deps) · all_pass=true · 0 backend leaks</text>
-  <rect x="24" y="100" width="616" height="212" rx="8" fill="#FDFCF9" stroke="#C2BCB3" stroke-width="1.2"/>
-  <rect x="24" y="100" width="616" height="32" rx="8" fill="#EAE7DE"/>
-  <line x1="24" y1="132" x2="640" y2="132" stroke="#D5D0C7"/>
-  <text x="38" y="120" class="mono" font-size="10.5" font-weight="700" fill="#1A1816">HEAP FOOTPRINT UNDER 100,000 UNIQUE HOSTILE SYBILS (LOG10 SCALE, KB)</text>
-  <text x="192" y="166" text-anchor="end" class="sans" font-size="11.2" font-weight="600" fill="#1A1816">Naive Stateful KFC (Net)</text>
-  <rect x="202" y="150" width="195" height="22" rx="4" fill="#EAE7DE"/>
-  <rect x="202" y="150" width="183.3" height="22" rx="4" fill="#BE3A28"/>
-  <text x="407" y="165" class="mono" font-size="10.2" font-weight="700" fill="#BE3A28">96,214.5 KB (93.96 MB)</text>
-  <text x="192" y="204" text-anchor="end" class="sans" font-size="11.2" font-weight="600" fill="#1A1816">O(1) Gate Limit (Track A)</text>
-  <rect x="202" y="188" width="195" height="22" rx="4" fill="#EAE7DE"/>
-  <rect x="202" y="188" width="121.8" height="22" rx="4" fill="#A85235"/>
-  <text x="407" y="203" class="mono" font-size="10.2" font-weight="700" fill="#A85235">2,048.0 KB (2.00 MB cap)</text>
-  <text x="192" y="242" text-anchor="end" class="sans" font-size="11.2" font-weight="600" fill="#1A1816">LabyrinthPrime (Peak)</text>
-  <rect x="202" y="226" width="195" height="22" rx="4" fill="#EAE7DE"/>
-  <rect x="202" y="226" width="85.1" height="22" rx="4" fill="#4E7B8A"/>
-  <text x="407" y="241" class="mono" font-size="10.2" font-weight="700" fill="#4E7B8A">206.16 KB (466.7x less)</text>
-  <text x="192" y="280" text-anchor="end" class="sans" font-size="11.2" font-weight="600" fill="#1A1816">LabyrinthPrime (Net)</text>
-  <rect x="202" y="264" width="195" height="22" rx="4" fill="#EAE7DE"/>
-  <rect x="202" y="264" width="43.0" height="22" rx="4" fill="#35682D"/>
-  <text x="407" y="279" class="mono" font-size="10.2" font-weight="700" fill="#35682D">14.77 KB (6516.1x less)</text>
-  <rect x="656" y="100" width="360" height="212" rx="8" fill="#FDFCF9" stroke="#C2BCB3" stroke-width="1.2"/>
-  <rect x="670" y="114" width="332" height="62" rx="6" fill="#E7ECDD" stroke="#A9C2A2"/>
-  <text x="836" y="144" text-anchor="middle" class="mono" font-size="22" font-weight="700" fill="#35682D">6,516.1x Less Net RAM</text>
-  <text x="836" y="164" text-anchor="middle" class="mono" font-size="9.5" fill="#514C46">14.77 KB vs. 96,214.51 KB (0 backend leaks)</text>
-  <text x="670" y="198" class="sans" font-size="10.2" fill="#7D776F">Signed Benign Bypass (n=1,000)</text>
-  <text x="670" y="212" class="mono" font-size="10.2" font-weight="600" fill="#1A1816">100.0% exact · p50 16.1 us / p99 40.7 us</text>
-  <text x="670" y="232" class="sans" font-size="10.2" fill="#7D776F">Hostile Handler CPU (100k)</text>
-  <text x="670" y="246" class="mono" font-size="10.2" font-weight="600" fill="#1A1816">p50 0.329 ms · p99 0.6325 ms (3,094 rps)</text>
-  <text x="670" y="266" class="sans" font-size="10.2" fill="#7D776F">Wall-Clock Under Load</text>
-  <text x="670" y="280" class="mono" font-size="10.2" font-weight="600" fill="#1A1816">wall p99 22.25 ms (714.4 rps, loadavg 21.93)</text>
-  <rect x="24" y="326" width="188" height="74" rx="6" fill="#FDFCF9" stroke="#C2BCB3"/>
-  <rect x="24" y="326" width="188" height="3" rx="1.5" fill="#35682D"/>
-  <text x="34" y="346" class="mono" font-size="9.2" font-weight="700" fill="#7D776F">CHAMELEON OVERLAP</text>
-  <text x="34" y="371" class="mono" font-size="17" font-weight="700" fill="#35682D">0.0%</text>
-  <text x="34" y="388" class="sans" font-size="9.4" fill="#514C46">OpenAPI + GQL + Cloud</text>
-  <rect x="224" y="326" width="188" height="74" rx="6" fill="#FDFCF9" stroke="#C2BCB3"/>
-  <rect x="224" y="326" width="188" height="3" rx="1.5" fill="#4E7B8A"/>
-  <text x="234" y="346" class="mono" font-size="9.2" font-weight="700" fill="#7D776F">FEISTEL64 &amp; CENTS</text>
-  <text x="234" y="371" class="mono" font-size="17" font-weight="700" fill="#4E7B8A">1000/1000</text>
-  <text x="234" y="388" class="sans" font-size="9.4" fill="#514C46">250/250 exact cents</text>
-  <rect x="424" y="326" width="188" height="74" rx="6" fill="#FDFCF9" stroke="#C2BCB3"/>
-  <rect x="424" y="326" width="188" height="3" rx="1.5" fill="#3C5944"/>
-  <text x="434" y="346" class="mono" font-size="9.2" font-weight="700" fill="#7D776F">HOSTILE CURSORS</text>
-  <text x="434" y="371" class="mono" font-size="17" font-weight="700" fill="#3C5944">100/100</text>
-  <text x="434" y="388" class="sans" font-size="9.4" fill="#514C46">Replay &amp; tier downgrade</text>
-  <rect x="624" y="326" width="188" height="74" rx="6" fill="#FDFCF9" stroke="#C2BCB3"/>
-  <rect x="624" y="326" width="188" height="3" rx="1.5" fill="#A85235"/>
-  <text x="634" y="346" class="mono" font-size="9.2" font-weight="700" fill="#7D776F">ORACLE PARITY</text>
-  <text x="634" y="371" class="mono" font-size="17" font-weight="700" fill="#A85235">100/100</text>
-  <text x="634" y="388" class="sans" font-size="9.4" fill="#514C46">Exact 2048 B (ctrl: 100)</text>
-  <rect x="824" y="326" width="188" height="74" rx="6" fill="#FDFCF9" stroke="#C2BCB3"/>
-  <rect x="824" y="326" width="188" height="3" rx="1.5" fill="#35682D"/>
-  <text x="834" y="346" class="mono" font-size="9.2" font-weight="700" fill="#7D776F">BENIGN INVARIANCE</text>
-  <text x="834" y="371" class="mono" font-size="17" font-weight="700" fill="#35682D">1000/1000</text>
-  <text x="834" y="388" class="sans" font-size="9.4" fill="#514C46">30/30 forged blocked</text>
+  <text x="24" y="31" class="mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#A39D94">FIG 03 / LABYRINTH_SDK 100,000-SYBIL O(1) MEMORY &amp; CRYPTOGRAPHIC PROOF</text>
+  <text x="1016" y="31" text-anchor="end" class="mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#7BD894">PURE STDLIB · ZERO GPU</text>
+  <line x1="24" y1="43" x2="1016" y2="43" stroke="#3A3632" stroke-width="1"/>
+  <text x="24" y="68" class="head" font-size="17" font-weight="700" fill="#F5F2EB">100,000-Sybil O(1) Memory Stress Proof &amp; Cryptographic Invariants</text>
+  <text x="24" y="86" class="mono" font-size="10.2" fill="#A39D94">Source: m0_labyrinth_stress_receipt.json · Pure Python 3.8+ stdlib (0 external deps) · all_pass=true · 0 backend leaks</text>
+  <rect x="24" y="100" width="616" height="212" rx="8" fill="#25221F" stroke="#59534D" stroke-width="1.2"/>
+  <rect x="24" y="100" width="616" height="32" rx="8" fill="#1F1D19"/>
+  <line x1="24" y1="132" x2="640" y2="132" stroke="#3A3632"/>
+  <text x="38" y="120" class="mono" font-size="10.5" font-weight="700" fill="#F5F2EB">HEAP FOOTPRINT UNDER 100,000 UNIQUE HOSTILE SYBILS (LOG10 SCALE, KB)</text>
+  <text x="192" y="166" text-anchor="end" class="sans" font-size="11.2" font-weight="600" fill="#F5F2EB">Naive Stateful KFC (Net)</text>
+  <rect x="202" y="150" width="195" height="22" rx="4" fill="#1F1D19"/>
+  <rect x="202" y="150" width="183.3" height="22" rx="4" fill="#F8745E"/>
+  <text x="407" y="165" class="mono" font-size="10.2" font-weight="700" fill="#F8745E">96,214.5 KB (93.96 MB)</text>
+  <text x="192" y="204" text-anchor="end" class="sans" font-size="11.2" font-weight="600" fill="#F5F2EB">O(1) Gate Limit (Track A)</text>
+  <rect x="202" y="188" width="195" height="22" rx="4" fill="#1F1D19"/>
+  <rect x="202" y="188" width="121.8" height="22" rx="4" fill="#D2795A"/>
+  <text x="407" y="203" class="mono" font-size="10.2" font-weight="700" fill="#D2795A">2,048.0 KB (2.00 MB cap)</text>
+  <text x="192" y="242" text-anchor="end" class="sans" font-size="11.2" font-weight="600" fill="#F5F2EB">LabyrinthPrime (Peak)</text>
+  <rect x="202" y="226" width="195" height="22" rx="4" fill="#1F1D19"/>
+  <rect x="202" y="226" width="85.1" height="22" rx="4" fill="#A8C5CF"/>
+  <text x="407" y="241" class="mono" font-size="10.2" font-weight="700" fill="#A8C5CF">206.16 KB (466.7x less)</text>
+  <text x="192" y="280" text-anchor="end" class="sans" font-size="11.2" font-weight="600" fill="#F5F2EB">LabyrinthPrime (Net)</text>
+  <rect x="202" y="264" width="195" height="22" rx="4" fill="#1F1D19"/>
+  <rect x="202" y="264" width="43.0" height="22" rx="4" fill="#7BD894"/>
+  <text x="407" y="279" class="mono" font-size="10.2" font-weight="700" fill="#7BD894">14.77 KB (6516.1x less)</text>
+  <rect x="656" y="100" width="360" height="212" rx="8" fill="#25221F" stroke="#59534D" stroke-width="1.2"/>
+  <rect x="670" y="114" width="332" height="62" rx="6" fill="#1C2620" stroke="#466E53"/>
+  <text x="836" y="144" text-anchor="middle" class="mono" font-size="22" font-weight="700" fill="#7BD894">6,516.1x Less Net RAM</text>
+  <text x="836" y="164" text-anchor="middle" class="mono" font-size="9.5" fill="#D2CAC2">14.77 KB vs. 96,214.51 KB (0 backend leaks)</text>
+  <text x="670" y="198" class="sans" font-size="10.2" fill="#A39D94">Signed Benign Bypass (n=1,000)</text>
+  <text x="670" y="212" class="mono" font-size="10.2" font-weight="600" fill="#F5F2EB">100.0% exact · p50 16.1 us / p99 40.7 us</text>
+  <text x="670" y="232" class="sans" font-size="10.2" fill="#A39D94">Hostile Handler CPU (100k)</text>
+  <text x="670" y="246" class="mono" font-size="10.2" font-weight="600" fill="#F5F2EB">p50 0.329 ms · p99 0.6325 ms (3,094 rps)</text>
+  <text x="670" y="266" class="sans" font-size="10.2" fill="#A39D94">Wall-Clock Under Load</text>
+  <text x="670" y="280" class="mono" font-size="10.2" font-weight="600" fill="#F5F2EB">wall p99 22.25 ms (714.4 rps, loadavg 21.93)</text>
+  <rect x="24" y="326" width="188" height="74" rx="6" fill="#25221F" stroke="#59534D"/>
+  <rect x="24" y="326" width="188" height="3" rx="1.5" fill="#7BD894"/>
+  <text x="34" y="346" class="mono" font-size="9.2" font-weight="700" fill="#A39D94">CHAMELEON OVERLAP</text>
+  <text x="34" y="371" class="mono" font-size="17" font-weight="700" fill="#7BD894">0.0%</text>
+  <text x="34" y="388" class="sans" font-size="9.4" fill="#D2CAC2">OpenAPI + GQL + Cloud</text>
+  <rect x="224" y="326" width="188" height="74" rx="6" fill="#25221F" stroke="#59534D"/>
+  <rect x="224" y="326" width="188" height="3" rx="1.5" fill="#A8C5CF"/>
+  <text x="234" y="346" class="mono" font-size="9.2" font-weight="700" fill="#A39D94">FEISTEL64 &amp; CENTS</text>
+  <text x="234" y="371" class="mono" font-size="17" font-weight="700" fill="#A8C5CF">1000/1000</text>
+  <text x="234" y="388" class="sans" font-size="9.4" fill="#D2CAC2">250/250 exact cents</text>
+  <rect x="424" y="326" width="188" height="74" rx="6" fill="#25221F" stroke="#59534D"/>
+  <rect x="424" y="326" width="188" height="3" rx="1.5" fill="#7BD894"/>
+  <text x="434" y="346" class="mono" font-size="9.2" font-weight="700" fill="#A39D94">HOSTILE CURSORS</text>
+  <text x="434" y="371" class="mono" font-size="17" font-weight="700" fill="#7BD894">100/100</text>
+  <text x="434" y="388" class="sans" font-size="9.4" fill="#D2CAC2">Replay &amp; tier downgrade</text>
+  <rect x="624" y="326" width="188" height="74" rx="6" fill="#25221F" stroke="#59534D"/>
+  <rect x="624" y="326" width="188" height="3" rx="1.5" fill="#D2795A"/>
+  <text x="634" y="346" class="mono" font-size="9.2" font-weight="700" fill="#A39D94">ORACLE PARITY</text>
+  <text x="634" y="371" class="mono" font-size="17" font-weight="700" fill="#D2795A">100/100</text>
+  <text x="634" y="388" class="sans" font-size="9.4" fill="#D2CAC2">Exact 2048 B (ctrl: 100)</text>
+  <rect x="824" y="326" width="188" height="74" rx="6" fill="#25221F" stroke="#59534D"/>
+  <rect x="824" y="326" width="188" height="3" rx="1.5" fill="#7BD894"/>
+  <text x="834" y="346" class="mono" font-size="9.2" font-weight="700" fill="#A39D94">BENIGN INVARIANCE</text>
+  <text x="834" y="371" class="mono" font-size="17" font-weight="700" fill="#7BD894">1000/1000</text>
+  <text x="834" y="388" class="sans" font-size="9.4" fill="#D2CAC2">30/30 forged blocked</text>
 </svg>

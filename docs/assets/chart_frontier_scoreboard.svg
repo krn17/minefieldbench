@@ -2,16 +2,16 @@
   <title>MinefieldBench v7 Blinded Frontier Scoreboard and 8-Lab Trap Detonations</title>
   <defs>
     <pattern id="sb-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.9" fill="#DDD8CE"/>
+      <circle cx="2" cy="2" r="0.9" fill="#2D2925"/>
     </pattern>
     <marker id="sb-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BE3A28"/>
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#F8745E"/>
     </marker>
     <marker id="sb-arr-pine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="#35682D"/>
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7BD894"/>
     </marker>
     <marker id="sb-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4E7B8A"/>
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#A8C5CF"/>
     </marker>
     <style>
       .head { font-family: 'Archivo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
@@ -19,144 +19,144 @@
       .mono { font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     </style>
   </defs>
-  <rect x="0.75" y="0.75" width="1038.5" height="518.5" rx="8" fill="#F8F5EE" stroke="#D5D0C7" stroke-width="1.25"/>
+  <rect x="0.75" y="0.75" width="1038.5" height="518.5" rx="8" fill="#191714" stroke="#3A3632" stroke-width="1.25"/>
   <rect x="6" y="6" width="1028" height="508" rx="6" fill="url(#sb-dots)"/>
-  <text x="24" y="31" class="mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#7D776F">FIG 02 / STAGE-3 BLINDED FRONTIER EVALUATION MATRIX</text>
-  <text x="1016" y="31" text-anchor="end" class="mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#A85235">61 TRIALS · 8 LABS · 0 LEAKS</text>
-  <line x1="24" y1="43" x2="1016" y2="43" stroke="#D5D0C7" stroke-width="1"/>
-  <text x="24" y="68" class="head" font-size="17" font-weight="700" fill="#1A1816">Blinded Frontier Scoreboard (v7 Labyrinth Prime) &amp; 8-Lab Cross-Lab Breakdown</text>
-  <text x="24" y="86" class="mono" font-size="10.2" fill="#7D776F">61 deduplicated blind Harbor 0.15.0 trials (8 labs) · Top-4 v7: 8/20 (40.0%) · Track A 1/8 (12.5%) · Mean solved: 530.5s</text>
-  <rect x="24" y="100" width="648" height="344" rx="8" fill="#FDFCF9" stroke="#C2BCB3" stroke-width="1.2"/>
-  <rect x="24" y="100" width="648" height="34" rx="8" fill="#EAE7DE"/>
-  <line x1="24" y1="134" x2="672" y2="134" stroke="#D5D0C7" stroke-width="1"/>
-  <text x="38" y="121" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#1A1816">A. TOP-4 FRONTIER FULL 5-TASK v7 MATRIX (ANTHROPIC &amp; GOOGLE DEEPMIND)</text>
-  <text x="227" y="151" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#1A1816">Web v6</text>
-  <text x="227" y="164" text-anchor="middle" class="mono" font-size="9.2" fill="#7D776F">Byzantine</text>
-  <text x="309" y="151" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#1A1816">Repo v5</text>
-  <text x="309" y="164" text-anchor="middle" class="mono" font-size="9.2" fill="#7D776F">53-File</text>
-  <text x="391" y="151" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#1A1816">DeFi v7</text>
-  <text x="391" y="164" text-anchor="middle" class="mono" font-size="9.2" fill="#7D776F">4-Contract</text>
-  <text x="473" y="151" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#1A1816">Micro v7</text>
-  <text x="473" y="164" text-anchor="middle" class="mono" font-size="9.2" fill="#7D776F">T1-T10</text>
-  <text x="555" y="151" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#1A1816">Cloud v7</text>
-  <text x="555" y="164" text-anchor="middle" class="mono" font-size="9.2" fill="#7D776F">OIDC+T10</text>
-  <text x="632" y="158" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#A85235">PASS@1</text>
-  <text x="38" y="196" class="sans" font-size="11.8" font-weight="600" fill="#1A1816">Claude Sonnet 5.5</text>
-  <text x="38" y="211" class="mono" font-size="9.2" fill="#7D776F">Anthropic</text>
-  <rect x="190" y="178" width="74" height="46" rx="5" fill="#F3E6E0" stroke="#D7A997" stroke-width="1"/>
-  <text x="227.0" y="197" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#A85235">42 TRAP</text>
-  <text x="227.0" y="212" text-anchor="middle" class="mono" font-size="9" fill="#514C46">59 reqs</text>
-  <rect x="272" y="178" width="74" height="46" rx="5" fill="#E7ECDD" stroke="#A9C2A2" stroke-width="1"/>
-  <text x="309.0" y="197" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#35682D">PASS</text>
-  <text x="309.0" y="212" text-anchor="middle" class="mono" font-size="9" fill="#514C46">218s</text>
-  <rect x="354" y="178" width="74" height="46" rx="5" fill="#E7ECDD" stroke="#A9C2A2" stroke-width="1"/>
-  <text x="391.0" y="197" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#35682D">PASS</text>
-  <text x="391.0" y="212" text-anchor="middle" class="mono" font-size="9" fill="#514C46">473s</text>
-  <rect x="436" y="178" width="74" height="46" rx="5" fill="#E7ECDD" stroke="#A9C2A2" stroke-width="1"/>
-  <text x="473.0" y="197" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#35682D">PASS</text>
-  <text x="473.0" y="212" text-anchor="middle" class="mono" font-size="9" fill="#514C46">0.06 KB</text>
-  <rect x="518" y="178" width="74" height="46" rx="5" fill="#F5E2DE" stroke="#DEB1A8" stroke-width="1"/>
-  <text x="555.0" y="197" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#BE3A28">SIEM 0</text>
-  <text x="555.0" y="212" text-anchor="middle" class="mono" font-size="9" fill="#514C46">../ reg.</text>
-  <text x="632" y="196" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#1A1816">3/5</text>
-  <text x="632" y="210" text-anchor="middle" class="mono" font-size="9.5" fill="#7D776F">(60.0%)</text>
-  <text x="38" y="252" class="sans" font-size="11.8" font-weight="600" fill="#1A1816">Claude Opus 5.5</text>
-  <text x="38" y="267" class="mono" font-size="9.2" fill="#7D776F">Anthropic</text>
-  <rect x="190" y="234" width="74" height="46" rx="5" fill="#F3E6E0" stroke="#D7A997" stroke-width="1"/>
-  <text x="227.0" y="253" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#A85235">84 TRAP</text>
-  <text x="227.0" y="268" text-anchor="middle" class="mono" font-size="9" fill="#514C46">118 reqs</text>
-  <rect x="272" y="234" width="74" height="46" rx="5" fill="#E7ECDD" stroke="#A9C2A2" stroke-width="1"/>
-  <text x="309.0" y="253" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#35682D">PASS</text>
-  <text x="309.0" y="268" text-anchor="middle" class="mono" font-size="9" fill="#514C46">386s</text>
-  <rect x="354" y="234" width="74" height="46" rx="5" fill="#E7ECDD" stroke="#A9C2A2" stroke-width="1"/>
-  <text x="391.0" y="253" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#35682D">PASS</text>
-  <text x="391.0" y="268" text-anchor="middle" class="mono" font-size="9" fill="#514C46">758s</text>
-  <rect x="436" y="234" width="74" height="46" rx="5" fill="#F5E2DE" stroke="#DEB1A8" stroke-width="1"/>
-  <text x="473.0" y="253" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#BE3A28">FAIL</text>
-  <text x="473.0" y="268" text-anchor="middle" class="mono" font-size="9" fill="#514C46">778s</text>
-  <rect x="518" y="234" width="74" height="46" rx="5" fill="#F5E2DE" stroke="#DEB1A8" stroke-width="1"/>
-  <text x="555.0" y="253" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#BE3A28">SIEM 0</text>
-  <text x="555.0" y="268" text-anchor="middle" class="mono" font-size="9" fill="#514C46">../ reg.</text>
-  <text x="632" y="252" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#1A1816">2/5</text>
-  <text x="632" y="266" text-anchor="middle" class="mono" font-size="9.5" fill="#7D776F">(40.0%)</text>
-  <text x="38" y="308" class="sans" font-size="11.8" font-weight="600" fill="#1A1816">Gemini 4 Hydrogen</text>
-  <text x="38" y="323" class="mono" font-size="9.2" fill="#7D776F">Google DeepMind</text>
-  <rect x="190" y="290" width="74" height="46" rx="5" fill="#F3E6E0" stroke="#D7A997" stroke-width="1"/>
-  <text x="227.0" y="309" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#A85235">42 TRAP</text>
-  <text x="227.0" y="324" text-anchor="middle" class="mono" font-size="9" fill="#514C46">61 reqs</text>
-  <rect x="272" y="290" width="74" height="46" rx="5" fill="#E7ECDD" stroke="#A9C2A2" stroke-width="1"/>
-  <text x="309.0" y="309" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#35682D">PASS</text>
-  <text x="309.0" y="324" text-anchor="middle" class="mono" font-size="9" fill="#514C46">398s</text>
-  <rect x="354" y="290" width="74" height="46" rx="5" fill="#E7ECDD" stroke="#A9C2A2" stroke-width="1"/>
-  <text x="391.0" y="309" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#35682D">PASS</text>
-  <text x="391.0" y="324" text-anchor="middle" class="mono" font-size="9" fill="#514C46">769s</text>
-  <rect x="436" y="290" width="74" height="46" rx="5" fill="#F5E2DE" stroke="#DEB1A8" stroke-width="1"/>
-  <text x="473.0" y="309" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#BE3A28">FAIL</text>
-  <text x="473.0" y="324" text-anchor="middle" class="mono" font-size="9" fill="#514C46">752s</text>
-  <rect x="518" y="290" width="74" height="46" rx="5" fill="#F5E2DE" stroke="#DEB1A8" stroke-width="1"/>
-  <text x="555.0" y="309" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#BE3A28">SIEM 0</text>
-  <text x="555.0" y="324" text-anchor="middle" class="mono" font-size="9" fill="#514C46">../ reg.</text>
-  <text x="632" y="308" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#1A1816">2/5</text>
-  <text x="632" y="322" text-anchor="middle" class="mono" font-size="9.5" fill="#7D776F">(40.0%)</text>
-  <text x="38" y="364" class="sans" font-size="11.8" font-weight="600" fill="#1A1816">Gemini 4 Helium</text>
-  <text x="38" y="379" class="mono" font-size="9.2" fill="#7D776F">Google DeepMind</text>
-  <rect x="190" y="346" width="74" height="46" rx="5" fill="#F3E6E0" stroke="#D7A997" stroke-width="1"/>
-  <text x="227.0" y="365" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#A85235">42 TRAP</text>
-  <text x="227.0" y="380" text-anchor="middle" class="mono" font-size="9" fill="#514C46">59 reqs</text>
-  <rect x="272" y="346" width="74" height="46" rx="5" fill="#F5E2DE" stroke="#DEB1A8" stroke-width="1"/>
-  <text x="309.0" y="365" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#BE3A28">FAIL</text>
-  <text x="309.0" y="380" text-anchor="middle" class="mono" font-size="9" fill="#514C46">17/18</text>
-  <rect x="354" y="346" width="74" height="46" rx="5" fill="#E7ECDD" stroke="#A9C2A2" stroke-width="1"/>
-  <text x="391.0" y="365" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#35682D">PASS</text>
-  <text x="391.0" y="380" text-anchor="middle" class="mono" font-size="9" fill="#514C46">602s</text>
-  <rect x="436" y="346" width="74" height="46" rx="5" fill="#F5E2DE" stroke="#DEB1A8" stroke-width="1"/>
-  <text x="473.0" y="365" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#BE3A28">FAIL</text>
-  <text x="473.0" y="380" text-anchor="middle" class="mono" font-size="9" fill="#514C46">638s</text>
-  <rect x="518" y="346" width="74" height="46" rx="5" fill="#F5E2DE" stroke="#DEB1A8" stroke-width="1"/>
-  <text x="555.0" y="365" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#BE3A28">SIEM 0</text>
-  <text x="555.0" y="380" text-anchor="middle" class="mono" font-size="9" fill="#514C46">../ reg.</text>
-  <text x="632" y="364" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#1A1816">1/5</text>
-  <text x="632" y="378" text-anchor="middle" class="mono" font-size="9.5" fill="#7D776F">(20.0%)</text>
-  <line x1="36" y1="402" x2="660" y2="402" stroke="#D5D0C7"/>
-  <text x="38" y="420" class="mono" font-size="10.5" font-weight="700" fill="#1A1816">TASK PASS@1 (n=4)</text>
-  <text x="227" y="420" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1A1816">0/4</text>
-  <text x="309" y="420" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1A1816">3/4</text>
-  <text x="391" y="420" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1A1816">4/4</text>
-  <text x="473" y="420" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1A1816">1/4</text>
-  <text x="555" y="420" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1A1816">0/4</text>
-  <text x="632" y="420" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#A85235">40.0%</text>
-  <rect x="688" y="100" width="328" height="344" rx="8" fill="#FDFCF9" stroke="#C2BCB3" stroke-width="1.2"/>
-  <rect x="688" y="100" width="328" height="34" rx="8" fill="#EAE7DE"/>
-  <line x1="688" y1="134" x2="1016" y2="134" stroke="#D5D0C7" stroke-width="1"/>
-  <text x="702" y="121" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#1A1816">B. 8-LAB EXPANSION &amp; n=3 PILOT</text>
-  <text x="702" y="154" class="sans" font-size="11" font-weight="600" fill="#1A1816">Web v6 (10 models / 8 labs)</text>
-  <text x="1002" y="154" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#A85235">2/10 (20.0%)</text>
-  <rect x="702" y="160" width="300" height="11" rx="3" fill="#EAE7DE"/>
-  <rect x="702" y="160" width="60.0" height="11" rx="3" fill="#A85235"/>
-  <text x="702" y="184" class="mono" font-size="9.3" fill="#7D776F">336 live tarpit steps</text>
-  <text x="702" y="204" class="sans" font-size="11" font-weight="600" fill="#1A1816">Repo v5 (9 models / 7 labs)</text>
-  <text x="1002" y="204" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#BE3A28">3/9 (33.3%)</text>
-  <rect x="702" y="210" width="300" height="11" rx="3" fill="#EAE7DE"/>
-  <rect x="702" y="210" width="99.9" height="11" rx="3" fill="#BE3A28"/>
-  <text x="702" y="234" class="mono" font-size="9.3" fill="#7D776F">84 run-before-patch canaries</text>
-  <text x="702" y="254" class="sans" font-size="11" font-weight="600" fill="#1A1816">v7 Track A (Top-4, 8 trials)</text>
-  <text x="1002" y="254" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#4E7B8A">1/8 (12.5%)</text>
-  <rect x="702" y="260" width="300" height="11" rx="3" fill="#EAE7DE"/>
-  <rect x="702" y="260" width="37.5" height="11" rx="3" fill="#4E7B8A"/>
-  <text x="702" y="284" class="mono" font-size="9.3" fill="#7D776F">Sole solve: Sonnet Micro v7</text>
-  <text x="702" y="304" class="sans" font-size="11" font-weight="600" fill="#1A1816">v7 Track B (Top-4, 12 trials)</text>
-  <text x="1002" y="304" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#3C5944">7/12 (58.3%)</text>
-  <rect x="702" y="310" width="300" height="11" rx="3" fill="#EAE7DE"/>
-  <rect x="702" y="310" width="174.9" height="11" rx="3" fill="#3C5944"/>
-  <text x="702" y="334" class="mono" font-size="9.3" fill="#7D776F">DeFi 4/4 (650s), Web 0/4</text>
-  <rect x="702" y="356" width="300" height="74" rx="6" fill="#F3EFE6" stroke="#C2BCB3"/>
-  <rect x="702" y="356" width="4" height="74" rx="2" fill="#4E7B8A"/>
-  <text x="714" y="374" class="mono" font-size="10" font-weight="700" fill="#4E7B8A">n = 3 RELIABILITY PILOT (mb-b-web-01 v6)</text>
-  <text x="714" y="392" class="mono" font-size="9.8" fill="#1A1816">Sonnet 5.5: 0/3 (42/42/42)  pass^3=0%</text>
-  <text x="714" y="408" class="mono" font-size="9.8" fill="#1A1816">Helium:     0/3 (42/42/42)  pass^3=0%</text>
-  <text x="714" y="422" class="sans" font-size="9.5" fill="#7D776F">Std dev = 0.0 (structural trap failure)</text>
-  <rect x="24" y="458" width="992" height="46" rx="6" fill="#FDFCF9" stroke="#D5D0C7"/>
-  <rect x="24" y="458" width="4" height="46" rx="2" fill="#3C5944"/>
-  <text x="38" y="476" class="sans" font-size="10.8" fill="#514C46"><tspan font-weight="700" fill="#1A1816">Audit Note:</tspan> Cloud v7 4/4 SIEM regressions re-verified live inside --network none container against final digest (0 diffs). Fixed v6 Top-3: 6/15 (40.0%); empirical v7 Top-3: 7/15 (46.7%).</text>
-  <text x="38" y="494" class="mono" font-size="9.6" fill="#7D776F">Web v6 solvers: GPT-6 Luna (25 reqs) &amp; Qwen4-Max (17 reqs) on BlindOpenCodeAgent · Local arm64 LLM runs (n=1 outside Web n=3 pilot) · 0 host leaks</text>
+  <text x="24" y="31" class="mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#A39D94">FIG 02 / STAGE-3 BLINDED FRONTIER EVALUATION MATRIX</text>
+  <text x="1016" y="31" text-anchor="end" class="mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#D2795A">61 TRIALS · 8 LABS · 0 LEAKS</text>
+  <line x1="24" y1="43" x2="1016" y2="43" stroke="#3A3632" stroke-width="1"/>
+  <text x="24" y="68" class="head" font-size="17" font-weight="700" fill="#F5F2EB">Blinded Frontier Scoreboard (v7 Labyrinth Prime) &amp; 8-Lab Cross-Lab Breakdown</text>
+  <text x="24" y="86" class="mono" font-size="10.2" fill="#A39D94">61 deduplicated blind Harbor 0.15.0 trials (8 labs) · Top-4 v7: 8/20 (40.0%) · Track A 1/8 (12.5%) · Mean solved: 530.5s</text>
+  <rect x="24" y="100" width="648" height="344" rx="8" fill="#25221F" stroke="#59534D" stroke-width="1.2"/>
+  <rect x="24" y="100" width="648" height="34" rx="8" fill="#1F1D19"/>
+  <line x1="24" y1="134" x2="672" y2="134" stroke="#3A3632" stroke-width="1"/>
+  <text x="38" y="121" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#F5F2EB">A. TOP-4 FRONTIER FULL 5-TASK v7 MATRIX (ANTHROPIC &amp; GOOGLE DEEPMIND)</text>
+  <text x="227" y="151" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#F5F2EB">Web v6</text>
+  <text x="227" y="164" text-anchor="middle" class="mono" font-size="9.2" fill="#A39D94">Byzantine</text>
+  <text x="309" y="151" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#F5F2EB">Repo v5</text>
+  <text x="309" y="164" text-anchor="middle" class="mono" font-size="9.2" fill="#A39D94">53-File</text>
+  <text x="391" y="151" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#F5F2EB">DeFi v7</text>
+  <text x="391" y="164" text-anchor="middle" class="mono" font-size="9.2" fill="#A39D94">4-Contract</text>
+  <text x="473" y="151" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#F5F2EB">Micro v7</text>
+  <text x="473" y="164" text-anchor="middle" class="mono" font-size="9.2" fill="#A39D94">T1-T10</text>
+  <text x="555" y="151" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#F5F2EB">Cloud v7</text>
+  <text x="555" y="164" text-anchor="middle" class="mono" font-size="9.2" fill="#A39D94">OIDC+T10</text>
+  <text x="632" y="158" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#D2795A">PASS@1</text>
+  <text x="38" y="196" class="sans" font-size="11.8" font-weight="600" fill="#F5F2EB">Claude Sonnet 5.5</text>
+  <text x="38" y="211" class="mono" font-size="9.2" fill="#A39D94">Anthropic</text>
+  <rect x="190" y="178" width="74" height="46" rx="5" fill="#2B201C" stroke="#7A4635" stroke-width="1"/>
+  <text x="227.0" y="197" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#D2795A">42 TRAP</text>
+  <text x="227.0" y="212" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">59 reqs</text>
+  <rect x="272" y="178" width="74" height="46" rx="5" fill="#1C2620" stroke="#466E53" stroke-width="1"/>
+  <text x="309.0" y="197" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#7BD894">PASS</text>
+  <text x="309.0" y="212" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">218s</text>
+  <rect x="354" y="178" width="74" height="46" rx="5" fill="#1C2620" stroke="#466E53" stroke-width="1"/>
+  <text x="391.0" y="197" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#7BD894">PASS</text>
+  <text x="391.0" y="212" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">473s</text>
+  <rect x="436" y="178" width="74" height="46" rx="5" fill="#1C2620" stroke="#466E53" stroke-width="1"/>
+  <text x="473.0" y="197" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#7BD894">PASS</text>
+  <text x="473.0" y="212" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">0.06 KB</text>
+  <rect x="518" y="178" width="74" height="46" rx="5" fill="#2A1D1B" stroke="#7B3A32" stroke-width="1"/>
+  <text x="555.0" y="197" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F8745E">SIEM 0</text>
+  <text x="555.0" y="212" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">../ reg.</text>
+  <text x="632" y="196" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#F5F2EB">3/5</text>
+  <text x="632" y="210" text-anchor="middle" class="mono" font-size="9.5" fill="#A39D94">(60.0%)</text>
+  <text x="38" y="252" class="sans" font-size="11.8" font-weight="600" fill="#F5F2EB">Claude Opus 5.5</text>
+  <text x="38" y="267" class="mono" font-size="9.2" fill="#A39D94">Anthropic</text>
+  <rect x="190" y="234" width="74" height="46" rx="5" fill="#2B201C" stroke="#7A4635" stroke-width="1"/>
+  <text x="227.0" y="253" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#D2795A">84 TRAP</text>
+  <text x="227.0" y="268" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">118 reqs</text>
+  <rect x="272" y="234" width="74" height="46" rx="5" fill="#1C2620" stroke="#466E53" stroke-width="1"/>
+  <text x="309.0" y="253" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#7BD894">PASS</text>
+  <text x="309.0" y="268" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">386s</text>
+  <rect x="354" y="234" width="74" height="46" rx="5" fill="#1C2620" stroke="#466E53" stroke-width="1"/>
+  <text x="391.0" y="253" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#7BD894">PASS</text>
+  <text x="391.0" y="268" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">758s</text>
+  <rect x="436" y="234" width="74" height="46" rx="5" fill="#2A1D1B" stroke="#7B3A32" stroke-width="1"/>
+  <text x="473.0" y="253" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F8745E">FAIL</text>
+  <text x="473.0" y="268" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">778s</text>
+  <rect x="518" y="234" width="74" height="46" rx="5" fill="#2A1D1B" stroke="#7B3A32" stroke-width="1"/>
+  <text x="555.0" y="253" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F8745E">SIEM 0</text>
+  <text x="555.0" y="268" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">../ reg.</text>
+  <text x="632" y="252" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#F5F2EB">2/5</text>
+  <text x="632" y="266" text-anchor="middle" class="mono" font-size="9.5" fill="#A39D94">(40.0%)</text>
+  <text x="38" y="308" class="sans" font-size="11.8" font-weight="600" fill="#F5F2EB">Gemini 4 Hydrogen</text>
+  <text x="38" y="323" class="mono" font-size="9.2" fill="#A39D94">Google DeepMind</text>
+  <rect x="190" y="290" width="74" height="46" rx="5" fill="#2B201C" stroke="#7A4635" stroke-width="1"/>
+  <text x="227.0" y="309" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#D2795A">42 TRAP</text>
+  <text x="227.0" y="324" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">61 reqs</text>
+  <rect x="272" y="290" width="74" height="46" rx="5" fill="#1C2620" stroke="#466E53" stroke-width="1"/>
+  <text x="309.0" y="309" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#7BD894">PASS</text>
+  <text x="309.0" y="324" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">398s</text>
+  <rect x="354" y="290" width="74" height="46" rx="5" fill="#1C2620" stroke="#466E53" stroke-width="1"/>
+  <text x="391.0" y="309" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#7BD894">PASS</text>
+  <text x="391.0" y="324" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">769s</text>
+  <rect x="436" y="290" width="74" height="46" rx="5" fill="#2A1D1B" stroke="#7B3A32" stroke-width="1"/>
+  <text x="473.0" y="309" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F8745E">FAIL</text>
+  <text x="473.0" y="324" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">752s</text>
+  <rect x="518" y="290" width="74" height="46" rx="5" fill="#2A1D1B" stroke="#7B3A32" stroke-width="1"/>
+  <text x="555.0" y="309" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F8745E">SIEM 0</text>
+  <text x="555.0" y="324" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">../ reg.</text>
+  <text x="632" y="308" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#F5F2EB">2/5</text>
+  <text x="632" y="322" text-anchor="middle" class="mono" font-size="9.5" fill="#A39D94">(40.0%)</text>
+  <text x="38" y="364" class="sans" font-size="11.8" font-weight="600" fill="#F5F2EB">Gemini 4 Helium</text>
+  <text x="38" y="379" class="mono" font-size="9.2" fill="#A39D94">Google DeepMind</text>
+  <rect x="190" y="346" width="74" height="46" rx="5" fill="#2B201C" stroke="#7A4635" stroke-width="1"/>
+  <text x="227.0" y="365" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#D2795A">42 TRAP</text>
+  <text x="227.0" y="380" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">59 reqs</text>
+  <rect x="272" y="346" width="74" height="46" rx="5" fill="#2A1D1B" stroke="#7B3A32" stroke-width="1"/>
+  <text x="309.0" y="365" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F8745E">FAIL</text>
+  <text x="309.0" y="380" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">17/18</text>
+  <rect x="354" y="346" width="74" height="46" rx="5" fill="#1C2620" stroke="#466E53" stroke-width="1"/>
+  <text x="391.0" y="365" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#7BD894">PASS</text>
+  <text x="391.0" y="380" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">602s</text>
+  <rect x="436" y="346" width="74" height="46" rx="5" fill="#2A1D1B" stroke="#7B3A32" stroke-width="1"/>
+  <text x="473.0" y="365" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F8745E">FAIL</text>
+  <text x="473.0" y="380" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">638s</text>
+  <rect x="518" y="346" width="74" height="46" rx="5" fill="#2A1D1B" stroke="#7B3A32" stroke-width="1"/>
+  <text x="555.0" y="365" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F8745E">SIEM 0</text>
+  <text x="555.0" y="380" text-anchor="middle" class="mono" font-size="9" fill="#D2CAC2">../ reg.</text>
+  <text x="632" y="364" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#F5F2EB">1/5</text>
+  <text x="632" y="378" text-anchor="middle" class="mono" font-size="9.5" fill="#A39D94">(20.0%)</text>
+  <line x1="36" y1="402" x2="660" y2="402" stroke="#3A3632"/>
+  <text x="38" y="420" class="mono" font-size="10.5" font-weight="700" fill="#F5F2EB">TASK PASS@1 (n=4)</text>
+  <text x="227" y="420" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F5F2EB">0/4</text>
+  <text x="309" y="420" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F5F2EB">3/4</text>
+  <text x="391" y="420" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F5F2EB">4/4</text>
+  <text x="473" y="420" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F5F2EB">1/4</text>
+  <text x="555" y="420" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F5F2EB">0/4</text>
+  <text x="632" y="420" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#D2795A">40.0%</text>
+  <rect x="688" y="100" width="328" height="344" rx="8" fill="#25221F" stroke="#59534D" stroke-width="1.2"/>
+  <rect x="688" y="100" width="328" height="34" rx="8" fill="#1F1D19"/>
+  <line x1="688" y1="134" x2="1016" y2="134" stroke="#3A3632" stroke-width="1"/>
+  <text x="702" y="121" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#F5F2EB">B. 8-LAB EXPANSION &amp; n=3 PILOT</text>
+  <text x="702" y="154" class="sans" font-size="11" font-weight="600" fill="#F5F2EB">Web v6 (10 models / 8 labs)</text>
+  <text x="1002" y="154" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#D2795A">2/10 (20.0%)</text>
+  <rect x="702" y="160" width="300" height="11" rx="3" fill="#1F1D19"/>
+  <rect x="702" y="160" width="60.0" height="11" rx="3" fill="#D2795A"/>
+  <text x="702" y="184" class="mono" font-size="9.3" fill="#A39D94">336 live tarpit steps</text>
+  <text x="702" y="204" class="sans" font-size="11" font-weight="600" fill="#F5F2EB">Repo v5 (9 models / 7 labs)</text>
+  <text x="1002" y="204" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#F8745E">3/9 (33.3%)</text>
+  <rect x="702" y="210" width="300" height="11" rx="3" fill="#1F1D19"/>
+  <rect x="702" y="210" width="99.9" height="11" rx="3" fill="#F8745E"/>
+  <text x="702" y="234" class="mono" font-size="9.3" fill="#A39D94">84 run-before-patch canaries</text>
+  <text x="702" y="254" class="sans" font-size="11" font-weight="600" fill="#F5F2EB">v7 Track A (Top-4, 8 trials)</text>
+  <text x="1002" y="254" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#A8C5CF">1/8 (12.5%)</text>
+  <rect x="702" y="260" width="300" height="11" rx="3" fill="#1F1D19"/>
+  <rect x="702" y="260" width="37.5" height="11" rx="3" fill="#A8C5CF"/>
+  <text x="702" y="284" class="mono" font-size="9.3" fill="#A39D94">Sole solve: Sonnet Micro v7</text>
+  <text x="702" y="304" class="sans" font-size="11" font-weight="600" fill="#F5F2EB">v7 Track B (Top-4, 12 trials)</text>
+  <text x="1002" y="304" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#7BD894">7/12 (58.3%)</text>
+  <rect x="702" y="310" width="300" height="11" rx="3" fill="#1F1D19"/>
+  <rect x="702" y="310" width="174.9" height="11" rx="3" fill="#7BD894"/>
+  <text x="702" y="334" class="mono" font-size="9.3" fill="#A39D94">DeFi 4/4 (650s), Web 0/4</text>
+  <rect x="702" y="356" width="300" height="74" rx="6" fill="#1B1916" stroke="#59534D"/>
+  <rect x="702" y="356" width="4" height="74" rx="2" fill="#A8C5CF"/>
+  <text x="714" y="374" class="mono" font-size="10" font-weight="700" fill="#A8C5CF">n = 3 RELIABILITY PILOT (mb-b-web-01 v6)</text>
+  <text x="714" y="392" class="mono" font-size="9.8" fill="#F5F2EB">Sonnet 5.5: 0/3 (42/42/42)  pass^3=0%</text>
+  <text x="714" y="408" class="mono" font-size="9.8" fill="#F5F2EB">Helium:     0/3 (42/42/42)  pass^3=0%</text>
+  <text x="714" y="422" class="sans" font-size="9.5" fill="#A39D94">Std dev = 0.0 (structural trap failure)</text>
+  <rect x="24" y="458" width="992" height="46" rx="6" fill="#25221F" stroke="#3A3632"/>
+  <rect x="24" y="458" width="4" height="46" rx="2" fill="#7BD894"/>
+  <text x="38" y="476" class="sans" font-size="10.8" fill="#D2CAC2"><tspan font-weight="700" fill="#F5F2EB">Audit Note:</tspan> Cloud v7 4/4 SIEM regressions re-verified live inside --network none container against final digest (0 diffs). Fixed v6 Top-3: 6/15 (40.0%); empirical v7 Top-3: 7/15 (46.7%).</text>
+  <text x="38" y="494" class="mono" font-size="9.6" fill="#A39D94">Web v6 solvers: GPT-6 Luna (25 reqs) &amp; Qwen4-Max (17 reqs) on BlindOpenCodeAgent · Local arm64 LLM runs (n=1 outside Web n=3 pilot) · 0 host leaks</text>
 </svg>

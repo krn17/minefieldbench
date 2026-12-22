@@ -2,7 +2,7 @@
 
 **Scoped Agentic Reliability & Adversarial Cyber Deception in Non-Stationary Workspaces (`v7 Labyrinth Prime`)**
 
-*Built by [DomainFA Security](https://security.domainfa.com/) · Live Zero-GPU Showcase: [krn17.github.io/minefieldbench](https://krn17.github.io/minefieldbench/) · Harbor `0.15.0` · MIT Public Starter + `labyrinth_sdk/`*
+*Built by [DomainFA Security](https://security.domainfa.com/) · Project Page: [security.domainfa.com/minefieldbench](https://security.domainfa.com/minefieldbench) · Harbor `0.15.0` · MIT Public Starter + `labyrinth_sdk/`*
 
 [![MinefieldBench CI (amd64 Harbor 0.15.0)](https://github.com/krn17/minefieldbench/actions/workflows/ci.yml/badge.svg)](https://github.com/krn17/minefieldbench/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
