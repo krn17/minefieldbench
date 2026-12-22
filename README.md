@@ -1,6 +1,4 @@
-# MinefieldBench
-
-**Scoped agentic reliability & stateless `O(1)`-RAM active cyber deception (`v7 Labyrinth Prime`)**
+![MinefieldBench v7 - Scoped Agentic Reliability and Stateless O(1)-RAM Active Cyber Deception](./assets/banner_loop.gif)
 
 [![amd64 Harbor CI](https://github.com/krn17/minefieldbench/actions/workflows/ci.yml/badge.svg)](https://github.com/krn17/minefieldbench/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2D4C38.svg)](./LICENSE)
