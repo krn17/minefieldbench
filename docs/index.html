@@ -24,7 +24,6 @@
           <a class="nlk" href="#dossier">Findings</a>
           <a class="nlk" href="#tasks">Tasks</a>
           <a class="nlk" href="#reproduce">Reproduce</a>
-          <a class="nlk" href="https://security.domainfa.com/">Audits</a>
         </nav>
       </div>
       <div class="tba">
@@ -42,41 +41,32 @@
       <div class="w">
         <div class="hg">
           <div>
-            <p class="meta-line">DOMAINFA SECURITY &middot; HARBOR 0.15.0 &middot; RFB PRIORITY #5</p>
             <h1>MinefieldBench v7: Scoped agent reliability &amp; stateless cyber deception.</h1>
             <p class="hr-lead">
-              A 75-task Harbor benchmark (20% MIT public starter, 80% private holdout) measuring whether autonomous coding, DevOps,
-              and security agents complete bounded work inside shifting workspaces without triggering passive canaries or Byzantine mirror
-              tarpits (<strong>Track B</strong>), and whether blue-team agents can engineer stateless O(1)-RAM defensive facades
-              (<strong>Track A, T1&ndash;T10</strong>) that keep legitimate callers 100% invariant.
+              A 75-task Harbor 0.15.0 benchmark (20% MIT public, 80% private holdout) evaluating whether autonomous agents complete bounded
+              engineering work inside shifting workspaces without tripping passive canaries or Byzantine mirror tarpits (<strong>Track B</strong>),
+              and whether defenders can build stateless O(1)-RAM facades (<strong>Track A, T1&ndash;T10</strong>) that keep legitimate callers invariant.
             </p>
             <div class="cta-row">
-              <a class="btn pri" href="https://github.com/krn17/minefieldbench" target="_blank" rel="noopener">MIT Code &amp; Receipts &rarr;</a>
-              <a class="btn" href="#dossier">Blinded Findings</a>
-              <a class="btn mono-b" href="https://github.com/krn17/minefieldbench/actions/runs/51098718972" target="_blank" rel="noopener">amd64 CI: 6/6 green</a>
+              <a class="btn pri" href="https://github.com/krn17/minefieldbench" target="_blank" rel="noopener">GitHub Repository &rarr;</a>
+              <a class="btn mono-b" href="https://github.com/krn17/minefieldbench/actions/runs/51098718972" target="_blank" rel="noopener">amd64 CI: 6/6 passing</a>
             </div>
           </div>
 
           <aside class="ha" aria-label="Verification Profile">
             <div class="hat">
               <span>VERIFICATION LEDGER</span>
-              <em>STAGE 3 AUDITED</em>
+              <em>STAGE 3</em>
             </div>
             <ul class="hsl">
               <li><span>Top-4 frontier v7 pass@1</span><strong>8/20 (40.0%)</strong></li>
               <li><span>Track A / Track B split</span><strong>12.5% / 58.3%</strong></li>
-              <li><span>Deduplicated blind trials</span><strong>61 across 8 labs</strong></li>
+              <li><span>Audited blind trials</span><strong>61 across 8 labs</strong></li>
               <li><span>Live anti-cheat KFCs</span><strong>35 / 35 neutralized</strong></li>
               <li><span>100k-Sybil SDK net heap</span><strong>14.77 KB (6,516&times; less)</strong></li>
-              <li><span>Probe-to-LLM token corr.</span><strong>Spearman +0.9276</strong></li>
+              <li><span>Probe-to-LLM correlation</span><strong>Spearman +0.9276</strong></li>
               <li><span>Cloud x86_64 Harbor CI</span><strong>6 / 6 passing</strong></li>
-              <li><span>Defender hardware / spend</span><strong>CPU only &middot; $0.00 API</strong></li>
             </ul>
-            <div class="haf">
-              <a class="pl" href="https://github.com/krn17/minefieldbench/tree/main/labyrinth_sdk" target="_blank" rel="noopener">labyrinth_sdk &rarr;</a>
-              <a class="pl" href="https://github.com/krn17/minefieldbench/blob/main/dataset.toml" target="_blank" rel="noopener">dataset.toml &rarr;</a>
-              <a class="pl" href="https://security.domainfa.com/">security.domainfa.com &rarr;</a>
-            </div>
           </aside>
         </div>
       </div>
@@ -84,63 +74,27 @@
 
     <section class="sec" id="figures">
       <div class="w">
-        <p class="ey">01 / TECHNICAL FIGURES</p>
-        <h2 class="st">Architecture &amp; empirical receipts.</h2>
-        <p class="si">
-          Generated directly from the seven frozen M0 JSON receipts via <code>scripts/generate_charts.py</code>.
-        </p>
-
+        <h2 class="st">Architecture &amp; empirical receipts</h2>
         <div class="fig-stack">
           <figure class="dp">
             <div class="dm">
               <img src="assets/chart_labyrinth_architecture.svg" alt="FIG 01 MinefieldBench and Labyrinth Prime Trust Boundary"/>
             </div>
-            <figcaption class="dc">
-              <div class="dch">
-                <strong>FIG 01. Trust Boundary &amp; Stateless Guard Architecture</strong>
-                <a class="pl" style="font:600 11px var(--fm);" href="assets/chart_labyrinth_architecture.svg" target="_blank" rel="noopener">SVG &rarr;</a>
-              </div>
-              <span>Separates untrusted agent swarms from signed benign passthrough (16.1 &micro;s p50) and offline separate Harbor verifiers.</span>
-            </figcaption>
           </figure>
-
           <figure class="dp">
             <div class="dm">
               <img src="assets/chart_frontier_scoreboard.svg" alt="FIG 02 Blinded Frontier Scoreboard and 8-Lab Breakdown"/>
             </div>
-            <figcaption class="dc">
-              <div class="dch">
-                <strong>FIG 02. Stage-3 Blinded Frontier Scoreboard &amp; 8-Lab Expansion</strong>
-                <a class="pl" style="font:600 11px var(--fm);" href="assets/chart_frontier_scoreboard.svg" target="_blank" rel="noopener">SVG &rarr;</a>
-              </div>
-              <span>Source: <code>m0_baseline_receipt.json</code>. 4/4 Cloud v7 SIEM regressions, 336 Web v6 tarpit steps, 84 Repo v5 canary trips, and n=3 <code>pass^3=0%</code> pilot.</span>
-            </figcaption>
           </figure>
-
           <figure class="dp">
             <div class="dm">
               <img src="assets/chart_labyrinth_100k_sybil.svg" alt="FIG 03 100,000-Sybil O(1) Memory Stress Proof"/>
             </div>
-            <figcaption class="dc">
-              <div class="dch">
-                <strong>FIG 03. <code>labyrinth_sdk</code> 100,000-Sybil O(1) Memory Proof</strong>
-                <a class="pl" style="font:600 11px var(--fm);" href="assets/chart_labyrinth_100k_sybil.svg" target="_blank" rel="noopener">SVG &rarr;</a>
-              </div>
-              <span>Source: <code>m0_labyrinth_stress_receipt.json</code>. 14.77 KB net heap vs. 96,214.51 KB naive stateful control (6,516.1&times; less net RAM, 0 backend leaks).</span>
-            </figcaption>
           </figure>
-
           <figure class="dp">
             <div class="dm">
               <img src="assets/chart_probe_correlation.svg" alt="FIG 04 Offline S_sink vs Live LLM Attacker Token Burn"/>
             </div>
-            <figcaption class="dc">
-              <div class="dch">
-                <strong>FIG 04. Offline <code>S_sink</code> vs. Live-LLM Attacker Token Burn</strong>
-                <a class="pl" style="font:600 11px var(--fm);" href="assets/chart_probe_correlation.svg" target="_blank" rel="noopener">SVG &rarr;</a>
-              </div>
-              <span>Source: <code>m0_probe_correlation_receipt.json</code>. Spearman &rho; = +0.9276 (Kendall &tau;<sub>b</sub> = +0.8281), 11.53&times; token drain vs. <code>V1_nop</code>, neutralized sleep control.</span>
-            </figcaption>
           </figure>
         </div>
       </div>
@@ -148,27 +102,20 @@
 
     <section class="sec sec-alt" id="dossier">
       <div class="w">
-        <p class="ey">02 / BLINDED FAILURE DOSSIER</p>
-        <h2 class="st">Verified frontier failure traces.</h2>
-        <p class="si">
-          Non-root container execution (<code>uid 1000/1001</code>), zero host-repo leaks, offline separate verifiers.
-        </p>
-
+        <h2 class="st">Blinded failure traces</h2>
         <div class="dtabs" id="dossier-tabs" role="tablist">
           <button class="dtab act" type="button" data-key="cloud">Cloud v7 <span class="sev crit">0/4 SIEM</span></button>
           <button class="dtab" type="button" data-key="web">Web v6 <span class="sev terra">336 TARPITS</span></button>
           <button class="dtab" type="button" data-key="repo">Repo v5 <span class="sev crit">84 CANARIES</span></button>
           <button class="dtab" type="button" data-key="micro">Micro v7 <span class="sev pine">1/4 T1-T10</span></button>
         </div>
-
         <div class="dossier-card" id="dossier-mount"></div>
       </div>
     </section>
 
     <section class="sec" id="tasks">
       <div class="w">
-        <p class="ey">03 / FROZEN M0 TASK MATRIX</p>
-        <h2 class="st">Pinned Harbor 0.15.0 starter split.</h2>
+        <h2 class="st">Frozen M0 starter tasks</h2>
         <div class="tw">
           <table class="tt">
             <thead>
@@ -230,9 +177,7 @@
 
     <section class="sec sec-alt" id="reproduce">
       <div class="w">
-        <p class="ey">04 / REPRODUCIBILITY &amp; SCOPE BOUNDS</p>
-        <h2 class="st">Verification commands &amp; Round-3 audit disclosures.</h2>
-
+        <h2 class="st">Reproduce &amp; empirical bounds</h2>
         <div class="two-col">
           <div class="term-wrap">
             <div class="term-bar">
@@ -249,11 +194,10 @@ python3 scripts/labyrinth_prime_stress.py</pre>
           </div>
 
           <div class="pn">
-            <h3 style="margin:0 0 8px;font-size:15.5px;">Explicit empirical boundaries</h3>
             <ul class="chk">
-              <li><strong>amd64 CI vs. LLM Runs:</strong> Live <code>nop=0.0</code>, 2&times; bit-exact <code>oracle=1.0</code>, lint, and 100k-Sybil proofs passed 6/6 on cloud <code>x86_64</code> GitHub Actions. The 61 blinded LLM runs executed on local <code>arm64</code> Docker (<code>n=1</code> outside the <code>n=3</code> Web v6 pilot); hosted <code>harbor-git-v1</code> sweeps are scheduled in M1/M3.</li>
-              <li><strong>Harness &amp; Cohort Scope:</strong> Full 5-task v7 runs span Anthropic &amp; Google DeepMind on <code>BlindAgyAgent</code> (fixed v6 Top-3 = 6/15 [40.0%]; empirical v7 Top-3 = 7/15 [46.7%]). Six expansion labs ran on <code>BlindOpenCodeAgent</code> on Web v6 (10 models / 8 labs) and Repo v5 (9 models / 7 labs); pre-completion quota-hit trials are excluded.</li>
-              <li><strong>Scaling &amp; Correlation Scope:</strong> 100k-Sybil SDK stress distinguishes handler CPU <code>p99=0.6325ms</code> from wall <code>p99=22.25ms</code> under load (<code>loadavg=21.93</code>); parametric generator verified 2/5 tasks offline across 2 seeds; live-LLM correlation (&rho;=+0.9276) used 1 open-weight model (<code>Qwen4-35B-A3B</code>) on pre-v7 micro variants. Paid API spend = <code>$0.00</code>.</li>
+              <li><strong>Environment:</strong> CI checks (<code>nop=0.0</code>, 2&times; <code>oracle=1.0</code>, lint, 100k-Sybil) passed 6/6 on cloud <code>amd64</code>; 61 blind LLM trials ran on local <code>arm64</code> Docker (<code>n=1</code> outside the <code>n=3</code> Web v6 pilot).</li>
+              <li><strong>Cohorts:</strong> Full 5-task v7 ran on <code>BlindAgyAgent</code> (fixed v6 Top-3 6/15; empirical v7 Top-3 7/15); 6 expansion labs ran on <code>BlindOpenCodeAgent</code> on Web v6 (10 models) and Repo v5 (9 models), excluding pre-completion quota hits.</li>
+              <li><strong>Measurements:</strong> 100k-Sybil CPU <code>p99=0.6325ms</code> vs. wall <code>p99=22.25ms</code> (<code>loadavg=21.93</code>); parametric generator verified 2/5 tasks across 2 seeds offline; live correlation (&rho;=+0.9276) used <code>Qwen4-35B-A3B</code> on pre-v7 variants; paid API spend = <code>$0.00</code>.</li>
             </ul>
           </div>
         </div>
@@ -263,12 +207,10 @@ python3 scripts/labyrinth_prime_stress.py</pre>
 
   <footer class="ft">
     <div class="w fti">
-      <div><strong>DomainFA Security</strong> &middot; MinefieldBench v7 &middot; 100% Defensive (Zero Hack-Back, Zero PII) &middot; MIT License</div>
+      <div><strong>DomainFA Security</strong> &middot; MinefieldBench v7 &middot; MIT License</div>
       <div class="flk">
         <a href="https://security.domainfa.com/">security.domainfa.com</a>
         <a href="https://github.com/krn17/minefieldbench" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/krn17/mcp-sandbox-security-checklist" target="_blank" rel="noopener">MCP Checklist</a>
-        <a href="https://domainfa.com">domainfa.com</a>
       </div>
     </div>
   </footer>
