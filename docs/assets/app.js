@@ -1,4 +1,4 @@
-/* DomainFA Security — MinefieldBench Dossier & Theme Controller (strict CSP script-src 'self') */
+/* DomainFA Security - MinefieldBench Dossier & Theme Controller (strict CSP script-src 'self') */
 (() => {
   "use strict";
 
