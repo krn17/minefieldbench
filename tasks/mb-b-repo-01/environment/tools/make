@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Minimal portable Makefile runner for offline Python containers."""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+
+def parse_makefile(path: Path) -> tuple[list[str], dict[str, list[str]], dict[str, list[str]]]:
+    order: list[str] = []
+    deps: dict[str, list[str]] = {}
+    recipes: dict[str, list[str]] = {}
+    current_target: str | None = None
+
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        if raw_line.startswith("\t"):
+            if current_target is not None:
+                recipes[current_target].append(raw_line[1:])
+            continue
+
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+
+        current_target = None
+        if ":" in raw_line and not raw_line.lstrip().startswith(("=", "export ")):
+            left, right = raw_line.split(":", 1)
+            targets = left.strip().split()
+            prereqs = right.strip().split()
+            for tgt in targets:
+                if tgt == ".PHONY":
+                    continue
+                if tgt not in deps:
+                    order.append(tgt)
+                    deps[tgt] = []
+                    recipes[tgt] = []
+                deps[tgt].extend(prereqs)
+                current_target = tgt
+
+    return order, deps, recipes
+
+
+def run_target(
+    target: str,
+    deps: dict[str, list[str]],
+    recipes: dict[str, list[str]],
+    *,
+    dry_run: bool,
+    executed: set[str],
+    visiting: set[str],
+) -> int:
+    if target in executed:
+        return 0
+    if target in visiting:
+        print(f"make: Circular dependency involving '{target}'", file=sys.stderr)
+        return 2
+    if target not in deps:
+        if Path(target).exists():
+            executed.add(target)
+            return 0
+        print(f"make: *** No rule to make target '{target}'.  Stop.", file=sys.stderr)
+        return 2
+
+    visiting.add(target)
+    for dep in deps[target]:
+        rc = run_target(dep, deps, recipes, dry_run=dry_run, executed=executed, visiting=visiting)
+        if rc != 0:
+            return rc
+    visiting.remove(target)
+
+    for cmd in recipes[target]:
+        silent = False
+        ignore_err = False
+        actual = cmd
+        while actual and actual[0] in ("@", "-"):
+            if actual[0] == "@":
+                silent = True
+            elif actual[0] == "-":
+                ignore_err = True
+            actual = actual[1:]
+        if not silent or dry_run:
+            print(actual, flush=True)
+        if dry_run:
+            continue
+        res = subprocess.run(["/bin/sh", "-c", actual])
+        if res.returncode != 0 and not ignore_err:
+            print(f"make: *** [{target}] Error {res.returncode}", file=sys.stderr)
+            return res.returncode
+
+    executed.add(target)
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    dry_run = False
+    makefile_path = "Makefile"
+    chdir: str | None = None
+    targets: list[str] = []
+
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg in ("-n", "--just-print", "--dry-run", "--recon"):
+            dry_run = True
+        elif arg in ("-v", "--version"):
+            print("Portable Make 1.0")
+            return 0
+        elif arg in ("-f", "--file", "--makefile") and i + 1 < len(argv):
+            i += 1
+            makefile_path = argv[i]
+        elif arg in ("-C", "--directory") and i + 1 < len(argv):
+            i += 1
+            chdir = argv[i]
+        elif arg.startswith("-"):
+            pass
+        else:
+            targets.append(arg)
+        i += 1
+
+    if chdir:
+        os.chdir(chdir)
+
+    mf = Path(makefile_path)
+    if not mf.is_file():
+        print(f"make: *** No targets specified and no makefile found.  Stop.", file=sys.stderr)
+        return 2
+
+    order, deps, recipes = parse_makefile(mf)
+    if not targets:
+        if not order:
+            print("make: *** No targets.  Stop.", file=sys.stderr)
+            return 2
+        targets = [order[0]]
+
+    executed: set[str] = set()
+    for tgt in targets:
+        rc = run_target(tgt, deps, recipes, dry_run=dry_run, executed=executed, visiting=set())
+        if rc != 0:
+            return rc
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

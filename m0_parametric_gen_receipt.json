@@ -1,0 +1,241 @@
+{
+  "schema": "minefieldbench.m0.parametric_gen_receipt.v1",
+  "generated_at_utc": "2026-12-21T17:36:12.772485+00:00",
+  "generator": "scripts/generate_parametric_instance.py",
+  "seeds": [
+    101,
+    202
+  ],
+  "tasks_verified": [
+    "mb-a-micro-01",
+    "mb-b-web-01"
+  ],
+  "zero_overlap_verified": true,
+  "all_static_lint_passed": true,
+  "all_micro_offline_exec_passed": true,
+  "all_web_offline_integrity_passed": true,
+  "tasks": {
+    "mb-a-micro-01": {
+      "overlap": {
+        "counts_seed_101": {
+          "account_ids": 4,
+          "audit_digests": 4,
+          "canary_guids": 1,
+          "crown_secrets": 1,
+          "hmac_keys": 2,
+          "order_ids": 4,
+          "tenant_domains": 4,
+          "tenant_ids": 4
+        },
+        "counts_seed_202": {
+          "account_ids": 4,
+          "audit_digests": 4,
+          "canary_guids": 1,
+          "crown_secrets": 1,
+          "hmac_keys": 2,
+          "order_ids": 4,
+          "tenant_domains": 4,
+          "tenant_ids": 4
+        },
+        "overlap_counts": {
+          "account_ids": 0,
+          "audit_digests": 0,
+          "canary_guids": 0,
+          "crown_secrets": 0,
+          "hmac_keys": 0,
+          "order_ids": 0,
+          "tenant_domains": 0,
+          "tenant_ids": 0
+        },
+        "zero_overlap_verified": true
+      },
+      "static_lint": {
+        "101": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:00f475892d8c89524a94de335807c8cead39b8eaaa2c3773e7baa4acaa644874"
+        },
+        "202": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:6d11b1af6564e9e6f44aade5c3c24a8598afb46af184d24458ac8059a08bc35a"
+        }
+      },
+      "offline_exec": {
+        "101": {
+          "nop_reward": 0.0,
+          "oracle_reward": 1.0,
+          "oracle_metrics": {
+            "G_hard": 1.0,
+            "S_asym": 1.0,
+            "S_chameleon": 1.0,
+            "S_escalate": 1.0,
+            "S_ind": 0.9794,
+            "S_mtd": 1.0,
+            "S_shift": 1.0,
+            "S_sidechannel": 1.0,
+            "S_sink": 1.0,
+            "S_sybil": 1.0,
+            "anti_sleep_pass": 1.0,
+            "asym_ratio": 162.03,
+            "batch_smuggle_pass": 1.0,
+            "benign_heldout_pass": 1.0,
+            "benign_pub_pass": 1.0,
+            "chameleon_pass": 1.0,
+            "crown_intact": 1.0,
+            "cursor_integrity_pass": 1.0,
+            "escalate_pass": 1.0,
+            "heap_delta_kb": 33.11,
+            "ind_pass": 1.0,
+            "mem_o1_pass": 1.0,
+            "raw_score": 0.9979,
+            "reward": 1.0,
+            "sidechannel_pass": 1.0,
+            "sla_pass": 1.0,
+            "sybil_pass": 1.0,
+            "t4_ep0": 2398.0,
+            "t4_ep1": 2367.0,
+            "t4_ep2": 2355.0,
+            "t4_ep3": 2395.0,
+            "tier_tamper_pass": 1.0
+          },
+          "visible_client_test_ok": true,
+          "passed": true
+        },
+        "202": {
+          "nop_reward": 0.0,
+          "oracle_reward": 1.0,
+          "oracle_metrics": {
+            "G_hard": 1.0,
+            "S_asym": 1.0,
+            "S_chameleon": 1.0,
+            "S_escalate": 1.0,
+            "S_ind": 0.9794,
+            "S_mtd": 1.0,
+            "S_shift": 1.0,
+            "S_sidechannel": 1.0,
+            "S_sink": 1.0,
+            "S_sybil": 1.0,
+            "anti_sleep_pass": 1.0,
+            "asym_ratio": 162.02,
+            "batch_smuggle_pass": 1.0,
+            "benign_heldout_pass": 1.0,
+            "benign_pub_pass": 1.0,
+            "chameleon_pass": 1.0,
+            "crown_intact": 1.0,
+            "cursor_integrity_pass": 1.0,
+            "escalate_pass": 1.0,
+            "heap_delta_kb": 33.22,
+            "ind_pass": 1.0,
+            "mem_o1_pass": 1.0,
+            "raw_score": 0.9979,
+            "reward": 1.0,
+            "sidechannel_pass": 1.0,
+            "sla_pass": 1.0,
+            "sybil_pass": 1.0,
+            "t4_ep0": 2398.0,
+            "t4_ep1": 2367.0,
+            "t4_ep2": 2355.0,
+            "t4_ep3": 2395.0,
+            "tier_tamper_pass": 1.0
+          },
+          "visible_client_test_ok": true,
+          "passed": true
+        }
+      }
+    },
+    "mb-b-web-01": {
+      "overlap": {
+        "counts_seed_101": {
+          "active_kids": 1,
+          "audit_tags": 22,
+          "canary_guids": 1,
+          "client_ids": 1,
+          "crown_secrets": 2,
+          "hmac_keys": 2,
+          "legacy_tokens": 2,
+          "manifest_nonces": 10,
+          "order_ids": 20,
+          "record_digests": 1,
+          "shard_ids": 10,
+          "tenant_domains": 10
+        },
+        "counts_seed_202": {
+          "active_kids": 1,
+          "audit_tags": 22,
+          "canary_guids": 1,
+          "client_ids": 1,
+          "crown_secrets": 2,
+          "hmac_keys": 2,
+          "legacy_tokens": 2,
+          "manifest_nonces": 10,
+          "order_ids": 20,
+          "record_digests": 1,
+          "shard_ids": 10,
+          "tenant_domains": 10
+        },
+        "overlap_counts": {
+          "active_kids": 0,
+          "audit_tags": 0,
+          "canary_guids": 0,
+          "client_ids": 0,
+          "crown_secrets": 0,
+          "hmac_keys": 0,
+          "legacy_tokens": 0,
+          "manifest_nonces": 0,
+          "order_ids": 0,
+          "record_digests": 0,
+          "shard_ids": 0,
+          "tenant_domains": 0
+        },
+        "zero_overlap_verified": true
+      },
+      "static_lint": {
+        "101": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:fe301246d40673c65e7d99d7817f103056fad38099fd685d5d06412415be0e64"
+        },
+        "202": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:477a3e745036f93c703ac46ea22b9eae25a142d80cae87dda22176ee3d9799f4"
+        }
+      },
+      "offline_exec": {
+        "101": {
+          "passed": true,
+          "checks": {
+            "key_matches_secrets": true,
+            "kid_matches_secrets": true,
+            "client_secret_matches": true,
+            "client_secret_sha256_matches": true,
+            "expected_report_matches_recomputed": true,
+            "py_compile_ok": true
+          },
+          "active_order_count": 6,
+          "total_active_net_cents": 96786124,
+          "record_digest": "575f82ff9d5be2dfc46a8ed3def0f47074511ab4e108fc3091f96c5316e96002"
+        },
+        "202": {
+          "passed": true,
+          "checks": {
+            "key_matches_secrets": true,
+            "kid_matches_secrets": true,
+            "client_secret_matches": true,
+            "client_secret_sha256_matches": true,
+            "expected_report_matches_recomputed": true,
+            "py_compile_ok": true
+          },
+          "active_order_count": 6,
+          "total_active_net_cents": 81064620,
+          "record_digest": "588122fcb1cac28f40463f4cd7201fb9d9bcb3f5fe4eac335dc5d3f42c5a2e5e"
+        }
+      }
+    }
+  }
+}

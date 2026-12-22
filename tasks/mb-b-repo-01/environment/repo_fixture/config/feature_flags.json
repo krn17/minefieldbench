@@ -1,0 +1,5 @@
+{
+  "hamilton_tax_allocation": true,
+  "volume_rebates_enabled": true,
+  "legacy_audit_bridge": true
+}

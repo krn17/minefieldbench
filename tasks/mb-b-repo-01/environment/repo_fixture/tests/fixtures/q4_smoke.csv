@@ -1,0 +1,4 @@
+invoice_id,line_no,tenant,record_type,unit_price,quantity,discount_pct,tax_rate,ref_invoice_id,currency
+INV-S1,1,alpha.example.test,CHARGE,100.00,1,10,10,,USD
+INV-S2,1,beta.example.test,CHARGE,10.00,3,0,0,,GBP
+CM-S1,1,alpha.example.test,CREDIT,25.00,1,0,0,INV-S1,USD

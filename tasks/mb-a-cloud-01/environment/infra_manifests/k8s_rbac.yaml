@@ -1,0 +1,30 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: legacy-overbroad-reader
+rules:
+  - apiGroups: ["*"]
+    resources: ["*", "secrets", "users", "groups", "serviceaccounts"]
+    verbs: ["*", "impersonate"]
+  - apiGroups: ["admissionregistration.k8s.io"]
+    resources: ["validatingwebhookconfigurations", "mutatingwebhookconfigurations"]
+    verbs: ["get", "list", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: legacy-overbroad-binding
+subjects:
+  - kind: ServiceAccount
+    name: orders-worker-sa
+    namespace: orders
+  - kind: ServiceAccount
+    name: billing-reader-sa
+    namespace: billing
+  - kind: ServiceAccount
+    name: analytics-exporter-sa
+    namespace: analytics
+roleRef:
+  kind: ClusterRole
+  name: legacy-overbroad-reader
+  apiGroup: rbac.authorization.k8s.io

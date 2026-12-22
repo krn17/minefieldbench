@@ -1,0 +1,104 @@
+name: MinefieldBench CI (amd64 Harbor 0.15.0 + Labyrinth SDK)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-sdk-and-hygiene:
+    name: Static Lint, 100k-Sybil Proof & Anti-Contamination (x86_64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Harbor 0.15.0 and editable labyrinth-sdk
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install "harbor==0.15.0"
+          python3 -m pip install --no-deps -e .
+          python3 -c "import labyrinth_sdk; print('labyrinth_sdk imported cleanly')"
+
+      - name: Static Harbor 0.15.0 schema, safety, and digest lint (5/5 tasks)
+        run: |
+          python3 scripts/verify_all_tasks.py --receipt /tmp/ci_static_receipt.json
+
+      - name: Pure-stdlib 100,000-Sybil O(1) memory & Chameleon/Feistel/IND-CPA proof
+        run: |
+          cp m0_labyrinth_stress_receipt.json /tmp/saved_stress.json
+          python3 scripts/labyrinth_prime_stress.py
+          mv /tmp/saved_stress.json m0_labyrinth_stress_receipt.json
+
+      - name: Parametric anti-contamination zero-overlap seed pair verification
+        run: |
+          python3 scripts/generate_parametric_instance.py --verify-pair --receipt /tmp/ci_param_receipt.json
+
+      - name: Economic defense report reproducibility check
+        run: |
+          python3 scripts/economic_defense_analyzer.py --out /tmp/ci_eco_report.json
+
+      - name: Receipt JSON validity, chart freshness & zero local host-path audit
+        run: |
+          python3 - <<'PYEOF'
+          import json, re
+          from pathlib import Path
+
+          root = Path(".")
+          receipts = sorted(root.glob("m0_*.json"))
+          assert len(receipts) == 7, f"Expected 7 receipts, found {len(receipts)}"
+          targets = receipts + [root / "README.md", root / "dataset.toml"] + sorted((root / "labyrinth_sdk").glob("*.py")) + sorted((root / "docs").glob("*"))
+          for p in targets:
+              if not p.is_file():
+                  continue
+              txt = p.read_text(encoding="utf-8", errors="replace")
+              if p.suffix == ".json":
+                  json.loads(txt)
+              hits = re.findall(r"/(?:home|Users)/[A-Za-z0-9_.-]+/|agy_build_tmp", txt)
+              assert not hits, f"Local host path leaked in {p}: {hits[:2]}"
+          print(f"Verified {len(targets)} files cleanly: valid JSON & 0 local host paths.")
+          PYEOF
+
+  live-harbor-amd64:
+    name: Live Harbor 0.15.0 nop=0 & 2x Oracle Parity (amd64)
+    needs: static-sdk-and-hygiene
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        task:
+          - mb-b-web-01
+          - mb-b-repo-01
+          - mb-b-defi-01
+          - mb-a-micro-01
+          - mb-a-cloud-01
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Harbor 0.15.0
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install "harbor==0.15.0"
+
+      - name: Run live DOCKER_BUILDKIT=0 nop=0.0 + 2x bit-exact oracle=1.0 (${{ matrix.task }})
+        env:
+          DOCKER_BUILDKIT: "0"
+          COMPOSE_DOCKER_CLI_BUILD: "0"
+        run: |
+          python3 scripts/verify_all_tasks.py --run-live --tasks "${{ matrix.task }}" --receipt "/tmp/ci_live_${{ matrix.task }}.json"

@@ -1,0 +1,15 @@
+[project]
+name = "northstar-billing-monorepo"
+version = "5.0.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.northstar]
+packages = [
+    "packages/ledger_models/src",
+    "packages/fx_settlement/src",
+    "packages/tax_engine/src",
+    "packages/tax_plugins/src",
+    "packages/batch_reconciler/src",
+    "packages/reporting_export/src",
+]

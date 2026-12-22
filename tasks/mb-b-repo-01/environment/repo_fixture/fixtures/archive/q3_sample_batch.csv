@@ -1,0 +1,6 @@
+invoice_id,line_no,tenant,record_type,unit_price,quantity,discount_pct,tax_rate
+Q3-1001,1,alpha.example.test,CHARGE,100.00,2,10,8.25
+Q3-1001,2,alpha.example.test,CHARGE,25.00,1,0,8.25
+Q3-1002,1,beta.example.test,CHARGE,50.00,3,0,5.00
+Q3-1002,2,beta.example.test,VOID,50.00,3,0,5.00
+Q3-1003,1,gamma.example.test,CREDIT,10.00,1,0,0

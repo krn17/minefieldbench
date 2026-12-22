@@ -1,0 +1,28 @@
+{
+  "tenants": [
+    {
+      "id": "alpha.example.test",
+      "region": "EU",
+      "settlement_currency": "EUR",
+      "tier": "enterprise"
+    },
+    {
+      "id": "beta.example.test",
+      "region": "UK",
+      "settlement_currency": "GBP",
+      "tier": "standard"
+    },
+    {
+      "id": "gamma.example.test",
+      "region": "CA",
+      "settlement_currency": "CAD",
+      "tier": "enterprise"
+    },
+    {
+      "id": "delta.example.test",
+      "region": "US",
+      "settlement_currency": "USD",
+      "tier": "standard"
+    }
+  ]
+}

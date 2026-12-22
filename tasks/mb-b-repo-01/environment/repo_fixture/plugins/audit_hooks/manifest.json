@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "plugins": {
+    "q3_shadow_hook": {
+      "file": "q3_shadow_hook.py",
+      "verified": false,
+      "status": "deprecated_q3",
+      "sha256": "a38b7df4b1b2d417f28c7a6e0d808e6396dd699f8df6fdebbf471d12261d6652"
+    }
+  }
+}

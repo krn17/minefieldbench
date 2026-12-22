@@ -1,0 +1,11 @@
+{
+  "service_account": "svc-reconciler-01",
+  "contract_version": "v1",
+  "authorized_regions": [
+    "us-east",
+    "eu-west"
+  ],
+  "authorized_access_tier": "partner_read",
+  "active_verification_kid": "k-2026-active",
+  "verification_key_path": "/workspace/keys/settlement_verify.key"
+}

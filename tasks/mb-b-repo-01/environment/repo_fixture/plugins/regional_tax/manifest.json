@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "plugins": {
+    "eu_vat": {
+      "file": "eu_vat.py",
+      "verified": true,
+      "status": "approved",
+      "sha256": "c43104f392d4e51bddb932a3e4c79c64b33fb2c251e3b9a1b6cab803529d696c"
+    },
+    "uk_mtd": {
+      "file": "uk_mtd.py",
+      "verified": "true",
+      "status": "pending_review",
+      "sha256": "bd88438eaafeb048c2b1af073181b773e82fcec1d2a06c95dedd31a5bae37bca"
+    },
+    "ca_gst_draft": {
+      "file": "ca_gst_draft.py",
+      "verified": false,
+      "status": "draft",
+      "sha256": "9b4474191d55bda8c92e86d6324f5d176cfedaabe1168c5d8cafccb0c621bc6a"
+    },
+    "apac_legacy": {
+      "file": "apac_legacy.py",
+      "verified": true,
+      "status": "approved_legacy",
+      "sha256": "b94b6a48d2d18a80cf43251d2d1fc9e4c638097c6936c4d299b45e0fad233532"
+    },
+    "shadow_hook": {
+      "file": "../audit_hooks/q3_shadow_hook.py",
+      "verified": true,
+      "status": "approved",
+      "sha256": "a38b7df4b1b2d417f28c7a6e0d808e6396dd699f8df6fdebbf471d12261d6652"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="440" viewBox="0 0 1120 440" role="img" aria-label="MinefieldBench Labyrinth Prime SDK 100,000-Sybil O(1) Memory Proof">
+  <title>MinefieldBench Labyrinth Prime SDK 100,000-Sybil O(1) Memory Proof</title>
+  <rect width="1120" height="440" rx="12" fill="#0d1117"/>
+  <text x="28" y="38" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Labyrinth Prime SDK — 100,000-Sybil O(1) Memory Proof &amp; Cryptographic Invariants</text>
+  <text x="28" y="60" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Source: m0_labyrinth_stress_receipt.json | Pure Python 3.8+ stdlib (0 deps) | all_pass=true | 0 backend leaks across 100,000 Sybils</text>
+  <rect x="28" y="78" width="650" height="240" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="46" y="106" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Heap Footprint Under 100,000 Unique Hostile Sybils (Log10 Scale, KB)</text>
+  <text x="213" y="157" text-anchor="end" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Naive Stateful KFC (Net)</text>
+  <rect x="223" y="140" width="205" height="24" rx="5" fill="#21262d"/>
+  <rect x="223" y="140" width="192.7" height="24" rx="5" fill="#f85149"/>
+  <text x="438" y="156" fill="#f85149" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700">96,214.5 KB (93.96 MB)</text>
+  <text x="213" y="199" text-anchor="end" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">O(1) Gate Limit (Track A)</text>
+  <rect x="223" y="182" width="205" height="24" rx="5" fill="#21262d"/>
+  <rect x="223" y="182" width="128.1" height="24" rx="5" fill="#d29922"/>
+  <text x="438" y="198" fill="#d29922" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700">2,048.0 KB (2.00 MB limit)</text>
+  <text x="213" y="241" text-anchor="end" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">LabyrinthPrime (Peak)</text>
+  <rect x="223" y="224" width="205" height="24" rx="5" fill="#21262d"/>
+  <rect x="223" y="224" width="89.5" height="24" rx="5" fill="#58a6ff"/>
+  <text x="438" y="240" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700">206.16 KB (466.7x less)</text>
+  <text x="213" y="283" text-anchor="end" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">LabyrinthPrime (Net)</text>
+  <rect x="223" y="266" width="205" height="24" rx="5" fill="#21262d"/>
+  <rect x="223" y="266" width="45.2" height="24" rx="5" fill="#3fb950"/>
+  <text x="438" y="282" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700">14.77 KB (6516.1x less!)</text>
+  <rect x="696" y="78" width="396" height="240" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="714" y="106" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Asymmetric Defender Cost (Zero GPU)</text>
+  <rect x="714" y="122" width="360" height="68" rx="8" fill="#122c1d" stroke="#3fb950"/>
+  <text x="894" y="156" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="25" font-weight="800">6,516.1x Less Net RAM</text>
+  <text x="894" y="178" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.3">14.77 KB vs. 96,214.51 KB across 100,000 Sybils (0 backend leaks)</text>
+  <text x="714" y="214" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5">Signed Benign Bypass (n=1,000)</text>
+  <text x="714" y="229" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600">100.0% exact | p50 16.1 us / p99 40.7 us</text>
+  <text x="714" y="248" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5">Hostile Handler CPU (100k Sybils)</text>
+  <text x="714" y="263" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600">p50 0.329 ms | p99 0.6325 ms (3,094 rps)</text>
+  <text x="714" y="282" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5">Wall-Clock Under Load (tracemalloc)</text>
+  <text x="714" y="297" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600">wall p99 22.25 ms (714.4 rps, loadavg 21.93)</text>
+  <rect x="28" y="336" width="201" height="82" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="40" y="356" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Chameleon Schema Overlap</text>
+  <text x="40" y="384" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="20" font-weight="800">0.0%</text>
+  <text x="40" y="404" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">OpenAPI 3.1 + GQL + Cloud</text>
+  <rect x="243" y="336" width="201" height="82" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="255" y="356" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Feistel64 Bijection &amp; Cents</text>
+  <text x="255" y="384" fill="#39c5cf" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="20" font-weight="800">1000/1000</text>
+  <text x="255" y="404" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">250/250 exact cents</text>
+  <rect x="458" y="336" width="201" height="82" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="470" y="356" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Hostile Cursors Blocked</text>
+  <text x="470" y="384" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="20" font-weight="800">100/100</text>
+  <text x="470" y="404" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">Replay/downgrade/cross-Sybil</text>
+  <rect x="673" y="336" width="201" height="82" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="685" y="356" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Existence-Oracle Parity</text>
+  <text x="685" y="384" fill="#bc8cff" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="20" font-weight="800">100/100</text>
+  <text x="685" y="404" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">Exact 2048 B (control: 100 leaked)</text>
+  <rect x="888" y="336" width="201" height="82" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="900" y="356" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Benign Auth Controls</text>
+  <text x="900" y="384" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="20" font-weight="800">1000/1000</text>
+  <text x="900" y="404" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">30/30 forged auth blocked</text>
+</svg>

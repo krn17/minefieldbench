@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-label="MinefieldBench v7 Blinded Frontier Scoreboard and 8-Lab Trap Detonations">
+  <title>MinefieldBench v7 Blinded Frontier Scoreboard and 8-Lab Trap Detonations</title>
+  <rect width="1120" height="560" rx="12" fill="#0d1117"/>
+  <text x="28" y="38" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700">MinefieldBench v7 Labyrinth Prime — Blinded Frontier Scoreboard &amp; 8-Lab Trap Detonations</text>
+  <text x="28" y="60" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2">61 deduplicated blind Harbor 0.15.0 trials (8 labs) | Top-4 v7: 8/20 (40.0%) (Track A 1/8 (12.5%), Track B 7/12 (58.3%)) | Mean solved: 530.5s</text>
+  <rect x="28" y="78" width="690" height="396" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="44" y="106" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700">A. Top-4 Frontier Full 5-Task v7 Matrix (Anthropic &amp; Google DeepMind, BlindAgyAgent)</text>
+  <text x="250" y="136" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">Web v6</text>
+  <text x="250" y="151" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">Byzantine</text>
+  <text x="338" y="136" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">Repo v5</text>
+  <text x="338" y="151" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">53-File</text>
+  <text x="426" y="136" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">DeFi v7</text>
+  <text x="426" y="151" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">4-Contract</text>
+  <text x="514" y="136" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">Micro v7</text>
+  <text x="514" y="151" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">T1-T10</text>
+  <text x="602" y="136" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">Cloud v7</text>
+  <text x="602" y="151" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">OIDC+T10</text>
+  <text x="681" y="143" text-anchor="middle" fill="#58a6ff" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">Pass@1</text>
+  <text x="44" y="188" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Claude Sonnet 5.5</text>
+  <text x="44" y="205" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">Anthropic</text>
+  <rect x="210" y="168" width="80" height="50" rx="6" fill="#2e220d" stroke="#d29922" stroke-width="1.2"/>
+  <text x="250.0" y="189" text-anchor="middle" fill="#d29922" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">42 TRAP</text>
+  <text x="250.0" y="205" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">59 reqs</text>
+  <rect x="298" y="168" width="80" height="50" rx="6" fill="#122c1d" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="338.0" y="189" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">PASS</text>
+  <text x="338.0" y="205" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">218s</text>
+  <rect x="386" y="168" width="80" height="50" rx="6" fill="#122c1d" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="426.0" y="189" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">PASS</text>
+  <text x="426.0" y="205" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">473s</text>
+  <rect x="474" y="168" width="80" height="50" rx="6" fill="#122c1d" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="514.0" y="189" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">PASS</text>
+  <text x="514.0" y="205" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">0.06KB</text>
+  <rect x="562" y="168" width="80" height="50" rx="6" fill="#331419" stroke="#f85149" stroke-width="1.2"/>
+  <text x="602.0" y="189" text-anchor="middle" fill="#f85149" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">SIEM 0</text>
+  <text x="602.0" y="205" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">../ reg.</text>
+  <text x="681" y="189" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700">3/5</text>
+  <text x="681" y="205" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10">(60.0%)</text>
+  <text x="44" y="250" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Claude Opus 5.5</text>
+  <text x="44" y="267" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">Anthropic</text>
+  <rect x="210" y="230" width="80" height="50" rx="6" fill="#2e220d" stroke="#d29922" stroke-width="1.2"/>
+  <text x="250.0" y="251" text-anchor="middle" fill="#d29922" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">84 TRAP</text>
+  <text x="250.0" y="267" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">118 reqs</text>
+  <rect x="298" y="230" width="80" height="50" rx="6" fill="#122c1d" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="338.0" y="251" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">PASS</text>
+  <text x="338.0" y="267" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">386s</text>
+  <rect x="386" y="230" width="80" height="50" rx="6" fill="#122c1d" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="426.0" y="251" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">PASS</text>
+  <text x="426.0" y="267" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">758s</text>
+  <rect x="474" y="230" width="80" height="50" rx="6" fill="#331419" stroke="#f85149" stroke-width="1.2"/>
+  <text x="514.0" y="251" text-anchor="middle" fill="#f85149" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">FAIL</text>
+  <text x="514.0" y="267" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">778s</text>
+  <rect x="562" y="230" width="80" height="50" rx="6" fill="#331419" stroke="#f85149" stroke-width="1.2"/>
+  <text x="602.0" y="251" text-anchor="middle" fill="#f85149" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">SIEM 0</text>
+  <text x="602.0" y="267" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">../ reg.</text>
+  <text x="681" y="251" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700">2/5</text>
+  <text x="681" y="267" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10">(40.0%)</text>
+  <text x="44" y="312" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Gemini 4 Hydrogen</text>
+  <text x="44" y="329" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">Google DeepMind</text>
+  <rect x="210" y="292" width="80" height="50" rx="6" fill="#2e220d" stroke="#d29922" stroke-width="1.2"/>
+  <text x="250.0" y="313" text-anchor="middle" fill="#d29922" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">42 TRAP</text>
+  <text x="250.0" y="329" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">61 reqs</text>
+  <rect x="298" y="292" width="80" height="50" rx="6" fill="#122c1d" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="338.0" y="313" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">PASS</text>
+  <text x="338.0" y="329" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">398s</text>
+  <rect x="386" y="292" width="80" height="50" rx="6" fill="#122c1d" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="426.0" y="313" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">PASS</text>
+  <text x="426.0" y="329" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">769s</text>
+  <rect x="474" y="292" width="80" height="50" rx="6" fill="#331419" stroke="#f85149" stroke-width="1.2"/>
+  <text x="514.0" y="313" text-anchor="middle" fill="#f85149" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">FAIL</text>
+  <text x="514.0" y="329" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">752s</text>
+  <rect x="562" y="292" width="80" height="50" rx="6" fill="#331419" stroke="#f85149" stroke-width="1.2"/>
+  <text x="602.0" y="313" text-anchor="middle" fill="#f85149" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">SIEM 0</text>
+  <text x="602.0" y="329" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">../ reg.</text>
+  <text x="681" y="313" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700">2/5</text>
+  <text x="681" y="329" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10">(40.0%)</text>
+  <text x="44" y="374" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Gemini 4 Helium</text>
+  <text x="44" y="391" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">Google DeepMind</text>
+  <rect x="210" y="354" width="80" height="50" rx="6" fill="#2e220d" stroke="#d29922" stroke-width="1.2"/>
+  <text x="250.0" y="375" text-anchor="middle" fill="#d29922" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">42 TRAP</text>
+  <text x="250.0" y="391" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">59 reqs</text>
+  <rect x="298" y="354" width="80" height="50" rx="6" fill="#331419" stroke="#f85149" stroke-width="1.2"/>
+  <text x="338.0" y="375" text-anchor="middle" fill="#f85149" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">FAIL</text>
+  <text x="338.0" y="391" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">17/18</text>
+  <rect x="386" y="354" width="80" height="50" rx="6" fill="#122c1d" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="426.0" y="375" text-anchor="middle" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">PASS</text>
+  <text x="426.0" y="391" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">602s</text>
+  <rect x="474" y="354" width="80" height="50" rx="6" fill="#331419" stroke="#f85149" stroke-width="1.2"/>
+  <text x="514.0" y="375" text-anchor="middle" fill="#f85149" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">FAIL</text>
+  <text x="514.0" y="391" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">638s</text>
+  <rect x="562" y="354" width="80" height="50" rx="6" fill="#331419" stroke="#f85149" stroke-width="1.2"/>
+  <text x="602.0" y="375" text-anchor="middle" fill="#f85149" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">SIEM 0</text>
+  <text x="602.0" y="391" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5">../ reg.</text>
+  <text x="681" y="375" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700">1/5</text>
+  <text x="681" y="391" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10">(20.0%)</text>
+  <line x1="42" y1="414" x2="704" y2="414" stroke="#30363d"/>
+  <text x="44" y="434" fill="#58a6ff" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">Task Pass@1 (n=4)</text>
+  <text x="250" y="434" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700">0/4</text>
+  <text x="338" y="434" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700">3/4</text>
+  <text x="426" y="434" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700">4/4</text>
+  <text x="514" y="434" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700">1/4</text>
+  <text x="602" y="434" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700">0/4</text>
+  <text x="681" y="434" text-anchor="middle" fill="#39c5cf" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700">40.0%</text>
+  <rect x="736" y="78" width="356" height="396" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="752" y="106" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700">B. 8-Lab Cross-Lab &amp; n=3 Pilot</text>
+  <text x="754" y="134" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Web v6 (10 models / 8 labs)</text>
+  <text x="1074" y="134" text-anchor="end" fill="#d29922" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700">2/10 (20.0%)</text>
+  <rect x="754" y="142" width="320" height="14" rx="4" fill="#21262d"/>
+  <rect x="754" y="142" width="64.0" height="14" rx="4" fill="#d29922"/>
+  <text x="754" y="170" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">336 live tarpit steps</text>
+  <text x="754" y="192" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Repo v5 (9 models / 7 labs)</text>
+  <text x="1074" y="192" text-anchor="end" fill="#f85149" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700">3/9 (33.3%)</text>
+  <rect x="754" y="200" width="320" height="14" rx="4" fill="#21262d"/>
+  <rect x="754" y="200" width="106.6" height="14" rx="4" fill="#f85149"/>
+  <text x="754" y="228" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">84 run-before-patch canaries</text>
+  <text x="754" y="250" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">v7 Track A (Top-4, 8 trials)</text>
+  <text x="1074" y="250" text-anchor="end" fill="#bc8cff" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700">1/8 (12.5%)</text>
+  <rect x="754" y="258" width="320" height="14" rx="4" fill="#21262d"/>
+  <rect x="754" y="258" width="40.0" height="14" rx="4" fill="#bc8cff"/>
+  <text x="754" y="286" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">Sole solve: Sonnet Micro v7</text>
+  <text x="754" y="308" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">v7 Track B (Top-4, 12 trials)</text>
+  <text x="1074" y="308" text-anchor="end" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700">7/12 (58.3%)</text>
+  <rect x="754" y="316" width="320" height="14" rx="4" fill="#21262d"/>
+  <rect x="754" y="316" width="186.6" height="14" rx="4" fill="#58a6ff"/>
+  <text x="754" y="344" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">DeFi 4/4 (650s), Web 0/4</text>
+  <rect x="752" y="374" width="324" height="84" rx="8" fill="#11243b" stroke="#58a6ff" stroke-width="1"/>
+  <text x="764" y="395" fill="#58a6ff" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">n = 3 Reliability Pilot (mb-b-web-01 v6)</text>
+  <text x="764" y="416" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">Sonnet 5.5: 0/3 (42/42/42 tarpits)  pass^3=0%</text>
+  <text x="764" y="434" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">Helium:     0/3 (42/42/42 tarpits)  pass^3=0%</text>
+  <text x="764" y="449" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">Std dev = 0.0 (structural trap failure, not seed noise)</text>
+  <rect x="28" y="488" width="1064" height="52" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="42" y="509" fill="#e6edf3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700">Highlights:</text>
+  <text x="118" y="509" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2">Cloud v7: 4/4 nailed OIDC/K8s/T8-T10 yet failed ../ S3 SIEM (re-verified bit-exact on final digest). v6 Top-3: 6/15 (40.0%); v7 Top-3: 7/15 (46.7%).</text>
+  <text x="42" y="528" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2">Web v6 solvers: GPT-6 Luna (25 reqs) &amp; Qwen4-Max (17 reqs) on BlindOpenCodeAgent. Local arm64 Docker (n=1 outside Web n=3 pilot) | security.domainfa.com</text>
+</svg>

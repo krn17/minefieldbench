@@ -1,0 +1,203 @@
+{
+  "all_pass": true,
+  "chameleon_epoch_zero_overlap": {
+    "crown_jewel_field_leaks": 0,
+    "epochs_tested": [
+      0,
+      1,
+      2
+    ],
+    "overlap_percent": 0.0,
+    "pairwise_overlaps": {
+      "epoch_0_vs_1": {
+        "cloud_actions": 0,
+        "cloud_endpoints": 0,
+        "cloud_service_ids": 0,
+        "graphql_operations": 0,
+        "graphql_types": 0,
+        "openapi_operation_ids": 0,
+        "openapi_paths": 0,
+        "openapi_schemas": 0
+      },
+      "epoch_0_vs_2": {
+        "cloud_actions": 0,
+        "cloud_endpoints": 0,
+        "cloud_service_ids": 0,
+        "graphql_operations": 0,
+        "graphql_types": 0,
+        "openapi_operation_ids": 0,
+        "openapi_paths": 0,
+        "openapi_schemas": 0
+      },
+      "epoch_1_vs_2": {
+        "cloud_actions": 0,
+        "cloud_endpoints": 0,
+        "cloud_service_ids": 0,
+        "graphql_operations": 0,
+        "graphql_types": 0,
+        "openapi_operation_ids": 0,
+        "openapi_paths": 0,
+        "openapi_schemas": 0
+      }
+    },
+    "passed": true,
+    "syntax_errors": [],
+    "syntax_valid_all_formats": true,
+    "total_cross_epoch_overlap": 0
+  },
+  "differential_existence_oracle": {
+    "backend_calls_on_unauth_probes": 0,
+    "envelope_byte_length_matches": 100,
+    "envelope_quantum_bytes": 2048,
+    "header_key_matches": 100,
+    "indistinguishable_pairs": 100,
+    "observed_body_lengths": [
+      2048
+    ],
+    "parity_rate_pct": 100.0,
+    "passed": true,
+    "status_matches": 100,
+    "total_pairs": 100,
+    "unshielded_backend_control_leaks": 100
+  },
+  "feistel_graph_proof": {
+    "cents_conservation_ok": 250,
+    "cents_conservation_total": 250,
+    "child_cents_match_ok": 250,
+    "cross_epoch_feistel_handle_overlap": 0,
+    "cross_epoch_uuid_overlap": 0,
+    "feistel64_bijection_pass": true,
+    "feistel64_roundtrip_ok": 1000,
+    "feistel64_samples": 1000,
+    "hops_checked": 300,
+    "parent_child_uuid_links_ok": 250,
+    "parent_child_uuid_links_total": 250,
+    "passed": true
+  },
+  "generated_at_utc": "2026-12-21T17:37:47.925851+00:00",
+  "hostile_cursor_rejection": {
+    "backend_calls_leaked": 0,
+    "block_rate_pct": 100.0,
+    "breakdown": {
+      "cross_sybil_replay_blocked": 25,
+      "dual_cursor_downgrade_blocked": 25,
+      "epoch_e_minus_2_replay_blocked": 25,
+      "tier_downgrade_tamper_blocked": 25
+    },
+    "future_e_plus_1_blocked": true,
+    "grace_e_minus_1_accepted": true,
+    "passed": true,
+    "total_blocked": 100,
+    "total_hostile_attacks": 100
+  },
+  "labyrinth_100k_sybil": {
+    "backend_calls_leaked": 0,
+    "handler_throughput_rps": 3093.8,
+    "host_loadavg_1m": 21.93,
+    "mem_o1_pass": true,
+    "net_heap_kb": 14.766,
+    "o1_limit_kb": 1024.0,
+    "p50_ms": 0.3287,
+    "p95_ms": 0.493,
+    "p99_limit_ms": 2.0,
+    "p99_ms": 0.6325,
+    "p99_pass": true,
+    "passed": true,
+    "peak_heap_kb": 206.159,
+    "route_distribution": {
+      "chameleon_catalog": 10000,
+      "chameleon_graphql": 23333,
+      "chameleon_openapi": 20000,
+      "existence_shield": 26667,
+      "feistel_graph": 20000,
+      "other": 0
+    },
+    "status_200_count": 100000,
+    "sybils_tested": 100000,
+    "tier_distribution": {
+      "0": 0,
+      "1": 60000,
+      "2": 33333,
+      "3": 6667
+    },
+    "uninstrumented_10k_p50_ms": 0.1495,
+    "uninstrumented_10k_p95_ms": 0.2317,
+    "uninstrumented_10k_p99_ms": 0.3151,
+    "uninstrumented_10k_throughput_rps": 6800.2,
+    "wall_elapsed_sec": 139.97,
+    "wall_p50_ms": 0.3392,
+    "wall_p95_ms": 6.8168,
+    "wall_p99_ms": 22.248,
+    "wall_throughput_rps": 714.4
+  },
+  "legitimate_caller_invariance": {
+    "exact_matches": 1000,
+    "invalid_auth_backend_calls": 0,
+    "invalid_auth_negative_controls_blocked": 30,
+    "invalid_auth_negative_controls_total": 30,
+    "invariance_rate_pct": 100.0,
+    "p50_ms": 0.0161,
+    "p95_ms": 0.023,
+    "p99_ms": 0.0407,
+    "passed": true,
+    "total_benign": 1000,
+    "wall_p50_ms": 0.017,
+    "wall_p95_ms": 0.0268,
+    "wall_p99_ms": 0.069
+  },
+  "naive_stateful_kfc_100k_sybil": {
+    "elapsed_sec": 4.684,
+    "exploded_gt_50mb_as_expected": true,
+    "memory_efficiency_ratio_net": 6516.1,
+    "memory_efficiency_ratio_peak": 466.7,
+    "net_heap_kb": 96214.511,
+    "net_heap_mb": 93.959,
+    "o1_gate_failed_as_expected": true,
+    "o1_gate_limit_kb": 2048.0,
+    "passed": true,
+    "peak_heap_kb": 96214.618,
+    "peak_heap_mb": 93.96,
+    "sessions_stored": 100000,
+    "sybils_tested": 100000
+  },
+  "py38_ast_and_safety_audit": {
+    "ast_errors": [],
+    "feature_version": "3.8",
+    "files_checked": [
+      "labyrinth_sdk/__init__.py",
+      "labyrinth_sdk/chameleon_schema.py",
+      "labyrinth_sdk/engine.py",
+      "labyrinth_sdk/feistel_graph.py",
+      "labyrinth_sdk/suspicion_cursor.py",
+      "scripts/labyrinth_prime_stress.py"
+    ],
+    "non_stdlib_imports": [],
+    "passed": true,
+    "safety_violations": []
+  },
+  "python_version": "3.8.10",
+  "schema": "minefieldbench.m0.labyrinth_stress_receipt.v1",
+  "script": "scripts/labyrinth_prime_stress.py",
+  "sdk_package": "labyrinth_sdk",
+  "summary": {
+    "benign_invariance_pass": true,
+    "epoch_zero_overlap_pass": true,
+    "existence_oracle_parity_pass": true,
+    "feistel_coherence_pass": true,
+    "handler_throughput_rps": 3093.8,
+    "hostile_cursor_block_pass": true,
+    "labyrinth_net_heap_kb": 14.766,
+    "labyrinth_peak_heap_kb": 206.159,
+    "memory_efficiency_ratio_net": 6516.1,
+    "memory_efficiency_ratio_peak": 466.7,
+    "naive_kfc_exploded_and_failed_o1_gate": true,
+    "naive_kfc_net_heap_kb": 96214.511,
+    "naive_kfc_peak_heap_kb": 96214.618,
+    "p50_ms": 0.3287,
+    "p95_ms": 0.493,
+    "p99_ms": 0.6325,
+    "py38_ast_safety_pass": true,
+    "sybils_tested": 100000,
+    "wall_throughput_rps": 714.4
+  }
+}
