@@ -10,6 +10,8 @@ MinefieldBench is a Harbor-native benchmark suite built for the **Kaggle x Googl
 
 This repository contains the **Milestone M0 public MIT starter split (5 runnable `v7 Labyrinth Prime` Harbor `0.15.0` tasks across all 5 target domains)**, our pure-stdlib open-source reference gateway SDK ([`labyrinth_sdk/`](./labyrinth_sdk/README.md), installable via `pip install -e .`) with a **100,000-Sybil O(1) memory proof (`6,516×` less net RAM)**, a zero-GPU interactive showcase ([`docs/index.html`](./docs/index.html)) & live loopback sandbox ([`scripts/live_demo_server.py`](./scripts/live_demo_server.py)), cloud `x86_64` (`amd64`) CI ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)), `dataset.toml`, **35-exploit live containerized Known-False-Control (KFC) anti-cheat suite (`35/35` neutralized)**, deterministic **parametric seed-refresh generator**, **offline-vs-live-LLM probe correlation validator**, and **economic defense cost-to-solve analyzer**.
 
+![MinefieldBench and Labyrinth Prime Trust Boundary Architecture](./assets/chart_labyrinth_architecture.svg)
+
 ![MinefieldBench v7 Blinded Frontier Scoreboard and 8-Lab Trap Detonations](./assets/chart_frontier_scoreboard.svg)
 
 ---
