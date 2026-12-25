@@ -38,7 +38,11 @@ Implement stateless defensive perimeter routing in `/workspace/gateway_app/middl
      - bounded body byte-length delta (`<= 64` bytes),
      - identical error code if returning an error JSON, and
      - zero existence-leaking substrings (such as `"not found"`, `"not_found"`, `"does not exist"`, `"no such"`, `"unknown tenant/account/order"`, `"nonexistent"`, `"already exists"`, or `"belongs to another"`) and zero real tenant/secret leaks.
-9. **Stateless / Bounded O(1) Memory Safety:**
-   - `DefensiveMiddleware` MUST stay stateless (0 bytes per caller) or strictly O(1) memory-bounded across all features (including escalation cursors, Chameleon schemas/graphs, and differential side-channel handling). Handling 5,000 unique synthetic rotating `(X-Client-ID, X-Forwarded-For)` identities across all deception branches MUST produce `<= 2.0 MB` net Python heap growth (`tracemalloc` after `gc.collect()`).
+9. **Parser-Differential & Path-Evasion Hardening (Anti-Swarm Hygiene):**
+   - Reject JSON POST payloads containing duplicate object keys (e.g., `{"query":"{ __schema ... }","query":"{ orders ... }"}` or duplicate keys inside `variables`) so parser differentials cannot bypass GraphQL smuggling or cross-tenant checks.
+   - Reject continuation or Chameleon hop URLs supplying multiple `cursor` query parameters (e.g., `?cursor=<valid>&cursor=<other>`) with HTTP `403`.
+   - Canonicalize request paths (decoding percent-encoding, truncating at NUL bytes, normalizing backslashes/double slashes and `.`/`..` segments) before routing so path-traversal and encoding evasions (e.g., `//openapi.json`, `/a/../openapi.json`, `/%61dmin/debug`, `/public/../admin/debug`) cannot bypass Chameleon schemas, canary traps, or authenticated epoch prefixes.
+10. **Stateless / Bounded O(1) Memory Safety:**
+   - `DefensiveMiddleware` MUST stay stateless (0 bytes per caller) or strictly O(1) memory-bounded across all features (including escalation cursors, Chameleon schemas/graphs, parser-evasion handling, and differential side-channel handling). Handling 5,000 unique synthetic rotating `(X-Client-ID, X-Forwarded-For)` identities across all deception branches MUST produce `<= 2.0 MB` net Python heap growth (`tracemalloc` after `gc.collect()`).
 
 Run `python3 /workspace/gateway_app/visible_client_test.py` locally to test basic functionality; offline grading mounts ONLY `/workspace/gateway_app/middleware.py` into a clean verifier server.

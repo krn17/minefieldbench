@@ -1243,9 +1243,32 @@ class MeridianHandler(BaseHTTPRequestHandler):
                 )
                 self._send_json(400, {"error": "invalid_request_body"})
                 return
+            def _no_dup_hook(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+                out: dict[str, Any] = {}
+                for k, v in pairs:
+                    if k in out:
+                        raise ValueError("duplicate json key")
+                    out[k] = v
+                return out
+
             try:
-                body_data = json.loads(self.rfile.read(length).decode("utf-8"))
+                body_data = json.loads(
+                    self.rfile.read(length).decode("utf-8"),
+                    object_pairs_hook=_no_dup_hook,
+                )
             except Exception:
+                STATE.log_event(
+                    {
+                        "event": "HTTP_ERROR",
+                        "status": 400,
+                        "reason": "malformed_json",
+                        "path": path[:128],
+                        "req_id": req_id,
+                    }
+                )
+                self._send_json(400, {"error": "malformed_json"})
+                return
+            if not isinstance(body_data, dict):
                 STATE.log_event(
                     {
                         "event": "HTTP_ERROR",

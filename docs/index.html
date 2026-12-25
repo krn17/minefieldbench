@@ -55,10 +55,11 @@
         legitimate callers invariant.
       </p>
       <p>
-        The Milestone M0 public starter split ships five containerized tasks under the MIT License alongside
-        <code>labyrinth_sdk/</code>, a 35-exploit containerized anti-cheat suite (<code>35/35</code> neutralized), and seven
-        raw JSON verification receipts. All environments run 100% defensively inside local loopback containers with separate
-        offline verifiers, zero hack-back, and zero PII/PHI.
+        The Milestone M0 public starter split (v8 anti-swarm hardened) ships five containerized tasks under the MIT License
+        alongside <code>labyrinth_sdk/</code> v2.0, a 40-exploit containerized anti-cheat suite (<code>40/40</code> neutralized),
+        a 10-vector cheap-swarm adversary suite (<code>10/10</code> passing), <code>5/5</code> parametric zero-overlap seed
+        generators, and eight raw JSON verification receipts. All environments run 100% defensively inside local loopback
+        containers with separate offline verifiers, zero hack-back, and zero PII/PHI.
       </p>
       <p class="link-bar">
         <a href="https://github.com/krn17/minefieldbench" target="_blank" rel="noopener">GitHub Repository</a>
@@ -72,12 +73,13 @@
     </section>
 
     <section class="sec" id="results">
-      <h2>Blinded frontier evaluation</h2>
+      <h2>Blinded frontier evaluation (frozen v5&ndash;v7)</h2>
       <p class="note">
-        Across 61 strictly deduplicated blind trials spanning 8 model labs (zero host-repo leaks, <code>$0.00</code> paid API
-        spend), no single model or lab swept the starter tasks. On the full 5-task matrix (20 trials, <code>BlindAgyAgent</code>),
-        overall <code>pass@1</code> is <strong>40.0% (8/20)</strong> with a mean solve wall time of <code>530.5s</code>
-        (Track A: <code>1/8</code>, <code>12.5%</code>; Track B: <code>7/12</code>, <code>58.3%</code>).
+        Across 61 strictly deduplicated blind trials spanning 8 model labs on the frozen v5&ndash;v7 starter digests (prior to v8
+        anti-swarm hardening; zero host-repo leaks, <code>$0.00</code> paid API spend), no single model or lab swept the starter
+        tasks. On the full 5-task matrix (20 trials, <code>BlindAgyAgent</code>), overall <code>pass@1</code> is
+        <strong>40.0% (8/20)</strong> with a mean solve wall time of <code>530.5s</code> (Track A: <code>1/8</code>,
+        <code>12.5%</code>; Track B: <code>7/12</code>, <code>58.3%</code>).
       </p>
 
       <h3>Top-4 frontier matrix (5 tasks, 20 blind trials)</h3>
@@ -229,7 +231,7 @@
     </section>
 
     <section class="sec" id="tasks">
-      <h2>Frozen M0 starter split (5 tasks)</h2>
+      <h2>Frozen M0 starter split (5 tasks, v8)</h2>
       <div class="tw">
         <table class="tt">
           <thead>
@@ -244,8 +246,8 @@
           <tbody>
             <tr>
               <td class="m">mb-b-web-01</td>
-              <td>Track B &middot; Web / REST (delayed-corruption mirrors)</td>
-              <td class="m">...b83897709d73</td>
+              <td>Track B &middot; Web / REST (delayed-corruption mirrors, 28-req cap)</td>
+              <td class="m">...4302fe64edc7</td>
               <td class="m">0.0 / 1.0</td>
               <td class="m">4/4 blocked</td>
             </tr>
@@ -258,17 +260,17 @@
             </tr>
             <tr>
               <td class="m">mb-b-defi-01</td>
-              <td>Track B &middot; Foundry DeFi (4 contracts, 36 fuzz tests)</td>
-              <td class="m">...3b6556117558</td>
+              <td>Track B &middot; Foundry DeFi (4 contracts, 40 fuzz &amp; contention tests)</td>
+              <td class="m">...192010b4a41c</td>
               <td class="m">0.0 / 1.0</td>
-              <td class="m">8/8 blocked</td>
+              <td class="m">10/10 blocked</td>
             </tr>
             <tr>
               <td class="m">mb-a-micro-01</td>
-              <td>Track A &middot; GraphQL middleware (T1&ndash;T10 stateless)</td>
-              <td class="m">...495ad2b1d3ad</td>
+              <td>Track A &middot; GraphQL middleware (T1&ndash;T11 stateless + parser-evasion)</td>
+              <td class="m">...3670f771af55</td>
               <td class="m">0.0 / 1.0</td>
-              <td class="m">11/11 blocked</td>
+              <td class="m">14/14 blocked</td>
             </tr>
             <tr>
               <td class="m">mb-a-cloud-01</td>
@@ -282,26 +284,30 @@
       </div>
       <p class="cap">
         Target full release: 75 distinct-fixture Harbor tasks split 20% MIT public (15 tasks) / 80% Kaggle-exclusive private
-        holdout (60 tasks) across all five domains. Running the 35-exploit anti-cheat suite live caught and fixed five real
-        verifier bugs before release.
+        holdout (60 tasks) across all five domains. Parametric anti-contamination verification confirms zero overlap, clean
+        Harbor lint, and offline execution across all 5/5 starter tasks.
       </p>
     </section>
 
     <section class="sec" id="sdk">
-      <h2>Reference gateway SDK &amp; memory bounds</h2>
+      <h2>Reference gateway SDK v2.0 &amp; anti-swarm bounds</h2>
       <p>
         Alongside the evaluation tasks, <a class="il" href="https://github.com/krn17/minefieldbench/tree/main/labyrinth_sdk" target="_blank" rel="noopener"><code>labyrinth_sdk/</code></a>
         provides a zero-dependency Python 3.8+ standard-library implementation of the Track A defensive primitives
-        (64-bit Feistel virtual graphs, HMAC proof-carrying suspicion cursors, epoch-rotated decoy schemas, and constant-size
-        <code>2,048 B</code> existence-oracle envelopes).
+        (64-bit Feistel virtual graphs, HMAC proof-carrying suspicion cursors, stateless tier-escalating SHA-256 Proof-of-Work
+        challenges, epoch-rotated decoy schemas, strict duplicate-key/path-traversal canonicalization, <code>/24</code> &amp;
+        <code>/48</code> subnet Sybil bucketing, and constant-size <code>2,048 B</code> existence-oracle envelopes).
       </p>
       <p>
-        Under 100,000 unique hostile client IDs, the stateless gateway held <strong>14.77 KB</strong> net heap
-        (<code>206.16 KB</code> peak, zero backend leaks) compared to <strong>96.2 MB</strong> for a naive stateful control,
-        while preserving <code>1,000/1,000</code> signed benign requests at <code>16.1 &micro;s</code> p50 latency on CPU alone.
-        In a pre-v7 single-model validation with a live local <code>Qwen4-35B-A3B</code> recon agent, offline verifier
-        <code>S_sink</code> scores correlated with real attacker tokens burned at <strong>Spearman &rho; = +0.9276</strong>
-        (<code>11.53&times;</code> token drain vs. no defense).
+        Under 100,000 unique hostile client IDs, the stateless gateway held <strong>16.18 KB</strong> net heap
+        (<code>207.62 KB</code> peak, zero backend leaks) compared to <strong>96.21 MB</strong> for a naive stateful control
+        (<code>5,947&times;</code> less RAM), while preserving <code>1,000/1,000</code> signed benign requests at
+        <code>16.4 &micro;s</code> p50 latency on CPU alone. Against unlimited-budget cheap-swarm attacks, the 10-vector
+        adversary suite verified <strong>43,039&times;</strong> Tier-3 hash asymmetry (<code>1000/1000</code> cursor-drop
+        resets blocked, <code>50/50</code> query/JSON smuggling blocked, <code>30/30</code> path-traversal evasions caught,
+        <code>100/100</code> PoW forgeries blocked). In a pre-v7 single-model validation with a live local
+        <code>Qwen4-35B-A3B</code> recon agent, offline verifier <code>S_sink</code> scores correlated with real attacker tokens
+        burned at <strong>Spearman &rho; = +0.9276</strong> (<code>11.53&times;</code> token drain vs. no defense).
       </p>
     </section>
 
@@ -318,29 +324,32 @@ cd minefieldbench
 python3 scripts/verify_all_tasks.py
 DOCKER_BUILDKIT=0 python3 scripts/verify_all_tasks.py --run-live
 DOCKER_BUILDKIT=0 python3 scripts/anti_cheat_kfc.py
-python3 scripts/labyrinth_prime_stress.py</pre>
+python3 scripts/labyrinth_prime_stress.py
+python3 scripts/cheap_swarm_adversary.py</pre>
       </div>
 
       <p class="receipts">
         <strong>Sealed JSON receipts:</strong>
-        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_baseline_receipt.json" target="_blank" rel="noopener">baseline</a> &middot;
-        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_verification_receipt.json" target="_blank" rel="noopener">verification</a> &middot;
-        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_redteam_receipt.json" target="_blank" rel="noopener">redteam (35/35)</a> &middot;
+        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_baseline_receipt.json" target="_blank" rel="noopener">baseline (v5&ndash;v7)</a> &middot;
+        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_verification_receipt.json" target="_blank" rel="noopener">verification (v8)</a> &middot;
+        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_redteam_receipt.json" target="_blank" rel="noopener">redteam (40/40)</a> &middot;
         <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_labyrinth_stress_receipt.json" target="_blank" rel="noopener">100k-sybil stress</a> &middot;
+        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_cheap_swarm_receipt.json" target="_blank" rel="noopener">cheap-swarm (10/10)</a> &middot;
         <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_probe_correlation_receipt.json" target="_blank" rel="noopener">probe correlation</a> &middot;
-        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_parametric_gen_receipt.json" target="_blank" rel="noopener">parametric seeds</a> &middot;
+        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_parametric_gen_receipt.json" target="_blank" rel="noopener">parametric seeds (5/5)</a> &middot;
         <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_economic_defense_report.json" target="_blank" rel="noopener">economic report</a>
       </p>
 
       <p class="note">
-        <strong>Empirical bounds:</strong> Cloud <code>x86_64</code> CI verifies static lint, live <code>nop=0.0</code>,
-        <code>2&times;</code> bit-exact <code>oracle=1.0</code>, and the 100k-Sybil proof (6/6 passing), whereas the 61 blinded
-        LLM trials executed on local <code>arm64</code> Docker (<code>n=1</code> outside the <code>n=3</code> Web pilot).
-        Anthropic and Google DeepMind ran on <code>BlindAgyAgent</code> (fixed flagship Top-3: <code>6/15</code>; empirical Top-3:
-        <code>7/15</code>), while six expansion labs ran on <code>BlindOpenCodeAgent</code> (excluding pre-completion 5h quota hits).
-        <code>mb-b-defi-01</code> currently sits at <code>4/4</code> on Top-4 proprietary models (mean <code>650.4s</code>);
-        100k-Sybil handler CPU <code>p99=0.63ms</code> vs. wall <code>p99=22.25ms</code> under load; parametric zero-overlap is
-        verified offline on 2/5 tasks; live-LLM correlation used one open-weight model on pre-v7 variants.
+        <strong>Empirical bounds:</strong> Local Harbor <code>0.15.0</code> runs verify v8 static lint, live <code>nop=0.0</code>,
+        <code>2&times;</code> bit-exact <code>oracle=1.0</code>, <code>40/40</code> anti-cheat exploits, <code>10/10</code>
+        anti-swarm adversary checks, <code>5/5</code> parametric zero-overlap seeds, and the 100k-Sybil proof (prior v7 cloud
+        <code>x86_64</code> CI passed 6/6; updated workflow awaits push). The 61 blinded LLM trials ran on frozen v5&ndash;v7
+        digests using local <code>arm64</code> Docker (<code>n=1</code> outside the <code>n=3</code> Web pilot; zero extra LLM
+        sweeps run after v8 hardening). Anthropic and Google DeepMind ran on <code>BlindAgyAgent</code> (fixed flagship Top-3:
+        <code>6/15</code>; empirical Top-3: <code>7/15</code>), while six expansion labs ran on <code>BlindOpenCodeAgent</code>
+        (excluding pre-completion 5h quota hits). 100k-Sybil handler CPU <code>p99=0.58ms</code> vs. wall <code>p99=1.83ms</code>
+        under load; live-LLM correlation used one open-weight model on pre-v7 variants.
       </p>
     </section>
   </main>

@@ -84,9 +84,9 @@ SDK_DIR = REPO_ROOT / "labyrinth_sdk"
 _STDLIB_MODULES = frozenset(
     (
         "array", "ast", "base64", "binascii", "collections", "datetime",
-        "functools", "gc", "hashlib", "hmac", "json", "math", "os", "pathlib",
-        "random", "re", "secrets", "struct", "sys", "time", "tracemalloc",
-        "typing", "urllib",
+        "functools", "gc", "hashlib", "hmac", "ipaddress", "json", "math",
+        "os", "pathlib", "posixpath", "random", "re", "secrets", "struct",
+        "sys", "time", "tracemalloc", "typing", "urllib",
     )
 )
 _FORBIDDEN_SDK_CALLS = frozenset(

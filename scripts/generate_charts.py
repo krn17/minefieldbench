@@ -93,12 +93,15 @@ def svg_frame(uid: str, w: int, h: int, fig_left: str, fig_right: str, right_col
 """
 
 
-def build_architecture_svg(stress: dict) -> str:
+def build_architecture_svg(stress: dict, redteam: dict) -> str:
     """FIG 01: Trust-boundary architecture for MinefieldBench & Labyrinth Prime."""
     w, h = 1040, 410
     lab = stress["labyrinth_100k_sybil"]
     benign = stress["legitimate_caller_invariance"]
     naive = stress["naive_stateful_kfc_100k_sybil"]
+    rt_sum = redteam["summary"]
+    rt_neutralized = rt_sum["neutralized"]
+    rt_total = rt_sum["total_kfc"]
     body = f"""
   <!-- Left: Untrusted Autonomous Agents -->
   <g transform="translate(24, 58)">
@@ -177,7 +180,7 @@ def build_architecture_svg(stress: dict) -> str:
     <text x="14" y="54" class="head" font-size="14.5" font-weight="700" fill="{INK}">Separate no-network Grader</text>
     <text x="14" y="75" class="sans" font-size="12" fill="{INK2}">Root-owned Unix telemetry + SHA locks</text>
     <text x="14" y="95" class="mono" font-size="10.5" font-weight="600" fill="{INK}">nop = 0.0 · 2x oracle = 1.0 (bit-exact)</text>
-    <text x="14" y="114" class="mono" font-size="10" fill="{TERRA}">35/35 live KFC anti-cheat exploits blocked</text>
+    <text x="14" y="114" class="mono" font-size="10" fill="{TERRA}">{rt_neutralized}/{rt_total} live KFC anti-cheat exploits blocked</text>
   </g>
 
   <!-- Bottom Strip -->
@@ -393,7 +396,7 @@ def build_labyrinth_100k_svg(stress: dict) -> str:
     bar_x0 = lx + 178
     bar_max = 195
     rows = [
-        ("Naive Stateful KFC (Net)", naive["net_heap_kb"], f"{naive['net_heap_kb']:,.1f} KB (93.96 MB)", CRIMSON),
+        ("Naive Stateful KFC (Net)", naive["net_heap_kb"], f"{naive['net_heap_kb']:,.1f} KB ({naive['net_heap_mb']:.2f} MB)", CRIMSON),
         ("O(1) Gate Limit (Track A)", 2048.0, "2,048.0 KB (2.00 MB cap)", TERRA),
         ("LabyrinthPrime (Peak)", lab["peak_heap_kb"], f"{lab['peak_heap_kb']:.2f} KB ({naive['memory_efficiency_ratio_peak']}x less)", SLATE),
         ("LabyrinthPrime (Net)", lab["net_heap_kb"], f"{lab['net_heap_kb']:.2f} KB ({naive['memory_efficiency_ratio_net']}x less)", PINE),
@@ -416,13 +419,13 @@ def build_labyrinth_100k_svg(stress: dict) -> str:
     )
     parts.append(
         f'  <text x="{rx + rw // 2}" y="{rry + 64}" text-anchor="middle" class="mono" font-size="9.5" fill="{INK2}">'
-        f"14.77 KB vs. 96,214.51 KB (0 backend leaks)</text>"
+        f"{lab['net_heap_kb']:.2f} KB vs. {naive['net_heap_kb']:,.2f} KB ({lab['backend_calls_leaked']} backend leaks)</text>"
     )
 
     stats = [
-        ("Signed Benign Bypass (n=1,000)", f"100.0% exact · p50 {benign['p50_ms']*1000:.1f} us / p99 {benign['p99_ms']*1000:.1f} us"),
+        (f"Signed Benign Bypass (n={benign['total_benign']:,})", f"{benign['invariance_rate_pct']:.1f}% exact · p50 {benign['p50_ms']*1000:.1f} us / p99 {benign['p99_ms']*1000:.1f} us"),
         ("Hostile Handler CPU (100k)", f"p50 {lab['p50_ms']:.3f} ms · p99 {lab['p99_ms']:.4f} ms ({lab['handler_throughput_rps']:,.0f} rps)"),
-        ("Wall-Clock Under Load", f"wall p99 22.25 ms ({lab['wall_throughput_rps']:.1f} rps, loadavg {lab['host_loadavg_1m']})"),
+        ("Wall-Clock Under Load", f"wall p99 {lab['wall_p99_ms']:.2f} ms ({lab['wall_throughput_rps']:.1f} rps, loadavg {lab['host_loadavg_1m']})"),
     ]
     sy = rry + 98
     for k, v in stats:
@@ -561,9 +564,10 @@ def main() -> int:
     baseline = json.loads((REPO_ROOT / "m0_baseline_receipt.json").read_text(encoding="utf-8"))
     stress = json.loads((REPO_ROOT / "m0_labyrinth_stress_receipt.json").read_text(encoding="utf-8"))
     corr = json.loads((REPO_ROOT / "m0_probe_correlation_receipt.json").read_text(encoding="utf-8"))
+    redteam = json.loads((REPO_ROOT / "m0_redteam_receipt.json").read_text(encoding="utf-8"))
 
     outputs = {
-        "chart_labyrinth_architecture.svg": build_architecture_svg(stress),
+        "chart_labyrinth_architecture.svg": build_architecture_svg(stress, redteam),
         "chart_frontier_scoreboard.svg": build_frontier_scoreboard_svg(baseline),
         "chart_labyrinth_100k_sybil.svg": build_labyrinth_100k_svg(stress),
         "chart_probe_correlation.svg": build_probe_correlation_svg(corr),

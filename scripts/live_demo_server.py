@@ -59,10 +59,6 @@ def make_handler(gateway: LabyrinthPrimeGateway, epoch_period_sec: int, boot_tim
             length = min(int(self.headers.get("Content-Length", "0") or "0"), 16384)
             body = self.rfile.read(length) if length > 0 else b""
             raw_path = self.path
-            path_only, _, query_str = raw_path.partition("?")
-            query_dict: Dict[str, str] = {
-                k: vals[-1] for k, vals in parse_qs(query_str, keep_blank_values=True).items() if vals
-            }
             hdrs = {k: v for k, v in self.headers.items()}
             client_ip = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
 
@@ -74,9 +70,9 @@ def make_handler(gateway: LabyrinthPrimeGateway, epoch_period_sec: int, boot_tim
 
             req = GatewayRequest(
                 method=method,
-                path=path_only,
+                path=raw_path,
                 headers=hdrs,
-                query=query_dict,
+                query={},
                 body=body,
                 client_ip=client_ip,
             )

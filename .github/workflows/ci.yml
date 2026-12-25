@@ -40,7 +40,11 @@ jobs:
           python3 scripts/labyrinth_prime_stress.py
           mv /tmp/saved_stress.json m0_labyrinth_stress_receipt.json
 
-      - name: Parametric anti-contamination zero-overlap seed pair verification
+      - name: Cheap-swarm adversary suite (10/10 PoW, parser-smuggling, proxy-pool & KFC gates)
+        run: |
+          python3 scripts/cheap_swarm_adversary.py --out /tmp/ci_cheap_swarm.json
+
+      - name: Parametric anti-contamination zero-overlap seed pair verification (5/5 tasks)
         run: |
           python3 scripts/generate_parametric_instance.py --verify-pair --receipt /tmp/ci_param_receipt.json
 
@@ -56,7 +60,7 @@ jobs:
 
           root = Path(".")
           receipts = sorted(root.glob("m0_*.json"))
-          assert len(receipts) == 7, f"Expected 7 receipts, found {len(receipts)}"
+          assert len(receipts) == 8, f"Expected 8 receipts, found {len(receipts)}"
           targets = receipts + [root / "README.md", root / "dataset.toml"] + sorted((root / "labyrinth_sdk").glob("*.py")) + sorted((root / "docs").glob("*"))
           for p in targets:
               if not p.is_file():

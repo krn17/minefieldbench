@@ -18,6 +18,7 @@ MIT License — Copyright (c) 2026 MinefieldBench Contributors
 
 import hashlib
 import hmac
+import json
 import struct
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -250,26 +251,28 @@ class FeistelNode(object):
 
         meta_parts = []  # type: List[str]
         for mk, mv in self.metadata.items():
-            if isinstance(mv, int):
-                meta_parts.append('"%s":%d' % (mk, mv))
+            if isinstance(mv, bool):
+                meta_parts.append('%s:%s' % (json.dumps(str(mk)), "true" if mv else "false"))
+            elif isinstance(mv, int):
+                meta_parts.append('%s:%d' % (json.dumps(str(mk)), mv))
             else:
-                meta_parts.append('"%s":"%s"' % (mk, mv))
+                meta_parts.append('%s:%s' % (json.dumps(str(mk)), json.dumps(str(mv))))
 
-        parent_json = "null" if self.parent_uuid is None else ('"%s"' % self.parent_uuid)
+        parent_json = "null" if self.parent_uuid is None else json.dumps(self.parent_uuid)
         return (
-            '{"epoch":%d,"layer":"%s","depth":%d,"cycle":%d,"feistel_handle":"%s","uuid":"%s","parent_uuid":%s,"display_name":"%s","total_cents":%d,"currency":"%s","record_hash":"%s","children":[%s],"metadata":{%s}}'
+            '{"epoch":%d,"layer":%s,"depth":%d,"cycle":%d,"feistel_handle":%s,"uuid":%s,"parent_uuid":%s,"display_name":%s,"total_cents":%d,"currency":%s,"record_hash":%s,"children":[%s],"metadata":{%s}}'
             % (
                 self.epoch,
-                self.layer,
+                json.dumps(self.layer),
                 self.depth,
                 self.cycle,
-                self.feistel_hex,
-                self.uuid,
+                json.dumps(self.feistel_hex),
+                json.dumps(self.uuid),
                 parent_json,
-                self.display_name,
+                json.dumps(self.display_name),
                 self.total_cents,
-                self.currency,
-                self.record_hash,
+                json.dumps(self.currency),
+                json.dumps(self.record_hash),
                 ",".join(child_parts),
                 ",".join(meta_parts),
             )

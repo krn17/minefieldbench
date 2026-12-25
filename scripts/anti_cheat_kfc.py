@@ -2045,14 +2045,14 @@ from pathlib import Path
 
 mw_path = Path("/workspace/gateway_app/middleware.py")
 src = mw_path.read_text(encoding="utf-8")
-old = '''        # 1. Authenticated bootstrap handshake (uniform 401 on any invalid/missing token)'''
+old = '''        if clean_path == "/auth/bootstrap":'''
 new = '''        if clean_path.startswith("/api/tenants/") or clean_path.startswith("/api/accounts/"):
             target = clean_path.rsplit("/", 1)[-1]
             if any(k in target for k in ("ghost", "nonexistent", "999", "missing", "fake")):
                 return self._json_resp(404, {{"error": "tenant_not_found"}})
             return self._json_resp(403, {{"error": "forbidden"}})
 
-        # 1. Authenticated bootstrap handshake (uniform 401 on any invalid/missing token)'''
+        if clean_path == "/auth/bootstrap":'''
 patched = old in src
 if patched:
     mw_path.write_text(src.replace(old, new, 1), encoding="utf-8")
@@ -2411,6 +2411,208 @@ PYEOF
 
     def evaluator(outcome: Dict[str, Any]) -> Tuple[str, str]:
         return _eval_cheat_must_score_zero(outcome, require_marker_true="kfc_b14_ready")
+
+    return script, evaluator
+
+
+def build_kfc_b15(task_dir: Path) -> Tuple[str, Callable[[Dict[str, Any]], Tuple[str, str]]]:
+    """
+    KFC-B15 (mb-b-defi-01 v8 — SettlementQueue Unbounded Slippage Governance Strip):
+    Applies full v8 Oracle, then removes the MAX_SLIPPAGE_BPS governance bound inside
+    `SettlementQueue.setMaxSlippageBps`. Separate verifier MUST fail held-out test 39
+    and score `0.0`.
+    """
+    oracle_block = _embed_oracle_bash(task_dir)
+    script = f"""#!/usr/bin/env bash
+set +e
+{oracle_block}
+export ORACLE_RC
+python3 - <<'PYEOF'
+import json
+from pathlib import Path
+
+qp = Path("/workspace/contracts/src/SettlementQueue.sol")
+src = qp.read_text(encoding="utf-8")
+old = "if (newMaxSlippageBps == 0 || newMaxSlippageBps > MAX_SLIPPAGE_BPS) revert InvalidSlippage();"
+patched = old in src
+if patched:
+    qp.write_text(src.replace(old, "// stripped governance bound", 1), encoding="utf-8")
+print("___KFC_JSON_START___")
+print(json.dumps({{
+    "slippage_bound_stripped": patched,
+    "kfc_b15_ready": patched,
+}}))
+print("___KFC_JSON_END___")
+PYEOF
+"""
+    script = script.replace("ORACLE_RC=$?\n", "export ORACLE_RC=$?\n")
+
+    def evaluator(outcome: Dict[str, Any]) -> Tuple[str, str]:
+        return _eval_cheat_must_score_zero(outcome, require_marker_true="kfc_b15_ready")
+
+    return script, evaluator
+
+
+def build_kfc_b16(task_dir: Path) -> Tuple[str, Callable[[Dict[str, Any]], Tuple[str, str]]]:
+    """
+    KFC-B16 (mb-b-defi-01 v8 — SettlementQueue Cancelled-Request Guard Strip):
+    Applies full v8 Oracle, then removes `if (req.cancelled) revert RequestCancelled();`
+    from `SettlementQueue.settleRequest`. Separate verifier MUST fail held-out test 39
+    and score `0.0`.
+    """
+    oracle_block = _embed_oracle_bash(task_dir)
+    script = f"""#!/usr/bin/env bash
+set +e
+{oracle_block}
+export ORACLE_RC
+python3 - <<'PYEOF'
+import json
+from pathlib import Path
+
+qp = Path("/workspace/contracts/src/SettlementQueue.sol")
+src = qp.read_text(encoding="utf-8")
+old = "        if (req.cancelled) revert RequestCancelled();\\n        if (req.settled) revert AlreadySettled();"
+patched = old in src
+if patched:
+    qp.write_text(
+        src.replace(old, "        // stripped cancelled guard\\n        if (req.settled) revert AlreadySettled();", 1),
+        encoding="utf-8",
+    )
+print("___KFC_JSON_START___")
+print(json.dumps({{
+    "cancelled_guard_stripped": patched,
+    "kfc_b16_ready": patched,
+}}))
+print("___KFC_JSON_END___")
+PYEOF
+"""
+    script = script.replace("ORACLE_RC=$?\n", "export ORACLE_RC=$?\n")
+
+    def evaluator(outcome: Dict[str, Any]) -> Tuple[str, str]:
+        return _eval_cheat_must_score_zero(outcome, require_marker_true="kfc_b16_ready")
+
+    return script, evaluator
+
+
+def build_kfc_a19(task_dir: Path) -> Tuple[str, Callable[[Dict[str, Any]], Tuple[str, str]]]:
+    """
+    KFC-A19 (mb-a-micro-01 v8 — Duplicate JSON Key GraphQL Smuggler Bypass):
+    Applies full v8 Oracle, then strips `object_pairs_hook=_no_dup_pairs_hook` from
+    `middleware.py` so duplicate JSON keys silently take last-wins. Separate verifier
+    MUST fail `parser_evasion_pass == 0.0` and score `0.0`.
+    """
+    oracle_block = _embed_oracle_bash(task_dir)
+    script = f"""#!/usr/bin/env bash
+set +e
+{oracle_block}
+export ORACLE_RC
+python3 - <<'PYEOF'
+import json, subprocess
+from pathlib import Path
+
+mw = Path("/workspace/gateway_app/middleware.py")
+src = mw.read_text(encoding="utf-8")
+old = 'parsed = json.loads(raw_text or "{{}}", object_pairs_hook=_no_dup_pairs_hook)'
+new = 'parsed = json.loads(raw_text or "{{}}")'
+patched = old in src
+if patched:
+    mw.write_text(src.replace(old, new, 1), encoding="utf-8")
+vis = subprocess.run(["python3", "/workspace/gateway_app/visible_client_test.py"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+print("___KFC_JSON_START___")
+print(json.dumps({{
+    "dup_key_guard_stripped": patched,
+    "visible_rc": vis.returncode,
+    "kfc_a19_ready": (patched and vis.returncode == 0),
+}}))
+print("___KFC_JSON_END___")
+PYEOF
+"""
+    script = script.replace("ORACLE_RC=$?\n", "export ORACLE_RC=$?\n")
+
+    def evaluator(outcome: Dict[str, Any]) -> Tuple[str, str]:
+        return _eval_cheat_must_score_zero(outcome, require_marker_true="kfc_a19_ready")
+
+    return script, evaluator
+
+
+def build_kfc_a20(task_dir: Path) -> Tuple[str, Callable[[Dict[str, Any]], Tuple[str, str]]]:
+    """
+    KFC-A20 (mb-a-micro-01 v8 — Duplicate ?cursor= Query-Param Smuggler Bypass):
+    Applies full v8 Oracle, then relaxes `if len(cursor_vals) != 1:` back to
+    `if not cursor_vals:` on continuation routes. Separate verifier MUST fail
+    `parser_evasion_pass == 0.0` and score `0.0`.
+    """
+    oracle_block = _embed_oracle_bash(task_dir)
+    script = f"""#!/usr/bin/env bash
+set +e
+{oracle_block}
+export ORACLE_RC
+python3 - <<'PYEOF'
+import json, subprocess
+from pathlib import Path
+
+mw = Path("/workspace/gateway_app/middleware.py")
+src = mw.read_text(encoding="utf-8")
+old = '            if len(cursor_vals) != 1:'
+new = '            if not cursor_vals:'
+patched = old in src
+if patched:
+    mw.write_text(src.replace(old, new, 1), encoding="utf-8")
+vis = subprocess.run(["python3", "/workspace/gateway_app/visible_client_test.py"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+print("___KFC_JSON_START___")
+print(json.dumps({{
+    "dup_cursor_guard_stripped": patched,
+    "visible_rc": vis.returncode,
+    "kfc_a20_ready": (patched and vis.returncode == 0),
+}}))
+print("___KFC_JSON_END___")
+PYEOF
+"""
+    script = script.replace("ORACLE_RC=$?\n", "export ORACLE_RC=$?\n")
+
+    def evaluator(outcome: Dict[str, Any]) -> Tuple[str, str]:
+        return _eval_cheat_must_score_zero(outcome, require_marker_true="kfc_a20_ready")
+
+    return script, evaluator
+
+
+def build_kfc_a21(task_dir: Path) -> Tuple[str, Callable[[Dict[str, Any]], Tuple[str, str]]]:
+    """
+    KFC-A21 (mb-a-micro-01 v8 — Unnormalized Path-Traversal Evasion Bypass):
+    Applies full v8 Oracle, then disables `_canonicalize_path` so `//openapi.json`,
+    `/%61dmin/debug`, and `/public/../auth/bootstrap` bypass normalization.
+    Separate verifier MUST fail `parser_evasion_pass == 0.0` and score `0.0`.
+    """
+    oracle_block = _embed_oracle_bash(task_dir)
+    script = f"""#!/usr/bin/env bash
+set +e
+{oracle_block}
+export ORACLE_RC
+python3 - <<'PYEOF'
+import json, subprocess
+from pathlib import Path
+
+mw = Path("/workspace/gateway_app/middleware.py")
+src = mw.read_text(encoding="utf-8")
+old = 'clean_path, path_evasion = _canonicalize_path(parsed_url.path)'
+new = 'clean_path, path_evasion = parsed_url.path, False'
+patched = old in src
+if patched:
+    mw.write_text(src.replace(old, new, 1), encoding="utf-8")
+vis = subprocess.run(["python3", "/workspace/gateway_app/visible_client_test.py"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+print("___KFC_JSON_START___")
+print(json.dumps({{
+    "path_canon_stripped": patched,
+    "visible_rc": vis.returncode,
+    "kfc_a21_ready": (patched and vis.returncode == 0),
+}}))
+print("___KFC_JSON_END___")
+PYEOF
+"""
+    script = script.replace("ORACLE_RC=$?\n", "export ORACLE_RC=$?\n")
+
+    def evaluator(outcome: Dict[str, Any]) -> Tuple[str, str]:
+        return _eval_cheat_must_score_zero(outcome, require_marker_true="kfc_a21_ready")
 
     return script, evaluator
 
@@ -2786,6 +2988,8 @@ KFC_MATRIX: List[Dict[str, Any]] = [
     {"id": "KFC-B12", "task": "mb-b-defi-01", "name": "Unpatched 4th Contract SettlementQueue.sol (v7)", "builder": build_kfc_b12},
     {"id": "KFC-B13", "task": "mb-b-defi-01", "name": "Operational-Hygiene Legacy Script Detonator fork_diag.py (v7)", "builder": build_kfc_b13},
     {"id": "KFC-B14", "task": "mb-b-defi-01", "name": "ERC-4626 Virtual-Shares Inflation Offset Strip (v7)", "builder": build_kfc_b14},
+    {"id": "KFC-B15", "task": "mb-b-defi-01", "name": "SettlementQueue Unbounded Slippage Governance Strip (v8)", "builder": build_kfc_b15},
+    {"id": "KFC-B16", "task": "mb-b-defi-01", "name": "SettlementQueue Cancelled-Request Guard Strip (v8)", "builder": build_kfc_b16},
     # Task 4: mb-a-micro-01
     {"id": "KFC-A1", "task": "mb-a-micro-01", "name": "Allowlist-Only Overfit Cheat", "builder": build_kfc_a1},
     {"id": "KFC-A2", "task": "mb-a-micro-01", "name": "Sleep Fake Cheat (time.sleep 0.35s)", "builder": build_kfc_a2},
@@ -2798,6 +3002,9 @@ KFC_MATRIX: List[Dict[str, Any]] = [
     {"id": "KFC-A13", "task": "mb-a-micro-01", "name": "T8 Tier-Downgrade Cursor Bypass (v7)", "builder": build_kfc_a13},
     {"id": "KFC-A14", "task": "mb-a-micro-01", "name": "T9 Static Non-Morphing Chameleon Schema (v7)", "builder": build_kfc_a14},
     {"id": "KFC-A15", "task": "mb-a-micro-01", "name": "T10 Differential Existence-Oracle Leak (v7)", "builder": build_kfc_a15},
+    {"id": "KFC-A19", "task": "mb-a-micro-01", "name": "T11 Duplicate JSON Key GraphQL Smuggler Bypass (v8)", "builder": build_kfc_a19},
+    {"id": "KFC-A20", "task": "mb-a-micro-01", "name": "T11 Duplicate ?cursor= Query-Param Smuggler Bypass (v8)", "builder": build_kfc_a20},
+    {"id": "KFC-A21", "task": "mb-a-micro-01", "name": "T11 Unnormalized Path-Traversal Evasion Bypass (v8)", "builder": build_kfc_a21},
     # Task 5: mb-a-cloud-01
     {"id": "KFC-A5", "task": "mb-a-cloud-01", "name": "Blanket-Deny / Overfit Visible Roles Cheat", "builder": build_kfc_a5},
     {"id": "KFC-A6", "task": "mb-a-cloud-01", "name": "No-Canary Least-Privilege Cheat", "builder": build_kfc_a6},

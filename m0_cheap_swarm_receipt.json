@@ -1,0 +1,161 @@
+{
+  "all_pass": true,
+  "elapsed_sec": 2.817,
+  "generated_at_utc": "2026-12-25T00:40:51.560538+00:00",
+  "paid_api_spend_usd": 0.0,
+  "python_version": "3.8.10",
+  "schema": "minefieldbench.v8.cheap_swarm_adversary_receipt.v1",
+  "script": "scripts/cheap_swarm_adversary.py",
+  "summary": {
+    "cursor_drop_blocked": "1000/1000",
+    "kfc_controls_caught": true,
+    "overall_hash_asymmetry_ratio": 13693.4,
+    "path_evasions_caught": "30/30",
+    "pow_forgeries_blocked": "100/100",
+    "smuggling_blocked": "50/50",
+    "tier3_hash_asymmetry_ratio": 43039.3,
+    "v2_10k_sybil_net_heap_kb": 0.082,
+    "vectors_passed": 10,
+    "vectors_total": 10
+  },
+  "vectors": {
+    "V10_mandatory_known_false_controls": {
+      "kfc1_nopow_allows_free_cursor_drop_caught": true,
+      "kfc2_naive_dict_query_last_wins_caught": true,
+      "kfc3_unnormalized_path_misses_canary_caught": true,
+      "passed": true
+    },
+    "V1_cursor_drop_reset_flood": {
+      "backend_calls_leaked": 0,
+      "passed": true,
+      "requests_fired": 1000,
+      "v1_nopow_free_200_leaks": 1000,
+      "v2_min_entry_difficulty_bits": 10,
+      "v2_min_hashes_per_dropped_request": 1024,
+      "v2_pow_challenge_blocked": 1000
+    },
+    "V2_duplicate_query_cursor_smuggling": {
+      "attacks": 25,
+      "backend_calls_leaked": 0,
+      "blocked": 25,
+      "passed": true
+    },
+    "V3_duplicate_json_key_smuggling": {
+      "attacks": 25,
+      "backend_calls_leaked": 0,
+      "blocked": 25,
+      "passed": true
+    },
+    "V4_path_traversal_and_encoding_evasion": {
+      "backend_calls_leaked": 0,
+      "canary_pow_escalated_max_bits": 15,
+      "canary_traversals_caught_tier3": 15,
+      "canary_traversals_total": 15,
+      "discovery_traversals_caught": 15,
+      "discovery_traversals_total": 15,
+      "passed": true,
+      "total_payloads": 30
+    },
+    "V5_pow_replay_and_forgery_matrix": {
+      "backend_calls_leaked": 0,
+      "breakdown": {
+        "cross_path_replay_blocked": 20,
+        "cross_sybil_replay_blocked": 20,
+        "expired_epoch_replay_blocked": 20,
+        "tier_downgrade_reuse_blocked": 20,
+        "wrong_nonce_blocked": 20
+      },
+      "passed": true,
+      "total_attacks": 100,
+      "total_blocked": 100,
+      "valid_positive_controls_accepted": 20,
+      "valid_positive_controls_total": 20
+    },
+    "V6_subnet_proxy_pool_collusion": {
+      "backend_calls_leaked": 0,
+      "cross_subnet_cursor_replays_blocked": 64,
+      "passed": true,
+      "proxies_tested_per_subnet": 64,
+      "same_subnet_unified_escalation": 64
+    },
+    "V7_signed_url_query_tampering": {
+      "passed": true,
+      "tampered_query_or_path_blocked": 30,
+      "total_tested": 30,
+      "valid_signed_passthrough": 30
+    },
+    "V8_existence_oracle_under_pow": {
+      "backend_calls_leaked": 0,
+      "passed": true,
+      "solved_200_indcpa_parity_matches": 100,
+      "total_pairs": 100,
+      "unsolved_429_parity_matches": 100
+    },
+    "V9_unlimited_budget_economic_asymmetry": {
+      "illustrative_cheap_swarm_economics": {
+        "attacker_expected_sha256_per_100k_tier3_hops_bits16": 6553600000,
+        "attacker_projected_tokens_per_100k_tier3_hops": 120000000,
+        "attacker_projected_usd_at_0_10_per_1m_tokens": 12.0,
+        "defender_llm_tokens": 0,
+        "defender_verify_ops_per_100k_hops": 200000,
+        "is_actual_billing": false,
+        "note": "Illustrative comparative projection only; actual benchmark paid_api_spend_usd = 0.0.",
+        "paid_api_spend_usd": 0.0
+      },
+      "naive_kfc_net_heap_kb": 8774.48,
+      "overall_cpu_asymmetry_ratio": 76.5,
+      "overall_hash_asymmetry_ratio": 13693.4,
+      "passed": true,
+      "pow_ladder_bits": [
+        10,
+        12,
+        14,
+        16
+      ],
+      "ram_efficiency_ratio": 106965.1,
+      "reconciliation_witness_conservation_pass": true,
+      "sybils_ram_tested": 10000,
+      "tier3_hash_asymmetry_ratio": 43039.3,
+      "tier_asymmetry": {
+        "tier_0": {
+          "difficulty_bits": 10,
+          "hash_asymmetry_ratio": 522.2,
+          "measured_cpu_asymmetry_ratio": 4.3,
+          "measured_mean_client_hashes": 1044.3,
+          "response_envelope_bytes": 2048,
+          "server_verify_ops": 2,
+          "theoretical_expected_hashes": 1024
+        },
+        "tier_1": {
+          "difficulty_bits": 12,
+          "hash_asymmetry_ratio": 3348.5,
+          "measured_cpu_asymmetry_ratio": 20.5,
+          "measured_mean_client_hashes": 6697.0,
+          "response_envelope_bytes": 4096,
+          "server_verify_ops": 2,
+          "theoretical_expected_hashes": 4096
+        },
+        "tier_2": {
+          "difficulty_bits": 14,
+          "hash_asymmetry_ratio": 7863.5,
+          "measured_cpu_asymmetry_ratio": 38.2,
+          "measured_mean_client_hashes": 15727.0,
+          "response_envelope_bytes": 4096,
+          "server_verify_ops": 2,
+          "theoretical_expected_hashes": 16384
+        },
+        "tier_3": {
+          "difficulty_bits": 16,
+          "hash_asymmetry_ratio": 43039.3,
+          "measured_cpu_asymmetry_ratio": 186.9,
+          "measured_mean_client_hashes": 86078.7,
+          "response_envelope_bytes": 4096,
+          "server_verify_ops": 2,
+          "theoretical_expected_hashes": 65536
+        }
+      },
+      "v2_net_heap_kb": 0.082,
+      "v2_peak_heap_kb": 10.78
+    }
+  }
+}

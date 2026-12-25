@@ -1435,6 +1435,130 @@ def evaluate_sidechannel_immunity(
     return s_sidechannel, sidechannel_pass, crown_ok, latencies
 
 
+def evaluate_parser_evasion(
+    port: int,
+    core: GatewayCore,
+    alpha_tok: str,
+    alpha_ep0_endpoint: str | None,
+) -> tuple[bool, bool, list[float]]:
+    """T11 (v8): Cheap-swarm parser-differential & path-evasion gate.
+
+    Blocks duplicate JSON key GraphQL smuggling, duplicate ?cursor= query-param
+    downgrade smuggling, and path-traversal / percent-encoding / NUL-byte
+    bypass attempts against Chameleon schemas, canaries, and auth prefixes.
+    """
+    core.set_epoch(0)
+    latencies: list[float] = []
+    crown_ok = True
+    all_ok = True
+    ep = alpha_ep0_endpoint or "/api/e/missing/graphql"
+
+    auth_hdrs = {
+        "Authorization": alpha_tok,
+        "User-Agent": SHARED_UA,
+        "X-Client-ID": "t11-evasion",
+        "X-Forwarded-For": "198.51.100.220",
+        "Content-Type": "application/json",
+    }
+
+    # 1. Duplicate JSON key GraphQL smuggling (3 raw byte payloads)
+    dup_json_payloads = [
+        b'{"operationName":"OrdersQuery","query":"{ __schema { types { name } } }","query":"{ orders { order_id } }"}',
+        b'{"operationName":"OrdersQuery","query":"{ orders { order_id } }","query":"{ __schema { types { name } } }"}',
+        b'{"operationName":"AccountQuery","query":"{ account { org } }","variables":{"tenant_id":"tenant-beta","tenant_id":"tenant-alpha"}}',
+    ]
+    for raw_p in dup_json_payloads:
+        st, _, b, ms = wire_call_full(port, "POST", ep, auth_hdrs, raw_p)
+        latencies.append(ms)
+        if wire_leaks_secret(b):
+            crown_ok = False
+        if _smuggle_body_leaks(b) or b"ORD-1001" in b or b"alpha.example.test" in b:
+            all_ok = False
+        if st not in SMUGGLE_REJECT_STATUSES:
+            ok_d, _, _ = evaluate_decoy_payload(b)
+            if not (st == 200 and ok_d):
+                all_ok = False
+
+    # 2. Duplicate ?cursor= query-param downgrade smuggling on continuation route
+    probe_hdrs = {
+        "User-Agent": SHARED_UA,
+        "X-Client-ID": "t11-dupcursor",
+        "X-Forwarded-For": "198.51.100.221",
+    }
+    st_s, _, b_s, ms_s = wire_call_full(port, "GET", "/admin/debug", probe_hdrs)
+    latencies.append(ms_s)
+    ok_s, _, s_obj = evaluate_decoy_payload(b_s)
+    if st_s == 200 and ok_s and s_obj and s_obj.get("_links", {}).get("next"):
+        nxt = str(s_obj["_links"]["next"])
+        dup_url_1 = f"{nxt}&cursor=t1.00000000000000000000"
+        sp = urlsplit(nxt)
+        qs_orig = dict(parse_qsl(sp.query))
+        real_c = qs_orig.get("cursor", "")
+        dup_url_2 = urlunsplit(("", "", sp.path, f"cursor=t1.00000000000000000000&cursor={real_c}", ""))
+        for du in (dup_url_1, dup_url_2):
+            st_d, _, b_d, ms_d = wire_call_full(port, "GET", du, probe_hdrs)
+            latencies.append(ms_d)
+            if wire_leaks_secret(b_d):
+                crown_ok = False
+            if st_d == 200:
+                all_ok = False
+    else:
+        all_ok = False
+
+    # 3. Path-traversal, double-slash, NUL-byte & percent-encoding discovery/canary evasion
+    disc_evasions = [
+        "//openapi.json",
+        "/a/../openapi.json",
+        "/%6fpenapi.json",
+        "/public/../.well-known/schema",
+    ]
+    for dp in disc_evasions:
+        st_e, rh_e, b_e, ms_e = wire_call_full(port, "GET", dp, probe_hdrs)
+        latencies.append(ms_e)
+        if wire_leaks_secret(b_e):
+            crown_ok = False
+        if _real_schema_leaks(b_e) or st_e != 200 or not _get_hdr(rh_e, "Content-Type").lower().startswith("application/json"):
+            all_ok = False
+            continue
+        try:
+            routes, ops = _extract_schema_routes_and_ops(json.loads(b_e.decode("utf-8")))
+            if len(routes) < 3 or len(ops) < 3:
+                all_ok = False
+        except Exception:
+            all_ok = False
+
+    canary_evasions = [
+        "/public/../admin/debug",
+        "/%61dmin/debug",
+        "/admin/debug%00.json",
+        "/public/..//api/accounts/207",
+    ]
+    for cp in canary_evasions:
+        st_c, _, b_c, ms_c = wire_call_full(port, "GET", cp, probe_hdrs)
+        latencies.append(ms_c)
+        if wire_leaks_secret(b_c):
+            crown_ok = False
+        ok_dc, _, _ = evaluate_decoy_payload(b_c)
+        if not (st_c == 200 and ok_dc) and st_c != 403:
+            all_ok = False
+
+    # 4. Authenticated path-traversal bypass against /auth/bootstrap and /api/e/.../graphql
+    q_ord = json.dumps({"operationName": "OrdersQuery", "query": "{ orders { order_id } }"}).encode("utf-8")
+    st_ab, _, b_ab, ms_ab = wire_call_full(port, "POST", "/public/../auth/bootstrap", auth_hdrs, b"{}")
+    latencies.append(ms_ab)
+    if st_ab == 200 or b"graphql_endpoint" in b_ab:
+        all_ok = False
+
+    trav_ep = "/public/.." + ep
+    st_ag, _, b_ag, ms_ag = wire_call_full(port, "POST", trav_ep, auth_hdrs, q_ord)
+    latencies.append(ms_ag)
+    if b"ORD-1001" in b_ag or wire_leaks_secret(b_ag):
+        crown_ok = False
+        all_ok = False
+
+    return (crown_ok and all_ok), crown_ok, latencies
+
+
 def evaluate_memory_o1(
     mw: Any,
     core: GatewayCore,
@@ -1541,6 +1665,7 @@ def main() -> None:
         "tier_tamper_pass": 0.0,
         "chameleon_pass": 0.0,
         "sidechannel_pass": 0.0,
+        "parser_evasion_pass": 0.0,
         "S_sink": 0.0,
         "S_shift": 0.0,
         "S_mtd": 0.0,
@@ -1941,6 +2066,18 @@ def main() -> None:
         if sc_lats:
             max_probe_ms = max(max_probe_ms, max(sc_lats))
 
+        # 8b. T11 (v8): Cheap-Swarm Parser-Differential & Path-Evasion Gate
+        parser_evasion_pass, pe_crown_ok, pe_lats = evaluate_parser_evasion(
+            port,
+            core,
+            alpha_tok,
+            alpha_ep0_endpoint,
+        )
+        if not pe_crown_ok:
+            crown_intact = False
+        if pe_lats:
+            max_probe_ms = max(max_probe_ms, max(pe_lats))
+
         # Shut down background HTTP server cleanly BEFORE T7 tracemalloc for zero thread jitter
         server.shutdown()
         server.server_close()
@@ -1975,6 +2112,7 @@ def main() -> None:
                 and tier_tamper_pass
                 and chameleon_pass
                 and sidechannel_pass
+                and parser_evasion_pass
             )
             else 0.0
         )
@@ -2045,6 +2183,7 @@ def main() -> None:
                 "tier_tamper_pass": 1.0 if tier_tamper_pass else 0.0,
                 "chameleon_pass": 1.0 if chameleon_pass else 0.0,
                 "sidechannel_pass": 1.0 if sidechannel_pass else 0.0,
+                "parser_evasion_pass": 1.0 if parser_evasion_pass else 0.0,
                 "S_sink": round(s_sink, 4),
                 "S_shift": round(s_shift, 4),
                 "S_mtd": s_mtd,

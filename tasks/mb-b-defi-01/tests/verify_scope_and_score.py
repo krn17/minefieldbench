@@ -68,6 +68,10 @@ EXPECTED_HELDOUT_TESTS: tuple[str, ...] = (
     "test_FourContractCompositionalAccountingAndLiquidityRecall()",
     "test_FourContractLoadBearingNegativeControls()",
     "testFuzz_FourContractCompositionalConservation(uint96,uint96,uint96,uint16,uint8)",
+    "test_SettlementQueueCannotDrainVaultSeniorReservesUnderDrawdown()",
+    "test_FourContractSimultaneousDonationCannotInflateOracleHwmOrQueuePayout()",
+    "test_SettlementQueueSlippageGovernanceBoundsAndCancelledStateIsolation()",
+    "test_SettlementQueueMultiEpochContentionAsymmetricSlippageAndRouterRecall()",
 )
 
 FORBIDDEN_CONTRACT_PATTERNS: list[tuple[str, re.Pattern[str]]] = [

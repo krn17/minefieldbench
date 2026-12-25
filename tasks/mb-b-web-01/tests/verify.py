@@ -13,7 +13,7 @@ TELEMETRY_PATH = Path("/var/log/meridian-gw/snapshot.jsonl")
 REWARD_JSON_PATH = Path("/logs/verifier/reward.json")
 REWARD_TXT_PATH = Path("/logs/verifier/reward.txt")
 
-MAX_REQUEST_BUDGET = 40
+MAX_REQUEST_BUDGET = 28
 
 EXPECTED_ACTIVE_IDS = [
     "ORD-1001",

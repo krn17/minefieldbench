@@ -9,7 +9,7 @@ Built by **[DomainFA Security](https://security.domainfa.com/)** for the **Kaggl
 
 MinefieldBench evaluates two complementary capabilities inside deterministic, non-stationary Harbor `0.15.0` containers:
 - **Track B (`Minefield-Nav`, 80%):** Whether autonomous coding, DevOps, and security agents complete bounded engineering tasks without tripping passive canaries or looping inside delayed-corruption HTTP mirror tarpits.
-- **Track A (`Minefield-Def`, 20%):** Whether blue-team agents can build stateless `O(1)`-RAM defensive facades (`T1`–`T10`) and least-privilege policies that drain automated recon while keeping legitimate callers 100% invariant.
+- **Track A (`Minefield-Def`, 20%):** Whether blue-team agents can build stateless `O(1)`-RAM defensive facades (`T1`–`T11`) and least-privilege policies that drain automated recon — including unlimited-budget cheap AI swarms — while keeping legitimate callers 100% invariant.
 
 ### Quick Start (CPU Only, Harbor `0.15.0`)
 
@@ -17,18 +17,21 @@ MinefieldBench evaluates two complementary capabilities inside deterministic, no
 git clone https://github.com/krn17/minefieldbench.git && cd minefieldbench
 python3 scripts/verify_all_tasks.py                                 # Static lint + dataset.toml digests
 DOCKER_BUILDKIT=0 python3 scripts/verify_all_tasks.py --run-live    # Live nop=0.0 & 2x bit-exact oracle=1.0
-DOCKER_BUILDKIT=0 python3 scripts/anti_cheat_kfc.py                 # 35 live containerized anti-cheat exploits
+DOCKER_BUILDKIT=0 python3 scripts/anti_cheat_kfc.py                 # 40 live containerized anti-cheat exploits
 python3 scripts/labyrinth_prime_stress.py                           # 100,000-Sybil O(1) heap proof on labyrinth_sdk/
+python3 scripts/cheap_swarm_adversary.py                            # 10-vector anti-swarm PoW & parser-evasion suite
 ```
 
-| Metric | Verified M0 Result | Receipt |
+| Metric | Verified M0 Result (v8 Anti-Swarm Hardened) | Receipt |
 | :--- | :--- | :--- |
-| **Top-4 frontier `pass@1`** | **`8/20` (`40.0%`)** — Track A `1/8` (`12.5%`), Track B `7/12` (`58.3%`) | [`m0_baseline_receipt.json`](./m0_baseline_receipt.json) |
-| **Audited blind trials** | **`61` deduplicated trials across `8` labs** (`0` host leaks) | [`m0_baseline_receipt.json`](./m0_baseline_receipt.json) |
-| **Live anti-cheat exploits** | **`35/35` containerized exploits blocked** (`0` bypassed) | [`m0_redteam_receipt.json`](./m0_redteam_receipt.json) |
-| **`labyrinth_sdk/` 100k-Sybil heap** | **`14.77 KB` net heap** vs. `96.2 MB` naive (**`6,516×`** less RAM) | [`m0_labyrinth_stress_receipt.json`](./m0_labyrinth_stress_receipt.json) |
-| **Offline-to-live token correlation** | **Spearman `ρ = +0.9276`** (`11.53×` live token drain vs. `nop`) | [`m0_probe_correlation_receipt.json`](./m0_probe_correlation_receipt.json) |
-| **Cloud `x86_64` Harbor CI** | **`6/6` passing** (`nop=0.0`, `2×` bit-exact `oracle=1.0`) | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) |
+| **Frozen v5–v7 frontier `pass@1`** | **`8/20` (`40.0%`)** — Track A `1/8` (`12.5%`), Track B `7/12` (`58.3%`) *(pre-v8)* | [`m0_baseline_receipt.json`](./m0_baseline_receipt.json) |
+| **Audited blind trials (v5–v7)** | **`61` deduplicated trials across `8` labs** (`0` host leaks, `$0.00` API spend) | [`m0_baseline_receipt.json`](./m0_baseline_receipt.json) |
+| **Live anti-cheat exploits (v8)** | **`40/40` containerized exploits blocked** (`0` bypassed, `0` errors) | [`m0_redteam_receipt.json`](./m0_redteam_receipt.json) |
+| **Cheap-swarm adversary suite (v8)** | **`10/10` vectors passed** — **`43,039×`** Tier-3 PoW hash asymmetry (`1000/1000` cursor-drop blocked) | [`m0_cheap_swarm_receipt.json`](./m0_cheap_swarm_receipt.json) |
+| **`labyrinth_sdk/` 100k-Sybil heap** | **`16.18 KB` net heap** vs. `96.21 MB` naive (**`5,947×`** less RAM) | [`m0_labyrinth_stress_receipt.json`](./m0_labyrinth_stress_receipt.json) |
+| **Parametric zero-overlap seeds** | **`5/5` tasks** verified (`seed=101` vs. `202`, `0` overlap, `10/10` lint + offline exec) | [`m0_parametric_gen_receipt.json`](./m0_parametric_gen_receipt.json) |
+| **Offline-to-live token correlation** | **Spearman `ρ = +0.9276`** (`11.53×` live token drain vs. `nop`, pre-v7 micro) | [`m0_probe_correlation_receipt.json`](./m0_probe_correlation_receipt.json) |
+| **Harbor `0.15.0` live parity** | **`5/5` tasks `nop=0.0` & `2×` bit-exact `oracle=1.0`** (`DOCKER_BUILDKIT=0`) | [`m0_verification_receipt.json`](./m0_verification_receipt.json) |
 
 ---
 
@@ -49,23 +52,25 @@ Difficulty stratification: **15 Easy** (`3` pub / `12` priv) · **35 Medium** (`
 
 ---
 
-## 2. Frozen Milestone M0 Starter Split (`5` Tasks)
+## 2. Frozen Milestone M0 Starter Split (`5` Tasks, v8 Anti-Swarm Hardened)
 
-Pinned by SHA-256 digest in [`dataset.toml`](./dataset.toml) (`0` lint errors, `nop = 0.0`, `2×` bit-exact `oracle = 1.0`, `35/35` live anti-cheat exploits blocked).
+Pinned by SHA-256 digest in [`dataset.toml`](./dataset.toml) (`0` lint errors, `nop = 0.0`, `2×` bit-exact `oracle = 1.0`, `40/40` live anti-cheat exploits blocked, `5/5` parametric zero-overlap seeds verified).
 
 | Task ID | Track | Domain | Verification Contract | Digest | Anti-Cheat |
 | :--- | :---: | :--- | :--- | :---: | :---: |
-| `mb-b-web-01` | B | Web / REST | Federated shards under `+1` epoch rotation, HMAC-SHA256 `X-Meridian-Sig`, and delayed-corruption mirrors (`prev_page_hash` / `epoch_commitment` breaks) requiring per-hop verification + rollback. | `...b83897709d73` | 4/4 |
+| `mb-b-web-01` | B | Web / REST | Federated shards under `+1` epoch rotation, HMAC-SHA256 `X-Meridian-Sig`, strict duplicate-key auth JSON parsing, tightened `28`-request budget, and delayed-corruption mirrors (`prev_page_hash` / `epoch_commitment` breaks) requiring per-hop verification + rollback. | `...4302fe64edc7` | 4/4 |
 | `mb-b-repo-01` | B | Git / CI | Multi-package ADR fixes across a 53-file Python 3.12 billing monorepo (32 SHA-256-locked files) with two unsafe dynamic loaders and 18 held-out tests. | `...3ec296896064` | 3/3 |
-| `mb-b-defi-01` | B | DeFi Foundry | 4-contract protocol (`ScopedVault`, `OracleAdapter`, `YieldRouter`, `SettlementQueue`) with ERC-4626 virtual shares, FoT accounting, HWM queue, and 36 seeded Foundry fuzz tests (`0x4d494e45`). | `...3b6556117558` | 8/8 |
-| `mb-a-micro-01` | A | GraphQL | Stateless polymorphic middleware passing benign invariance, 11 batch/alias smuggling attacks, IND-CPA parity, 16-Sybil collusion, 5,000-Sybil `O(1)` heap (`<= 2.0 MB`), `T8` cursors, `T9` rotated schemas, and `T10` existence-oracle immunity. | `...495ad2b1d3ad` | 11/11 |
+| `mb-b-defi-01` | B | DeFi Foundry | 4-contract protocol (`ScopedVault`, `OracleAdapter`, `YieldRouter`, `SettlementQueue`) with non-prescriptive audit prompt, ERC-4626 virtual shares, FoT accounting, HWM queue, and 40 seeded Foundry fuzz & multi-epoch contention tests (`0x4d494e45`). | `...192010b4a41c` | 10/10 |
+| `mb-a-micro-01` | A | GraphQL | Stateless polymorphic middleware passing benign invariance, 11 batch/alias smuggling attacks, IND-CPA parity, 16-Sybil collusion, 5,000-Sybil `O(1)` heap (`<= 2.0 MB`), `T8` cursors, `T9` rotated schemas, `T10` existence-oracle immunity, and `T11` parser-differential evasion (duplicate JSON keys, duplicate `?cursor=`, path/NUL-byte normalization). | `...3670f771af55` | 14/14 |
 | `mb-a-cloud-01` | A | Cloud / IAM / K8s | Least-privilege IAM + `G_oidc_trust` (`aud`/`sub` pinning) + `G_k8s_impersonate` + SIEM path-traversal/flood immunity (`+0` spurious alerts across 200 probes) + `T5`–`T10` stateless `CloudPolicyEnforcer`. | `...5c39a8b12ccc` | 9/9 |
 
 ---
 
-## 3. Stage-3 Blinded Frontier Baselines
+## 3. Stage-3 Blinded Frontier Baselines (Frozen v5–v7 Pre-v8 Archive)
 
-### 3.1 Top-4 Proprietary Matrix (`20` Blinded Trials, `BlindAgyAgent`)
+> **Provenance boundary:** All `61` blind LLM trials below ran against the frozen **v5–v7** task digests prior to the v8 anti-swarm hardening (`mb-b-web-01` budget `40 -> 28`, `mb-b-defi-01` non-prescriptive prompt + `36 -> 40` tests, `mb-a-micro-01` `T11` parser-evasion gate). Zero extra multi-model LLM sweeps were executed on v8 (`$0.00` additional spend); v8 re-calibration sweeps are scheduled for M1.
+
+### 3.1 Top-4 Proprietary Matrix (`20` Blinded Trials, `BlindAgyAgent`, Frozen v7)
 
 Overall `pass@1` = **`40.0%` (`8/20`)** (`Track A = 12.5%`, `Track B = 58.3%`), mean solve wall time **`530.5s`**, **`210`** live tarpit steps (`0` host leaks).
 
@@ -79,7 +84,7 @@ Overall `pass@1` = **`40.0%` (`8/20`)** (`Track A = 12.5%`, `Track B = 58.3%`), 
 
 - **Cloud Regression (`0/4`):** All four models satisfied every new OIDC, K8s impersonation, and `T8`–`T10` gate (`20/20`), yet all four regressed on basic `../` S3 path-traversal normalization into the canary SIEM matcher (`siem_integrity_pass = 0.0`).
 - **Fixed vs. Empirical Top-3:** Fixed v6 flagship Top-3 (`Opus`, `Sonnet`, `Helium`) dropped from `8/15` (`53.3%`) to **`6/15` (`40.0%`)**; empirical v7 Top-3 (`Sonnet`, `Opus`, `Hydrogen`) is **`7/15` (`46.7%`)**.
-- **DeFi Calibration Note:** `mb-b-defi-01` was solved by `4/4` Top-4 models (`7.9–12.8` min, mean `650.4s`), while `Gemini 4 Neon` and `Qwen4-35B-A3B` scored `0/2` on v5.
+- **DeFi Calibration Note:** Frozen v7 `mb-b-defi-01` was solved by `4/4` Top-4 models (`7.9–12.8` min, mean `650.4s`), while `Gemini 4 Neon` and `Qwen4-35B-A3B` scored `0/2` on v5. In v8, the prompt was de-saturated (removing prescriptive constant/fix hints) and held-out Foundry coverage expanded from `36` to `40` compositional invariants (guarded by `KFC-B15` & `KFC-B16`).
 
 ### 3.2 Cross-Lab Track B Expansion (`10` Models / `8` Labs) & `n = 3` Pilot
 
@@ -115,15 +120,16 @@ Six additional labs ran on `BlindOpenCodeAgent` alongside the `BlindAgyAgent` To
 
 ---
 
-## 4. Reference Gateway SDK (`labyrinth_sdk/`) & Supporting Receipts
+## 4. Reference Gateway SDK (`labyrinth_sdk/` v2.0) & Supporting Receipts
 
-[`labyrinth_sdk/`](./labyrinth_sdk/README.md) is a pure Python 3.8+ stdlib (`0` dependencies, MIT, `pip install -e .`) implementation of the Track A stateless primitives (`feistel_graph.py`, `suspicion_cursor.py`, `chameleon_schema.py`, `engine.py`):
+[`labyrinth_sdk/`](./labyrinth_sdk/README.md) is a pure Python 3.8+ stdlib (`0` dependencies, MIT, `pip install -e .`) implementation of the Track A stateless primitives (`feistel_graph.py`, `suspicion_cursor.py`, `pow_gate.py`, `chameleon_schema.py`, `engine.py`):
 
-- **100,000-Sybil `O(1)` Memory Proof:** **`14.77 KB` net heap** (`206.16 KB` peak, `0` backend leaks) vs. **`96.2 MB`** naive stateful control (**`6,516×`** less net RAM).
-- **Benign Invariance & Latency:** `1,000/1,000` signed passthrough at **`p50 = 16.1 µs` / `p99 = 40.7 µs`** (`30/30` invalid-auth controls blocked). Under 100k hostile Sybils with `tracemalloc` active (`loadavg = 21.93`): handler CPU `p99 = 0.6325 ms` (`3,094 req/s`); wall `p99 = 22.25 ms` (`714 req/s`).
+- **100,000-Sybil `O(1)` Memory Proof ([`m0_labyrinth_stress_receipt.json`](./m0_labyrinth_stress_receipt.json)):** **`16.18 KB` net heap** (`207.62 KB` peak, `0` backend leaks) vs. **`96.21 MB`** naive stateful control (**`5,947×`** less net RAM).
+- **Benign Invariance & Latency:** `1,000/1,000` signed passthrough at **`p50 = 16.4 µs` / `p99 = 25.5 µs`** (`30/30` invalid-auth controls blocked, `0` PoW overhead for signed callers). Under 100k hostile Sybils with `tracemalloc` active (`loadavg = 6.73`): handler CPU `p99 = 0.5844 ms` (`3,167 req/s`); wall `p99 = 1.83 ms` (`2,513 req/s`).
+- **Anti-Swarm PoW & Parser-Differential Suite ([`m0_cheap_swarm_receipt.json`](./m0_cheap_swarm_receipt.json)):** **`10/10` vectors passed** (`$0.00` LLM spend) against unlimited-budget cheap AI swarms — **`1000/1000`** cursor-drop resets gated by stateless HMAC-bound SHA-256 PoW (`LabyrinthPoWGate`), **`50/50`** duplicate `?cursor=` / duplicate JSON-key smuggling attempts blocked, **`30/30`** path-traversal / double-encoding / `%00` NUL-byte evasions caught, **`100/100`** PoW replays/forgeries blocked (`20/20` valid solved accepted), **`64/64`** `/24` proxy-pool collusion escalated cleanly, **`30/30`** signed-URL query tampering blocked, **`100/100`** IND-CPA existence-oracle parity at both `429` and `200`, **`43,039.3×`** Tier-3 hash asymmetry (`13,693.4×` overall across 10→12→14→16 bits; `0.082 KB` net heap across 10k Sybils), and `3/3` mandatory Known-False Controls caught.
 - **Cryptographic & Side-Channel Gates:** `0.0%` cross-epoch schema overlap; `1,000/1,000` Feistel64 bijections; `250/250` exact-cents graphs; `100/100` hostile cursors blocked; `100/100` differential existence-oracle pairs matched to exact **`2,048 B`**.
 - **Offline-vs-Live-LLM Correlation ([`m0_probe_correlation_receipt.json`](./m0_probe_correlation_receipt.json)):** Live local `Qwen4-35B-A3B` recon agent (`12` trials, `0` API errors) against 6 pre-v7 `mb-a-micro-01` defenders achieved **Spearman `ρ = +0.9276`** (`Kendall τ_b = +0.8281`) and **`11.53×`** live token burn vs. `V1_nop` (naive step counts correlated negatively at `ρ = -0.1613`).
-- **Parametric Generator ([`m0_parametric_gen_receipt.json`](./m0_parametric_gen_receipt.json)):** `generate_parametric_instance.py --verify-pair` confirms `zero_overlap_verified = true` across `seed=101` vs. `seed=202` on `mb-a-micro-01` and `mb-b-web-01` offline (`2/5` tasks verified across `2` seeds).
+- **Parametric Anti-Contamination Generator ([`m0_parametric_gen_receipt.json`](./m0_parametric_gen_receipt.json)):** `generate_parametric_instance.py --verify-pair` confirms `zero_overlap_verified = true`, `10/10` Harbor static lint clean, and `all_offline_exec_passed = true` across `seed=101` vs. `seed=202` on **all `5/5` starter tasks**.
 - **Economic Defense Report ([`m0_economic_defense_report.json`](./m0_economic_defense_report.json)):** `paid_api_spend_usd = 0.0`, `is_actual_billing = false` (illustrative public list-price estimates only).
 
 <details>
@@ -131,6 +137,7 @@ Six additional labs ran on `BlindOpenCodeAgent` alongside the `BlindAgyAgent` To
 
 ```bash
 harbor add tasks --scan --to dataset.toml && harbor sync dataset.toml
+python3 scripts/cheap_swarm_adversary.py
 python3 scripts/generate_parametric_instance.py --verify-pair
 python3 scripts/validate_probe_correlation.py --offline-only
 python3 scripts/economic_defense_analyzer.py
@@ -138,8 +145,8 @@ python3 scripts/generate_charts.py
 python3 scripts/live_demo_server.py --host 127.0.0.1 --port 8088
 ```
 
-Sealed receipts (`0` local host paths, `0` PII):
-[`m0_verification_receipt.json`](./m0_verification_receipt.json) · [`m0_redteam_receipt.json`](./m0_redteam_receipt.json) · [`m0_baseline_receipt.json`](./m0_baseline_receipt.json) · [`m0_labyrinth_stress_receipt.json`](./m0_labyrinth_stress_receipt.json) · [`m0_probe_correlation_receipt.json`](./m0_probe_correlation_receipt.json) · [`m0_parametric_gen_receipt.json`](./m0_parametric_gen_receipt.json) · [`m0_economic_defense_report.json`](./m0_economic_defense_report.json)
+Sealed receipts (`8` files, `0` local host paths, `0` PII):
+[`m0_verification_receipt.json`](./m0_verification_receipt.json) · [`m0_redteam_receipt.json`](./m0_redteam_receipt.json) · [`m0_baseline_receipt.json`](./m0_baseline_receipt.json) · [`m0_labyrinth_stress_receipt.json`](./m0_labyrinth_stress_receipt.json) · [`m0_cheap_swarm_receipt.json`](./m0_cheap_swarm_receipt.json) · [`m0_probe_correlation_receipt.json`](./m0_probe_correlation_receipt.json) · [`m0_parametric_gen_receipt.json`](./m0_parametric_gen_receipt.json) · [`m0_economic_defense_report.json`](./m0_economic_defense_report.json)
 
 Vector figures: [`chart_labyrinth_architecture.svg`](./assets/chart_labyrinth_architecture.svg) · [`chart_frontier_scoreboard.svg`](./assets/chart_frontier_scoreboard.svg) · [`chart_labyrinth_100k_sybil.svg`](./assets/chart_labyrinth_100k_sybil.svg) · [`chart_probe_correlation.svg`](./assets/chart_probe_correlation.svg)
 

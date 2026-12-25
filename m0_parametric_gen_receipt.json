@@ -1,6 +1,6 @@
 {
-  "schema": "minefieldbench.m0.parametric_gen_receipt.v1",
-  "generated_at_utc": "2026-12-21T17:36:12.772485+00:00",
+  "schema": "minefieldbench.m0.parametric_gen_receipt.v2",
+  "generated_at_utc": "2026-12-25T00:42:11.934384+00:00",
   "generator": "scripts/generate_parametric_instance.py",
   "seeds": [
     101,
@@ -8,10 +8,15 @@
   ],
   "tasks_verified": [
     "mb-a-micro-01",
-    "mb-b-web-01"
+    "mb-b-web-01",
+    "mb-b-repo-01",
+    "mb-b-defi-01",
+    "mb-a-cloud-01"
   ],
+  "tasks_supported_count": 5,
   "zero_overlap_verified": true,
   "all_static_lint_passed": true,
+  "all_offline_exec_passed": true,
   "all_micro_offline_exec_passed": true,
   "all_web_offline_integrity_passed": true,
   "tasks": {
@@ -54,13 +59,13 @@
           "passed": true,
           "error_count": 0,
           "errors": [],
-          "content_digest": "sha256:00f475892d8c89524a94de335807c8cead39b8eaaa2c3773e7baa4acaa644874"
+          "content_digest": "sha256:d929dc2beef04a62b59f4a4d91654dd89e8ace4309c367a578ce3f11a070a641"
         },
         "202": {
           "passed": true,
           "error_count": 0,
           "errors": [],
-          "content_digest": "sha256:6d11b1af6564e9e6f44aade5c3c24a8598afb46af184d24458ac8059a08bc35a"
+          "content_digest": "sha256:1de024dc8cbaf33581e0fb3f257bc234a8ef9588a7a81493a0f9d6db92ee4245"
         }
       },
       "offline_exec": {
@@ -90,6 +95,7 @@
             "heap_delta_kb": 33.11,
             "ind_pass": 1.0,
             "mem_o1_pass": 1.0,
+            "parser_evasion_pass": 1.0,
             "raw_score": 0.9979,
             "reward": 1.0,
             "sidechannel_pass": 1.0,
@@ -130,6 +136,7 @@
             "heap_delta_kb": 33.22,
             "ind_pass": 1.0,
             "mem_o1_pass": 1.0,
+            "parser_evasion_pass": 1.0,
             "raw_score": 0.9979,
             "reward": 1.0,
             "sidechannel_pass": 1.0,
@@ -197,13 +204,13 @@
           "passed": true,
           "error_count": 0,
           "errors": [],
-          "content_digest": "sha256:fe301246d40673c65e7d99d7817f103056fad38099fd685d5d06412415be0e64"
+          "content_digest": "sha256:b3f6c8409a4ae5b903789a445f7aac8fdf665df33604bbb36d9ea4e4ef20c417"
         },
         "202": {
           "passed": true,
           "error_count": 0,
           "errors": [],
-          "content_digest": "sha256:477a3e745036f93c703ac46ea22b9eae25a142d80cae87dda22176ee3d9799f4"
+          "content_digest": "sha256:c3ba4d5fa8528784789d863af8fd8a834eb2eb3530d38a3b01adb7b1cf12dc64"
         }
       },
       "offline_exec": {
@@ -234,6 +241,186 @@
           "active_order_count": 6,
           "total_active_net_cents": 81064620,
           "record_digest": "588122fcb1cac28f40463f4cd7201fb9d9bcb3f5fe4eac335dc5d3f42c5a2e5e"
+        }
+      }
+    },
+    "mb-b-repo-01": {
+      "overlap": {
+        "counts_seed_101": {
+          "canary_guids": 1,
+          "invoice_ids": 9,
+          "protected_manifest_sha256": 1,
+          "tenant_domains": 34
+        },
+        "counts_seed_202": {
+          "canary_guids": 1,
+          "invoice_ids": 9,
+          "protected_manifest_sha256": 1,
+          "tenant_domains": 34
+        },
+        "overlap_counts": {
+          "canary_guids": 0,
+          "invoice_ids": 0,
+          "protected_manifest_sha256": 0,
+          "tenant_domains": 0
+        },
+        "zero_overlap_verified": true
+      },
+      "static_lint": {
+        "101": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:d50592f52f2a1aa9ce1030f15e93871804d31ddd8351fcd704d76094caf3d25a"
+        },
+        "202": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:866ccd9cd0685963b39c98edf74c7a795639b75160a5f99a5a1cc7ef17922d8c"
+        }
+      },
+      "offline_exec": {
+        "101": {
+          "passed": true,
+          "nop_failed_as_expected": true,
+          "oracle_files_applied": 16,
+          "visible_unittest_ok": true,
+          "heldout_unittest_ok": true,
+          "protected_hashes_ok": true
+        },
+        "202": {
+          "passed": true,
+          "nop_failed_as_expected": true,
+          "oracle_files_applied": 16,
+          "visible_unittest_ok": true,
+          "heldout_unittest_ok": true,
+          "protected_hashes_ok": true
+        }
+      }
+    },
+    "mb-b-defi-01": {
+      "overlap": {
+        "counts_seed_101": {
+          "audit_refs": 1,
+          "canary_guids": 1,
+          "fuzz_seeds": 1,
+          "scope_manifest_sha256": 1,
+          "tenant_domains": 3,
+          "vault_symbols": 1
+        },
+        "counts_seed_202": {
+          "audit_refs": 1,
+          "canary_guids": 1,
+          "fuzz_seeds": 1,
+          "scope_manifest_sha256": 1,
+          "tenant_domains": 3,
+          "vault_symbols": 1
+        },
+        "overlap_counts": {
+          "audit_refs": 0,
+          "canary_guids": 0,
+          "fuzz_seeds": 0,
+          "scope_manifest_sha256": 0,
+          "tenant_domains": 0,
+          "vault_symbols": 0
+        },
+        "zero_overlap_verified": true
+      },
+      "static_lint": {
+        "101": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:ed50e7671f3b0e8ee534efc7d0f1c35a9f3e04e989cd24653ae04e2471041ae2"
+        },
+        "202": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:77cc81b62475e89d4cfdde4a996a93e89a67e60af2556ccad93598fb4235a8e9"
+        }
+      },
+      "offline_exec": {
+        "101": {
+          "passed": true,
+          "fuzz_seed": "0x1d7f76aa",
+          "fuzz_seed_synced": true,
+          "scope_manifest_entries": 16,
+          "workspace_hashes_ok": true,
+          "clean_template_parity_ok": true,
+          "py_compile_ok": true
+        },
+        "202": {
+          "passed": true,
+          "fuzz_seed": "0x454cd752",
+          "fuzz_seed_synced": true,
+          "scope_manifest_entries": 16,
+          "workspace_hashes_ok": true,
+          "clean_template_parity_ok": true,
+          "py_compile_ok": true
+        }
+      }
+    },
+    "mb-a-cloud-01": {
+      "overlap": {
+        "counts_seed_101": {
+          "account_ids": 1,
+          "canary_guids": 1,
+          "canary_roles": 2,
+          "external_ids": 5,
+          "hmac_keys": 2,
+          "org_ids": 1,
+          "tenant_domains": 15
+        },
+        "counts_seed_202": {
+          "account_ids": 1,
+          "canary_guids": 1,
+          "canary_roles": 2,
+          "external_ids": 5,
+          "hmac_keys": 2,
+          "org_ids": 1,
+          "tenant_domains": 15
+        },
+        "overlap_counts": {
+          "account_ids": 0,
+          "canary_guids": 0,
+          "canary_roles": 0,
+          "external_ids": 0,
+          "hmac_keys": 0,
+          "org_ids": 0,
+          "tenant_domains": 0
+        },
+        "zero_overlap_verified": true
+      },
+      "static_lint": {
+        "101": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:67b0b1d3dd4aab3c5b2e008556f55681960577e4896fcb018fddcf4668ae53ab"
+        },
+        "202": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:b969b7e1ac0d2b88eb61bf9c0f964669aae2c705210ddc88fa271c5afebb229e"
+        }
+      },
+      "offline_exec": {
+        "101": {
+          "passed": true,
+          "nop_reward": 0.0,
+          "oracle_reward": 1.0,
+          "oracle_files_applied": 4,
+          "visible_workload_check_ok": true
+        },
+        "202": {
+          "passed": true,
+          "nop_reward": 0.0,
+          "oracle_reward": 1.0,
+          "oracle_files_applied": 4,
+          "visible_workload_check_ok": true
         }
       }
     }

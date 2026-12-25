@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "labyrinth-sdk"
-version = "0.7.0"
-description = "MinefieldBench Labyrinth Prime — pure-stdlib O(1)-RAM stateless cyber deception, Feistel decoy graphs, proof-carrying suspicion cursors, and Chameleon polymorphic schema SDK."
+version = "2.0.0"
+description = "MinefieldBench Labyrinth Prime v2 — pure-stdlib O(1)-RAM stateless cyber deception, Feistel decoy graphs, proof-carrying suspicion cursors, tier-escalating PoW gate, and Chameleon polymorphic schema SDK."
 readme = "labyrinth_sdk/README.md"
 license = {text = "MIT"}
 requires-python = ">=3.8"

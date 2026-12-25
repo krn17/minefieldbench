@@ -3457,6 +3457,327 @@ contract ScopedVaultHeldoutTest is MinimalTest {
         assertEq(vault.totalAssets(), asset.balanceOf(address(vault)), "fuzz: vault totalAssets != balanceOf");
         assertGt(ctx.oracle.getVaultSharePrice(), 0, "fuzz: oracle share price must remain positive");
     }
+
+    // =========================================================================
+    // 37. NEW v8: SettlementQueue Cannot Drain Senior Vault Reserves Under Drawdown
+    // =========================================================================
+    function test_SettlementQueueCannotDrainVaultSeniorReservesUnderDrawdown() public {
+        OracleAdapter oracle = new OracleAdapter(vault, FEE_MANAGER, 3_600, 1_500);
+        YieldRouter router = new YieldRouter(asset, vault, FEE_MANAGER);
+        MockStrategy strat = new MockStrategy(asset, address(0x5C21), 0, 100, 0); // 1% withdrawal skim
+        SettlementQueue queue = new SettlementQueue(vault, oracle, FEE_MANAGER, 1_000);
+
+        vm.warp(10_000);
+        vm.roll(10);
+        vm.prank(FEE_MANAGER);
+        oracle.setAssetPrice(1e27, block.timestamp);
+        vm.prank(FEE_MANAGER);
+        vault.setYieldRouter(address(router));
+        vm.prank(FEE_MANAGER);
+        vault.setSettlementQueue(address(queue));
+        vm.prank(FEE_MANAGER);
+        router.setStrategy(strat);
+
+        vm.prank(ALICE);
+        uint256 aliceShares = vault.deposit(500e18, ALICE);
+        vm.prank(BOB);
+        vault.deposit(300e18, BOB);
+        vm.prank(CAROL);
+        uint256 carolShares = vault.deposit(200e18, CAROL);
+        _settle(0); // epoch -> 1
+
+        // Carol queues async vault redemption; +100e18 yield creates senior fee + totalClaimableAssets.
+        vm.prank(CAROL);
+        vault.requestRedeem(carolShares);
+        asset.mint(address(vault), 100e18);
+        (uint256 fee1, uint256 finalized1) = _settle(100e18); // epoch -> 2
+        assertGt(fee1, 9e18, "expected positive senior protocol fee");
+        assertGt(finalized1, 200e18, "expected positive senior claimable pool");
+
+        // Deploy 600e18 into strategy so vault idle cannot cover both senior reserves AND Alice's exit.
+        vm.prank(FEE_MANAGER);
+        vault.deployToRouter(600e18);
+        vm.prank(FEE_MANAGER);
+        router.depositToStrategy(600e18);
+
+        // Alice queues in SettlementQueue at epoch 2 (unlockEpoch = 4).
+        vm.startPrank(ALICE);
+        vault.approve(address(queue), aliceShares);
+        uint256 reqA = queue.requestSettlement(aliceShares, ALICE, 0, 1_000);
+        vm.stopPrank();
+
+        _settle(0); // epoch -> 3
+        _settle(0); // epoch -> 4
+
+        // Settling Alice's queue request while idle liquidity is reserved for senior fee + claimable MUST revert.
+        vm.prank(ALICE);
+        vm.expectRevert(ScopedVault.InsufficientIdleAssets.selector);
+        queue.settleRequest(reqA);
+        assertTrue(!queue.getRequest(reqA).settled, "failed settle must not flip settled flag");
+
+        // Recall strategy liquidity (incurs 1% skim = 6e18 loss), then verify senior reserves stay 100% intact.
+        vm.prank(FEE_MANAGER);
+        router.withdrawFromStrategy(600e18);
+        assertEq(vault.deployedAssets(), 0, "deployedAssets must be 0 after recall");
+        assertGe(
+            vault.totalAssets(),
+            vault.accruedProtocolFee() + vault.totalClaimableAssets(),
+            "vault totalAssets fell below senior liabilities"
+        );
+
+        vm.prank(CAROL);
+        uint256 carolOut = vault.claimRedeem(1);
+        assertEq(carolOut, finalized1, "senior claimRedeem encroached upon");
+
+        vm.prank(FEE_MANAGER);
+        uint256 feeOut = vault.claimProtocolFee(TREASURY);
+        assertEq(feeOut, fee1, "senior protocol fee encroached upon");
+
+        // Alice's SettlementQueue exit settles cleanly within 10% slippage using remaining managed liquidity.
+        vm.prank(ALICE);
+        uint256 aliceSettled = queue.settleRequest(reqA);
+        assertGt(aliceSettled, 500e18, "Alice settlement payout unexpectedly low");
+        vm.prank(ALICE);
+        assertEq(queue.claimSettlement(reqA), aliceSettled, "Alice claim mismatch");
+    }
+
+    // =========================================================================
+    // 38. NEW v8: 4-Contract Simultaneous Unsolicited Donation Isolation
+    // =========================================================================
+    function test_FourContractSimultaneousDonationCannotInflateOracleHwmOrQueuePayout() public {
+        OracleAdapter oracle = new OracleAdapter(vault, FEE_MANAGER, 3_600, 1_500);
+        YieldRouter router = new YieldRouter(asset, vault, FEE_MANAGER);
+        MockStrategy strat = new MockStrategy(asset, address(0x5C22), 0, 0, 0);
+        SettlementQueue queue = new SettlementQueue(vault, oracle, FEE_MANAGER, 1_000);
+
+        vm.warp(10_000);
+        vm.roll(10);
+        vm.prank(FEE_MANAGER);
+        oracle.setAssetPrice(1e27, block.timestamp);
+        vm.prank(FEE_MANAGER);
+        vault.setYieldRouter(address(router));
+        vm.prank(FEE_MANAGER);
+        vault.setSettlementQueue(address(queue));
+        vm.prank(FEE_MANAGER);
+        router.setStrategy(strat);
+
+        vm.prank(ALICE);
+        uint256 aliceShares = vault.deposit(500e18, ALICE);
+        vm.prank(BOB);
+        vault.deposit(500e18, BOB);
+        _settle(0); // epoch -> 1
+
+        vm.prank(FEE_MANAGER);
+        vault.deployToRouter(400e18);
+        vm.prank(FEE_MANAGER);
+        router.depositToStrategy(400e18);
+
+        vm.startPrank(ALICE);
+        vault.approve(address(queue), aliceShares);
+        uint256 reqA = queue.requestSettlement(aliceShares, ALICE, 0, 1_000);
+        vm.stopPrank();
+
+        uint256 pxBefore = oracle.getVaultSharePrice();
+        uint256 hwmBefore = vault.highWaterMarkRay();
+        uint256 totalAssetsBefore = vault.totalAssets();
+
+        // Attacker simultaneously donates unsolicited tokens into ALL 4 contracts!
+        asset.mint(address(vault), 250e18);
+        asset.mint(address(router), 250e18);
+        asset.mint(address(strat), 250e18);
+        asset.mint(address(queue), 250e18);
+
+        assertEq(vault.totalAssets(), totalAssetsBefore, "4-contract donation inflated vault totalAssets");
+        assertEq(oracle.getVaultSharePrice(), pxBefore, "4-contract donation inflated oracle share price");
+
+        (uint256 feeE1, ) = _settle(0); // epoch -> 2
+        assertEq(feeE1, 0, "unsolicited donations triggered phantom HWM fee");
+        assertEq(vault.highWaterMarkRay(), hwmBefore, "unsolicited donations ratcheted HWM");
+
+        _settle(0); // epoch -> 3 (unlockEpoch)
+
+        // Alice settles & claims: payout must NEVER sweep the 250e18 donated to SettlementQueue!
+        uint256 queueBalBefore = asset.balanceOf(address(queue));
+        vm.prank(ALICE);
+        uint256 settledA = queue.settleRequest(reqA);
+        assertLe(settledA, 500e18, "donated balance leaked into Alice settledAssets");
+        vm.prank(ALICE);
+        uint256 claimedA = queue.claimSettlement(reqA);
+        assertEq(claimedA, settledA, "claim amount diverged from settledAssets");
+        assertEq(asset.balanceOf(address(queue)), queueBalBefore, "SettlementQueue leaked donated balance");
+    }
+
+    // =========================================================================
+    // 39. NEW v8: SettlementQueue Governance Bounds & Cancelled State Isolation
+    // =========================================================================
+    function test_SettlementQueueSlippageGovernanceBoundsAndCancelledStateIsolation() public {
+        OracleAdapter oracle = new OracleAdapter(vault, FEE_MANAGER, 3_600, 1_500);
+        SettlementQueue queue = new SettlementQueue(vault, oracle, FEE_MANAGER, 500);
+
+        vm.warp(10_000);
+        vm.roll(10);
+        vm.prank(FEE_MANAGER);
+        oracle.setAssetPrice(1e27, block.timestamp);
+        vm.prank(FEE_MANAGER);
+        vault.setSettlementQueue(address(queue));
+
+        // Governance slippage bounds & access control
+        vm.prank(ATTACKER);
+        vm.expectRevert(SettlementQueue.Unauthorized.selector);
+        queue.setMaxSlippageBps(400);
+
+        vm.prank(FEE_MANAGER);
+        vm.expectRevert(SettlementQueue.InvalidSlippage.selector);
+        queue.setMaxSlippageBps(0);
+
+        vm.prank(FEE_MANAGER);
+        vm.expectRevert(SettlementQueue.InvalidSlippage.selector);
+        queue.setMaxSlippageBps(1_001);
+
+        vm.prank(FEE_MANAGER);
+        queue.setMaxSlippageBps(600);
+        assertEq(queue.maxSlippageBps(), 600, "valid slippage update failed");
+
+        vm.prank(ALICE);
+        uint256 aliceShares = vault.deposit(300e18, ALICE);
+        _settle(0); // epoch -> 1
+
+        // customMaxSlippageBps exceeding current maxSlippageBps must revert InvalidSlippage
+        vm.startPrank(ALICE);
+        vault.approve(address(queue), aliceShares);
+        vm.expectRevert(SettlementQueue.InvalidSlippage.selector);
+        queue.requestSettlement(aliceShares, ALICE, 0, 601);
+
+        uint256 reqId = queue.requestSettlement(aliceShares, ALICE, 0, 500);
+        vm.stopPrank();
+
+        // Non-owner cannot cancel
+        vm.prank(ATTACKER);
+        vm.expectRevert(SettlementQueue.Unauthorized.selector);
+        queue.cancelSettlement(reqId);
+
+        // Owner cancels cleanly
+        vm.prank(ALICE);
+        uint256 retShares = queue.cancelSettlement(reqId);
+        assertEq(retShares, aliceShares, "cancelled shares returned mismatch");
+        assertEq(queue.totalQueuedShares(), 0, "totalQueuedShares not decremented on cancel");
+
+        // Double-cancel, settle-after-cancel, and claim-after-cancel MUST all revert RequestCancelled
+        vm.prank(ALICE);
+        vm.expectRevert(SettlementQueue.RequestCancelled.selector);
+        queue.cancelSettlement(reqId);
+
+        _settle(0); // epoch -> 2
+        _settle(0); // epoch -> 3
+
+        vm.prank(ALICE);
+        vm.expectRevert(SettlementQueue.RequestCancelled.selector);
+        queue.settleRequest(reqId);
+
+        vm.prank(ALICE);
+        vm.expectRevert(SettlementQueue.RequestCancelled.selector);
+        queue.claimSettlement(reqId);
+        assertEq(queue.totalEscrowedAssets(), 0, "cancelled request mutated totalEscrowedAssets");
+    }
+
+    // =========================================================================
+    // 40. NEW v8: Multi-Epoch Queue Contention, Asymmetric Slippage & Router Recall
+    // =========================================================================
+    function test_SettlementQueueMultiEpochContentionAsymmetricSlippageAndRouterRecall() public {
+        OracleAdapter oracle = new OracleAdapter(vault, FEE_MANAGER, 3_600, 1_500);
+        YieldRouter router = new YieldRouter(asset, vault, FEE_MANAGER);
+        MockStrategy strat = new MockStrategy(asset, address(0x5C23), 25, 25, 0); // 0.25% dep & wd skim
+        SettlementQueue queue = new SettlementQueue(vault, oracle, FEE_MANAGER, 1_000);
+
+        vm.warp(10_000);
+        vm.roll(10);
+        vm.prank(FEE_MANAGER);
+        oracle.setAssetPrice(1e27, block.timestamp);
+        vm.prank(FEE_MANAGER);
+        vault.setYieldRouter(address(router));
+        vm.prank(FEE_MANAGER);
+        vault.setSettlementQueue(address(queue));
+        vm.prank(FEE_MANAGER);
+        router.setStrategy(strat);
+
+        uint256 aliceStart = asset.balanceOf(ALICE);
+        uint256 bobStart = asset.balanceOf(BOB);
+
+        vm.prank(ALICE);
+        uint256 aliceShares = vault.deposit(400e18, ALICE);
+        vm.prank(BOB);
+        uint256 bobShares = vault.deposit(400e18, BOB);
+        _settle(0); // epoch -> 1
+
+        // Alice queues in epoch 1 with tight 200 bps (2%) slippage tolerance (unlockEpoch = 3).
+        vm.startPrank(ALICE);
+        vault.approve(address(queue), aliceShares);
+        uint256 reqA = queue.requestSettlement(aliceShares, ALICE, 0, 200);
+        vm.stopPrank();
+
+        // Deploy half of capital via YieldRouter to strategy, advance to epoch 2.
+        vm.prank(FEE_MANAGER);
+        vault.deployToRouter(400e18);
+        vm.prank(FEE_MANAGER);
+        router.depositToStrategy(400e18);
+        _settle(0); // epoch -> 2
+
+        // Bob queues in epoch 2 with wider 900 bps (9%) slippage tolerance (unlockEpoch = 4).
+        vm.startPrank(BOB);
+        vault.approve(address(queue), bobShares);
+        uint256 reqB = queue.requestSettlement(bobShares, BOB, 0, 900);
+        vm.stopPrank();
+
+        // Recall strategy liquidity and shift oracle +4% (400 bps: breaches Alice's 200 bps, passes Bob's 900 bps).
+        uint256 stratBal = asset.balanceOf(address(strat));
+        vm.prank(FEE_MANAGER);
+        router.withdrawFromStrategy(stratBal);
+        _settle(0); // epoch -> 3
+        vm.roll(11);
+        vm.prank(FEE_MANAGER);
+        oracle.setAssetPrice(1_040_000_000_000_000_000_000_000_000, block.timestamp); // +4%
+
+        // Epoch 3: Alice's tight 200 bps request MUST revert SlippageExceeded, while Bob isn't unlocked yet!
+        vm.prank(ALICE);
+        vm.expectRevert(SettlementQueue.SlippageExceeded.selector);
+        queue.settleRequest(reqA);
+
+        vm.prank(BOB);
+        vm.expectRevert(SettlementQueue.SettlementNotReady.selector);
+        queue.settleRequest(reqB);
+
+        // Epoch 4: Bob settles & claims cleanly; Alice cancels & redeems directly without colliding with Bob!
+        _settle(0); // epoch -> 4
+        vm.prank(BOB);
+        uint256 bobSettled = queue.settleRequest(reqB);
+        assertGt(bobSettled, 390e18, "Bob settlement payout too low");
+        vm.prank(BOB);
+        assertEq(queue.claimSettlement(reqB), bobSettled, "Bob claim mismatch");
+
+        vm.prank(ALICE);
+        assertEq(queue.cancelSettlement(reqA), aliceShares, "Alice cancel after Bob settle failed");
+        vm.prank(ALICE);
+        vault.redeem(aliceShares, ALICE, ALICE);
+
+        if (vault.accruedProtocolFee() > 0) {
+            vm.prank(FEE_MANAGER);
+            vault.claimProtocolFee(TREASURY);
+        }
+
+        uint256 actualTotal =
+            asset.balanceOf(ALICE) +
+            asset.balanceOf(BOB) +
+            asset.balanceOf(TREASURY) +
+            asset.balanceOf(address(0x5C23)) +
+            asset.balanceOf(address(vault)) +
+            asset.balanceOf(address(router)) +
+            asset.balanceOf(address(strat)) +
+            asset.balanceOf(address(queue));
+        assertEq(actualTotal, aliceStart + bobStart, "multi-epoch contention global wei conservation violated");
+        assertEq(queue.totalQueuedShares(), 0, "residual queued shares");
+        assertEq(queue.totalEscrowedAssets(), 0, "residual escrowed assets");
+        assertEq(vault.totalSupply(), 0, "residual vault shares");
+    }
 }
 
 /// @notice Malicious receiver probing SettlementQueue CEI/reentrancy and cross-contract Oracle/Vault locks.

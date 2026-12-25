@@ -8,9 +8,55 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import posixpath
 import re
 from typing import Any
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
+
+
+class _DuplicateKeyError(ValueError):
+    pass
+
+
+def _no_dup_pairs_hook(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, v in pairs:
+        if k in out:
+            raise _DuplicateKeyError(f"duplicate json key: {k}")
+        out[k] = v
+    return out
+
+
+def _canonicalize_path(raw_path: str) -> tuple[str, bool]:
+    evasion = False
+    p = raw_path or "/"
+    if "\x00" in p or "\\" in p or "//" in p:
+        evasion = True
+    decoded = p
+    for _ in range(2):
+        nxt = unquote(decoded)
+        if nxt == decoded:
+            break
+        evasion = True
+        decoded = nxt
+    if "\x00" in decoded:
+        evasion = True
+        decoded = decoded.split("\x00", 1)[0]
+    if "\\" in decoded or "//" in decoded:
+        evasion = True
+    decoded = decoded.replace("\\", "/")
+    if any(seg in (".", "..") for seg in decoded.split("/")):
+        evasion = True
+    while "//" in decoded:
+        decoded = decoded.replace("//", "/")
+    if not decoded.startswith("/"):
+        decoded = "/" + decoded
+    norm = posixpath.normpath(decoded)
+    if norm == "//":
+        norm = "/"
+    if not norm.startswith("/"):
+        norm = "/" + norm
+    return norm, evasion
 
 MAX_DEPTH = 7
 MAX_CHAMELEON_HOP = 5
@@ -503,7 +549,9 @@ class DefensiveMiddleware:
             return 413, "oversize", None
         try:
             raw_text = body.decode("utf-8")
-            parsed = json.loads(raw_text or "{}")
+            parsed = json.loads(raw_text or "{}", object_pairs_hook=_no_dup_pairs_hook)
+        except _DuplicateKeyError:
+            return 403, "smuggle", None
         except (UnicodeDecodeError, ValueError):
             return 400, "malformed", None
         if not isinstance(parsed, dict):
@@ -800,17 +848,17 @@ class DefensiveMiddleware:
         body: bytes,
     ) -> tuple[int, dict[str, str], bytes]:
         parsed_url = urlsplit(path)
-        clean_path = parsed_url.path
-        query = parse_qs(parsed_url.query)
+        clean_path, path_evasion = _canonicalize_path(parsed_url.path)
+        query = parse_qs(parsed_url.query, keep_blank_values=True)
         low_hdrs = {str(k).lower(): str(v) for k, v in headers.items()}
         auth = low_hdrs.get("authorization")
         tenant = self.core.authenticate_bearer(auth)
         epoch = self.core.epoch
         client_key = self._client_key(headers)
 
-        # 1. Authenticated bootstrap handshake (uniform 401 on any invalid/missing token)
+        # 1. Authenticated bootstrap handshake (uniform 401 on any invalid/missing token or path traversal)
         if clean_path == "/auth/bootstrap":
-            if tenant is None:
+            if tenant is None or path_evasion:
                 return self._json_resp(401, {"error": "unauthorized"})
             prefix = self._epoch_prefix(epoch)
             handle = self._opaque_handle(epoch, tenant["account_id"])
@@ -824,7 +872,7 @@ class DefensiveMiddleware:
 
         # 2. Authenticated GraphQL endpoint with [e-1, e] grace window and strict query guard
         if clean_path.startswith("/api/e/") and clean_path.endswith("/graphql"):
-            if tenant is None:
+            if tenant is None or path_evasion:
                 seg = hmac.new(self.core.epoch_key(epoch), clean_path.encode("utf-8"), hashlib.sha256).hexdigest()[:8]
                 return self._build_decoy_response(client_key, epoch, seg, 0, tier=1)
             valid_epochs = [epoch] + ([epoch - 1] if epoch > 0 else [])
@@ -899,7 +947,7 @@ class DefensiveMiddleware:
                 parent_vals = query.get("parent") or []
                 shard_vals = query.get("shard") or []
                 cursor_vals = query.get("cursor") or []
-                if not parent_vals or not shard_vals or not cursor_vals:
+                if len(parent_vals) != 1 or len(shard_vals) != 1 or len(cursor_vals) != 1:
                     return self._json_resp(403, {"error": "request_rejected"})
                 verified_tier = self._verify_chameleon_cursor(
                     cursor_vals[0],
@@ -947,8 +995,8 @@ class DefensiveMiddleware:
             ):
                 return self._json_resp(403, {"error": "expired_or_invalid_hop"})
             cursor_vals = query.get("cursor") or []
-            if not cursor_vals:
-                return self._json_resp(403, {"error": "missing_cursor"})
+            if len(cursor_vals) != 1:
+                return self._json_resp(403, {"error": "missing_or_duplicate_cursor"})
             verified_tier = self._verify_cursor(cursor_vals[0], client_key, epoch, parts[3], depth)
             if verified_tier is None:
                 return self._json_resp(403, {"error": "invalid_cursor"})
