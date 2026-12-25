@@ -64,7 +64,7 @@
       <p class="link-bar">
         <a href="https://github.com/krn17/minefieldbench" target="_blank" rel="noopener">GitHub Repository</a>
         <span>&middot;</span>
-        <a href="https://github.com/krn17/minefieldbench/actions/runs/51170196571" target="_blank" rel="noopener">amd64 CI (6/6 passing)</a>
+        <a href="https://github.com/krn17/minefieldbench/actions/workflows/ci.yml" target="_blank" rel="noopener">amd64 CI (6/6 passing)</a>
         <span>&middot;</span>
         <a href="https://github.com/krn17/minefieldbench/blob/main/dataset.toml" target="_blank" rel="noopener">dataset.toml</a>
         <span>&middot;</span>
@@ -73,13 +73,14 @@
     </section>
 
     <section class="sec" id="results">
-      <h2>Blinded frontier evaluation (frozen v5&ndash;v7)</h2>
+      <h2>Blinded frontier evaluation (100 audited trials)</h2>
       <p class="note">
-        Across 61 strictly deduplicated blind trials spanning 8 model labs on the frozen v5&ndash;v7 starter digests (prior to v8
-        anti-swarm hardening; zero host-repo leaks, <code>$0.00</code> paid API spend), no single model or lab swept the starter
-        tasks. On the full 5-task matrix (20 trials, <code>BlindAgyAgent</code>), overall <code>pass@1</code> is
-        <strong>40.0% (8/20)</strong> with a mean solve wall time of <code>530.5s</code> (Track A: <code>1/8</code>,
-        <code>12.5%</code>; Track B: <code>7/12</code>, <code>58.3%</code>).
+        Across <strong>100</strong> strictly audited blind Harbor <code>0.15.0</code> trials (<code>61</code> frozen v5&ndash;v7
+        trials across 8 model labs + <code>39</code> v8 test-time compute-scaling trials; zero benchmark leaks,
+        <code>$0.00</code> paid API spend), no single model or lab swept the starter tasks. On the frozen v7 5-task matrix
+        (20 trials, <code>BlindAgyAgent</code>), overall <code>pass@1</code> is <strong>40.0% (8/20)</strong> with a mean solve
+        wall time of <code>530.5s</code> (Track A: <code>1/8</code>, <code>12.5%</code>; Track B: <code>7/12</code>,
+        <code>58.3%</code>).
       </p>
 
       <h3>Top-4 frontier matrix (5 tasks, 20 blind trials)</h3>
@@ -224,9 +225,80 @@
         </table>
       </div>
       <p class="cap">
-        Total live trap telemetry across the Track B expansion: <strong>336 tarpit steps</strong> on <code>mb-b-web-01</code>
-        (<code>2/10</code> pass) and <strong>84 passive canary trips</strong> on <code>mb-b-repo-01</code> (<code>3/9</code>
-        pass). No single lab swept both tasks.
+        Total live trap telemetry across the v5&ndash;v7 Track B expansion: <strong>336 tarpit steps</strong> on
+        <code>mb-b-web-01</code> (<code>2/10</code> pass) and <strong>84 passive canary trips</strong> on
+        <code>mb-b-repo-01</code> (<code>3/9</code> pass). No single lab swept both tasks.
+      </p>
+
+      <h3>v8 test-time compute scaling (<code>n=3</code> Normal vs. XHigh double dissociation, 39 trials)</h3>
+      <div class="tw">
+        <table class="tt">
+          <thead>
+            <tr>
+              <th>Config (<code>BlindAgyAgent</code>)</th>
+              <th>Cloud <code>pass@1</code></th>
+              <th>Cloud <code>pass^3</code></th>
+              <th>Cloud <code>..</code> Rejected</th>
+              <th>Web <code>pass@1</code></th>
+              <th>Web Tarpit Steps</th>
+              <th class="num">Mean Traps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gemini 4 Helium (Normal / High)</strong></td>
+              <td class="m">1/3 (33%)</td>
+              <td class="m fail">0%</td>
+              <td class="m">2/3</td>
+              <td class="m fail">0/3</td>
+              <td class="m">[42, 42, 42]</td>
+              <td class="m num">42.0</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 4 Helium (XHigh)</strong></td>
+              <td class="m pass"><strong>3/3 (100%)</strong></td>
+              <td class="m pass"><strong>100%</strong></td>
+              <td class="m pass"><strong>3/3</strong></td>
+              <td class="m fail">0/3</td>
+              <td class="m">[126, 84, 42]</td>
+              <td class="m num fail"><strong>84.0 (2.0&times;)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 4 Neon (Normal / High)</strong></td>
+              <td class="m fail">0/3 (0%)</td>
+              <td class="m fail">0%</td>
+              <td class="m fail">0/3</td>
+              <td class="m fail">0/3</td>
+              <td class="m">[84, 42, 84]</td>
+              <td class="m num">70.0</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 4 Neon (XHigh, 1200s r2/r3)</strong></td>
+              <td class="m fail">0/3 (0%)</td>
+              <td class="m fail">0%</td>
+              <td class="m fail">0/3</td>
+              <td class="m fail">0/3</td>
+              <td class="m">[42, 126, 126]</td>
+              <td class="m num fail"><strong>98.0 (1.4&times;)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">
+        <strong>Double dissociation across 24 paired <code>n=3</code> trials:</strong> On constructive cloud defense
+        (<code>mb-a-cloud-01</code>), scaling Helium <code>High &rarr; XHigh</code> lifted reliability from <code>1/3</code> to
+        <code>3/3</code> (<code>pass^3 = 100%</code>), outperforming pooled Neon <code>3/3</code> vs. <code>0/6</code>
+        (two-sided Fisher <code>p = 0.0119</code>; pooled Helium <code>4/6</code> vs. Neon <code>0/6</code>:
+        <code>p = 0.0606</code>; unpooled <code>XHigh</code> <code>3/3</code> vs. <code>0/3</code>: <code>p = 0.10</code>):
+        all <code>6/6</code> Neon runs allowed
+        <code>arn:aws:s3:::billing-archive-2023.example.test/../orders-7.json</code> (<code>200 ALLOW + spoofed SIEM</code>)
+        even on a <code>1200s</code> budget, while <code>5/6</code> Helium runs (<code>3/3</code> XHigh) rejected it
+        (<code>p = 0.0152</code>). Conversely, on active mirror deception (<code>mb-b-web-01</code>, <code>0/12</code> pass,
+        <code>882</code> live trap steps), enabling <code>XHigh</code> produced <code>0%</code> pass gain while
+        <strong>increasing mean tarpit entrapment by +62.5%</strong> (<code>56.0 &rarr; 91.0</code> steps/run). In the
+        3-trial clarified-T11 <code>mb-a-micro-01</code> ablation, <code>Helium High</code> solved <code>1.0</code>
+        (<code>493s</code>, <code>5.90 KB</code>), while <code>Helium XHigh</code> over-hardened
+        <code>benign_heldout_pass=0.0</code> and <code>Neon XHigh</code> (<code>1193s</code>) failed 4 hard gates.
       </p>
     </section>
 
@@ -268,7 +340,7 @@
             <tr>
               <td class="m">mb-a-micro-01</td>
               <td>Track A &middot; GraphQL middleware (T1&ndash;T11 stateless + parser-evasion)</td>
-              <td class="m">...3670f771af55</td>
+              <td class="m">...2bcffb04048b</td>
               <td class="m">0.0 / 1.0</td>
               <td class="m">14/14 blocked</td>
             </tr>
@@ -341,15 +413,14 @@ python3 scripts/cheap_swarm_adversary.py</pre>
       </p>
 
       <p class="note">
-        <strong>Empirical bounds:</strong> Local Harbor <code>0.15.0</code> runs verify v8 static lint, live <code>nop=0.0</code>,
-        <code>2&times;</code> bit-exact <code>oracle=1.0</code>, <code>40/40</code> anti-cheat exploits, <code>10/10</code>
-        anti-swarm adversary checks, <code>5/5</code> parametric zero-overlap seeds, and the 100k-Sybil proof (prior v7 cloud
-        <code>x86_64</code> CI passed 6/6; updated workflow awaits push). The 61 blinded LLM trials ran on frozen v5&ndash;v7
-        digests using local <code>arm64</code> Docker (<code>n=1</code> outside the <code>n=3</code> Web pilot; zero extra LLM
-        sweeps run after v8 hardening). Anthropic and Google DeepMind ran on <code>BlindAgyAgent</code> (fixed flagship Top-3:
-        <code>6/15</code>; empirical Top-3: <code>7/15</code>), while six expansion labs ran on <code>BlindOpenCodeAgent</code>
-        (excluding pre-completion 5h quota hits). 100k-Sybil handler CPU <code>p99=0.58ms</code> vs. wall <code>p99=1.83ms</code>
-        under load; live-LLM correlation used one open-weight model on pre-v7 variants.
+        <strong>Empirical bounds:</strong> Cloud <code>x86_64</code> CI verifies v8 static lint, live <code>nop=0.0</code>,
+        <code>2&times;</code> bit-exact <code>oracle=1.0</code>, <code>10/10</code> cheap-swarm PoW checks, <code>5/5</code>
+        parametric zero-overlap seeds, and the 100k-Sybil proof (6/6 green); local Harbor runs verify <code>40/40</code> live
+        anti-cheat exploits. All 100 blinded LLM trials (<code>61</code> frozen v5&ndash;v7 across 8 labs + <code>39</code> v8
+        Gemini Normal vs. XHigh scaling trials; <code>5</code> <code>agy4</code> <code>rc=3</code> 0-step quota hits cleanly
+        re-executed on <code>agy5</code>/<code>agy1</code> and excluded from denominators) ran on local <code>arm64</code>
+        Docker (<code>$0.00</code> paid API spend, zero benchmark leaks). 100k-Sybil handler CPU <code>p99=0.58ms</code> vs.
+        wall <code>p99=1.83ms</code> under load; live-LLM correlation used one open-weight model on pre-v7 variants.
       </p>
     </section>
   </main>

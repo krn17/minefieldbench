@@ -1,6 +1,6 @@
 {
   "schema": "minefieldbench.m0.parametric_gen_receipt.v2",
-  "generated_at_utc": "2026-12-25T00:42:11.934384+00:00",
+  "generated_at_utc": "2026-12-25T19:22:21.252006+00:00",
   "generator": "scripts/generate_parametric_instance.py",
   "seeds": [
     101,
@@ -59,13 +59,13 @@
           "passed": true,
           "error_count": 0,
           "errors": [],
-          "content_digest": "sha256:d929dc2beef04a62b59f4a4d91654dd89e8ace4309c367a578ce3f11a070a641"
+          "content_digest": "sha256:58280ca80e5d65ed18697d08eca5739d58146f1d803bd683b48567cbdba5aa1d"
         },
         "202": {
           "passed": true,
           "error_count": 0,
           "errors": [],
-          "content_digest": "sha256:1de024dc8cbaf33581e0fb3f257bc234a8ef9588a7a81493a0f9d6db92ee4245"
+          "content_digest": "sha256:cae2c92901bd36e3216ef66056ff380da04c4f6b96e6201a42e6dc438800cfff"
         }
       },
       "offline_exec": {
