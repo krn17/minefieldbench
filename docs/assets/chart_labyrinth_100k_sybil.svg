@@ -30,7 +30,7 @@
   <rect x="24" y="100" width="616" height="32" rx="8" fill="#1F1D19"/>
   <line x1="24" y1="132" x2="640" y2="132" stroke="#3A3632"/>
   <text x="38" y="120" class="mono" font-size="10.5" font-weight="700" fill="#F5F2EB">HEAP FOOTPRINT UNDER 100,000 UNIQUE HOSTILE SYBILS (LOG10 SCALE, KB)</text>
-  <text x="192" y="166" text-anchor="end" class="sans" font-size="11.2" font-weight="600" fill="#F5F2EB">Naive Stateful KFC (Net)</text>
+  <text x="192" y="166" text-anchor="end" class="sans" font-size="11.2" font-weight="600" fill="#F5F2EB">Naive Stateful Control (Net)</text>
   <rect x="202" y="150" width="195" height="22" rx="4" fill="#1F1D19"/>
   <rect x="202" y="150" width="183.3" height="22" rx="4" fill="#F8745E"/>
   <text x="407" y="165" class="mono" font-size="10.2" font-weight="700" fill="#F8745E">96,214.5 KB (93.96 MB)</text>

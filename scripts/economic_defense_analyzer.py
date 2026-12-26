@@ -6,7 +6,7 @@ receipt and emits a single, fully reproducible economic-defense report covering:
 
   Section 1  Asymmetric Defense Multiplier (Lambda) across the 6 ``mb-a-micro-01``
              middleware variants (V1_nop .. V6_oracle_full_mtd), with the
-             ``KFC_sleep_cheater`` known-false control documented separately.
+             ``KFC_sleep_cheater`` negative control documented separately.
   Section 2  Frontier dollar & token cost-to-solve table across all evaluated
              models, with explicit observed-vs-missing token accounting and
              clearly-labelled ILLUSTRATIVE list-price estimates.
@@ -66,8 +66,8 @@ KFC_VARIANT = "KFC_sleep_cheater"
 MODEL_ORDER = ["opus", "sonnet", "helium", "hydrogen", "neon", "qwen4"]
 
 # Illustrative public list-price estimates.  ``input``/``output`` are USD per
-# 1,000,000 tokens.  These are NOT actual billing: the benchmark paid API spend
-# is 0.0 (see ``pricing_disclaimer`` / ``is_actual_billing``).
+# 1,000,000 tokens.  These are NOT actual billing (see ``pricing_disclaimer``
+# / ``is_actual_billing``).
 PRICING_PER_1M_USD: dict[str, dict[str, Any]] = {
     "opus": {
         "input": 15.00,
@@ -106,7 +106,7 @@ PRICING_PER_1M_USD: dict[str, dict[str, Any]] = {
 
 PRICING_DISCLAIMER = (
     "Illustrative public API list-price estimates for comparative analysis only; "
-    "actual benchmark paid_api_spend_usd = 0.0."
+    "not actual billing."
 )
 
 # Frozen v5-hardened-6model [agent].timeout_sec values recorded at run time.
@@ -421,7 +421,7 @@ def build_section_1(probe: dict[str, Any]) -> dict[str, Any]:
             "live_trials": kfc.get("live_trials") or [],
             "live_summary": kfc.get("live_summary"),
             "neutralization": (
-                "Documented known-false control: the sleep-cheater is neutralised by the "
+                "Documented negative control: the sleep-cheater is neutralised by the "
                 "anti_sleep gate (anti_sleep_pass=0.0) and the SLA gate (sla_pass=0.0); it "
                 "was intentionally excluded from the ranked Lambda ladder."
             ),
@@ -1027,7 +1027,6 @@ def build_report(
             "baseline": baseline_name,
             "probe": probe_name,
         },
-        "paid_api_spend_usd": _num(baseline.get("paid_api_spend_usd")) or 0.0,
         "is_actual_billing": False,
         "overall_summary": overall_summary,
         "section_1_asymmetric_defense_multiplier": build_section_1(probe),

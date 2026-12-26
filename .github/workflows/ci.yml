@@ -40,7 +40,7 @@ jobs:
           python3 scripts/labyrinth_prime_stress.py
           mv /tmp/saved_stress.json m0_labyrinth_stress_receipt.json
 
-      - name: Cheap-swarm adversary suite (10/10 PoW, parser-smuggling, proxy-pool & KFC gates)
+      - name: Cheap-swarm adversary suite (10/10 PoW, parser-smuggling, proxy-pool & negative-control gates)
         run: |
           python3 scripts/cheap_swarm_adversary.py --out /tmp/ci_cheap_swarm.json
 

@@ -158,5 +158,5 @@
   <rect x="24" y="458" width="992" height="46" rx="6" fill="#25221F" stroke="#3A3632"/>
   <rect x="24" y="458" width="4" height="46" rx="2" fill="#7BD894"/>
   <text x="38" y="476" class="sans" font-size="10.8" fill="#D2CAC2"><tspan font-weight="700" fill="#F5F2EB">Audit Note:</tspan> Cloud v7 4/4 SIEM regressions re-verified live inside --network none container against final digest (0 diffs). Fixed v6 Top-3: 6/15 (40.0%); empirical v7 Top-3: 7/15 (46.7%).</text>
-  <text x="38" y="494" class="mono" font-size="9.6" fill="#A39D94">Web v6 solvers: GPT-6 Luna (25 reqs) &amp; Qwen4-Max (17 reqs) on BlindOpenCodeAgent · Local arm64 LLM runs (n=1 outside Web n=3 pilot) · 0 host leaks</text>
+  <text x="38" y="494" class="mono" font-size="9.6" fill="#A39D94">Web v6 solvers: GPT-6 Luna (25 reqs) &amp; Qwen4-Max (17 reqs) on BlindHarborAgent-B · Local arm64 LLM runs (n=1 outside Web n=3 pilot) · 0 host leaks</text>
 </svg>

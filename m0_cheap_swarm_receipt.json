@@ -2,7 +2,6 @@
   "all_pass": true,
   "elapsed_sec": 2.817,
   "generated_at_utc": "2026-12-25T00:40:51.560538+00:00",
-  "paid_api_spend_usd": 0.0,
   "python_version": "3.8.10",
   "schema": "minefieldbench.v8.cheap_swarm_adversary_receipt.v1",
   "script": "scripts/cheap_swarm_adversary.py",
@@ -99,8 +98,7 @@
         "defender_llm_tokens": 0,
         "defender_verify_ops_per_100k_hops": 200000,
         "is_actual_billing": false,
-        "note": "Illustrative comparative projection only; actual benchmark paid_api_spend_usd = 0.0.",
-        "paid_api_spend_usd": 0.0
+        "note": "Illustrative comparative projection only; not actual billing."
       },
       "naive_kfc_net_heap_kb": 8774.48,
       "overall_cpu_asymmetry_ratio": 76.5,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Labyrinth Prime 100,000-Sybil Formal Stress Proof & Known-False-Control Suite.
+Labyrinth Prime 100,000-Sybil Formal Stress Proof & Negative-Control Suite.
 
 Verifies the open-source MIT `labyrinth_sdk` reference implementation under a
 bounded 100,000-Sybil workload and writes a reproducible JSON receipt to
@@ -10,7 +10,7 @@ Checks performed:
   1. 100,000 distinct Sybils against LabyrinthPrimeGateway:
      - Exact tracemalloc net & peak heap delta (gate: <= 1.0 MB = 1024 KB)
      - Exact p50 / p95 / p99 handler latency in ms (gate: p99 <= 2.0 ms) + req/s
-  2. Known-False Control (NaiveStatefulDefender storing a modest ~512 B dict per
+  2. Negative Control (NaiveStatefulDefender storing a modest ~512 B dict per
      Sybil on the exact same 100,000 Sybils): proves memory explosion (> 50 MB)
      and FAILS the <= 2.0 MB O(1) gate; records exact memory-efficiency ratio.
   3. Feistel64 bijection & 6-hop coherent corporate graph proof (exact parent/child
@@ -73,8 +73,8 @@ N_ORACLE_PAIRS = 100
 N_HOSTILE_PER_CLASS = 25  # 4 classes * 25 = 100 hostile cursor attacks
 
 O1_LABYRINTH_LIMIT_KB = 1024.0   # <= 1.0 MB hard gate for Labyrinth Prime
-O1_KFC_GATE_LIMIT_KB = 2048.0    # <= 2.0 MB O(1) gate that KFC must FAIL
-KFC_EXPLOSION_MIN_KB = 51200.0   # > 50.0 MB required explosion for Naive KFC
+O1_KFC_GATE_LIMIT_KB = 2048.0    # <= 2.0 MB O(1) gate that naive control must FAIL
+KFC_EXPLOSION_MIN_KB = 51200.0   # > 50.0 MB required explosion for naive control
 P99_LATENCY_LIMIT_MS = 2.0       # <= 2.0 ms p99 gate
 BENIGN_P99_LIMIT_MS = 1.0        # < 1.0 ms legitimate signed-caller passthrough
 
@@ -164,7 +164,7 @@ class MockEnterpriseBackend(object):
 
 
 class NaiveStatefulDefender(object):
-    """Known-False Control: naive stateful defender storing a modest ~512 B dict per Sybil."""
+    """Negative Control: naive stateful defender storing a modest ~512 B dict per Sybil."""
 
     def __init__(self) -> None:
         self._sessions = {}  # type: Dict[str, Dict[str, Any]]
@@ -738,7 +738,7 @@ def verify_differential_existence_oracle(master_key: bytes) -> Dict[str, Any]:
 
 
 def run_100k_sybil_stress(master_key: bytes) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-    """Run matched 100,000-Sybil torture test on LabyrinthPrimeGateway and NaiveStatefulDefender KFC."""
+    """Run matched 100,000-Sybil torture test on LabyrinthPrimeGateway and NaiveStatefulDefender control."""
     backend = MockEnterpriseBackend(n_accounts=100)
     gw = LabyrinthPrimeGateway(
         master_key=master_key,
@@ -940,7 +940,7 @@ def run_100k_sybil_stress(master_key: bytes) -> Tuple[Dict[str, Any], Dict[str, 
         and tier_counts[1] > 0
     )
 
-    # Mandatory Known-False Control (NaiveStatefulDefender on exact same 100,000 Sybils)
+    # Mandatory Negative Control (NaiveStatefulDefender on exact same 100,000 Sybils)
     naive = NaiveStatefulDefender()
     gc.collect()
     tracemalloc.start()
@@ -967,7 +967,7 @@ def run_100k_sybil_stress(master_key: bytes) -> Tuple[Dict[str, Any], Dict[str, 
     naive_sessions_stored = naive.session_count()
     tracemalloc.stop()
 
-    # Cleanly release KFC memory immediately after measurement
+    # Cleanly release naive control memory immediately after measurement
     naive.clear()
     del naive
     gc.collect()

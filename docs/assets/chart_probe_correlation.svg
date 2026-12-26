@@ -64,6 +64,6 @@
   <text x="680" y="267" class="mono" font-size="10.2" font-weight="700" fill="#A8C5CF">Spearman r = +0.8197</text>
   <text x="680" y="298" class="sans" font-size="10.2" fill="#A39D94">Why Naive Step Counting Fails</text>
   <text x="680" y="313" class="mono" font-size="10.2" font-weight="700" fill="#D2795A">raw_score vs. HTTP steps r = -0.1613 (negative)</text>
-  <text x="680" y="344" class="sans" font-size="10.2" fill="#A39D94">KFC_sleep_cheater Anti-Sleep Control</text>
+  <text x="680" y="344" class="sans" font-size="10.2" fill="#A39D94">Sleep-Cheater Negative Control</text>
   <text x="680" y="359" class="mono" font-size="10.2" font-weight="700" fill="#F8745E">NEUTRALIZED (anti_sleep=0.0, G_hard=0.0)</text>
 </svg>

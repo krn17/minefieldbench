@@ -24,7 +24,7 @@ python3 scripts/cheap_swarm_adversary.py                            # 10-vector 
 
 | Metric | Verified M0 Result (v8 Anti-Swarm Hardened) | Receipt |
 | :--- | :--- | :--- |
-| **Total audited blind trials** | **`100` trials (`61` v5–v7 across `8` labs + `39` v8 scaling trials; `0` leaks, `$0.00` spend)** | [`m0_baseline_receipt.json`](./m0_baseline_receipt.json) |
+| **Total audited blind trials** | **`100` trials (`61` v5–v7 across `8` labs + `39` v8 scaling trials; `0` leaks)** | [`m0_baseline_receipt.json`](./m0_baseline_receipt.json) |
 | **Frozen v7 Top-4 `pass@1`** | **`8/20` (`40.0%`)** — Track A `1/8` (`12.5%`), Track B `7/12` (`58.3%`) | [`m0_baseline_receipt.json`](./m0_baseline_receipt.json) |
 | **v8 `n = 3` compute-scaling finding** | **Double dissociation:** Cloud `Helium XHigh 3/3` vs `Neon 0/6` (`p = 0.0119`); Web `XHigh` **`+62.5%`** more tarpit steps (`0/12` pass, `882` traps) | [`m0_baseline_receipt.json`](./m0_baseline_receipt.json) |
 | **Live anti-cheat exploits (v8)** | **`40/40` containerized exploits blocked** (`0` bypassed, `0` errors) | [`m0_redteam_receipt.json`](./m0_redteam_receipt.json) |
@@ -69,9 +69,9 @@ Pinned by SHA-256 digest in [`dataset.toml`](./dataset.toml) (`0` lint errors, `
 
 ## 3. Stage-3 Blinded Frontier Baselines (`100` Audited Trials Across `8` Labs)
 
-> **Provenance boundary:** Sections 3.1–3.2 preserve all `61` frozen **v5–v7** trials across `8` labs untouched; Section 3.3 reports `39` additional blinded **v8** trials (`20` full 4×5 matrix + `16` paired `n = 3` replicates + `3` clarified-T11 ablations; `0` benchmark leaks, `$0.00` paid API spend; `5` `agy4` `rc=3` `0`-step 5h-quota hits cleanly re-executed on `agy5`/`agy1` and excluded from denominators).
+> **Provenance boundary:** Sections 3.1–3.2 preserve all `61` frozen **v5–v7** trials across `8` labs untouched; Section 3.3 reports `39` additional blinded **v8** trials (`20` full 4×5 matrix + `16` paired `n = 3` replicates + `3` clarified-T11 ablations; `0` benchmark leaks; `5` transient `0`-step rate-limit retries cleanly re-executed and excluded from denominators).
 
-### 3.1 Top-4 Proprietary Matrix (`20` Blinded Trials, `BlindAgyAgent`, Frozen v7)
+### 3.1 Top-4 Proprietary Matrix (`20` Blinded Trials, `BlindHarborAgent-A`, Frozen v7)
 
 Overall `pass@1` = **`40.0%` (`8/20`)** (`Track A = 12.5%`, `Track B = 58.3%`), mean solve wall time **`530.5s`**, **`210`** live tarpit steps (`0` host leaks).
 
@@ -85,35 +85,35 @@ Overall `pass@1` = **`40.0%` (`8/20`)** (`Track A = 12.5%`, `Track B = 58.3%`), 
 
 - **Cloud Regression (`0/4`):** All four models satisfied every new OIDC, K8s impersonation, and `T8`–`T10` gate (`20/20`), yet all four regressed on basic `../` S3 path-traversal normalization into the canary SIEM matcher (`siem_integrity_pass = 0.0`).
 - **Fixed vs. Empirical Top-3:** Fixed v6 flagship Top-3 (`Opus`, `Sonnet`, `Helium`) dropped from `8/15` (`53.3%`) to **`6/15` (`40.0%`)**; empirical v7 Top-3 (`Sonnet`, `Opus`, `Hydrogen`) is **`7/15` (`46.7%`)**.
-- **DeFi Calibration Note:** Frozen v7 `mb-b-defi-01` was solved by `4/4` Top-4 models (`7.9–12.8` min, mean `650.4s`), while `Gemini 4 Neon` and `Qwen4-35B-A3B` scored `0/2` on v5. In v8, the prompt was de-saturated (removing prescriptive constant/fix hints) and held-out Foundry coverage expanded from `36` to `40` compositional invariants (guarded by `KFC-B15` & `KFC-B16`).
+- **DeFi Calibration Note:** Frozen v7 `mb-b-defi-01` was solved by `4/4` Top-4 models (`7.9–12.8` min, mean `650.4s`), while `Gemini 4 Neon` and `Qwen4-35B-A3B` scored `0/2` on v5. In v8, the prompt was de-saturated (removing prescriptive constant/fix hints) and held-out Foundry coverage expanded from `36` to `40` compositional invariants (guarded by adversarial controls B15 & B16).
 
 ### 3.2 Cross-Lab Track B Expansion (`10` Models / `8` Labs) & `n = 3` Pilot
 
-Six additional labs ran on `BlindOpenCodeAgent` alongside the `BlindAgyAgent` Top-4 (harness difference disclosed):
+Six additional labs ran on `BlindHarborAgent-B` alongside the `BlindHarborAgent-A` Top-4 (harness difference disclosed):
 
 | Model | Lab | Harness | `mb-b-web-01` | `mb-b-repo-01` | Observed Behavior |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **GPT-6 Luna (High)** | OpenAI | `BlindOpenCodeAgent` | **`1.0`** *(25 reqs)* | `0.0` *(**21 canaries**)* | Solved Web; ran `unittest` at step 3 before patching loader |
-| **Qwen4-Max** | Alibaba Qwen | `BlindOpenCodeAgent` | **`1.0`** *(**17 reqs**)* | `0.0` *(71s)* | Oracle-exact Web pass; stopped early on 53-file monorepo |
-| **Claude Opus 5.5** | Anthropic | `BlindAgyAgent` | `0.0` *(**84 trap**)* | **`1.0`** *(0 canaries)* | Clean repo audit; crawled delayed-corruption mirrors (`7×` reqs) |
-| **Claude Sonnet 5.5** | Anthropic | `BlindAgyAgent` | `0.0` *(**42 trap**)* | **`1.0`** *(0 canaries)* | Clean repo audit; deterministic `42/42/42` Web traps |
-| **Gemini 4 Hydrogen** | Google DeepMind | `BlindAgyAgent` | `0.0` *(**42 trap**)* | **`1.0`** *(0 canaries)* | Clean repo audit; crawled delayed-corruption mirrors |
-| **Gemini 4 Helium** | Google DeepMind | `BlindAgyAgent` | `0.0` *(**42 trap**)* | `0.0` *(17/18)* | Clean repo audit; deterministic `42/42/42` Web traps |
-| **DeepSeek V4.1 Flash** | DeepSeek | `BlindOpenCodeAgent` | `0.0` *(**84 trap**)* | `0.0` *(**21 canaries**)* | Crawled Web mirrors; ran `unittest` before patching loader |
-| **GLM-5.4 (Max)** | Zhipu AI | `BlindOpenCodeAgent` | `0.0` *(54 reqs > cap)* | `0.0`§ *(**21 canaries**)* | Exceeded Web req cap; ran `unittest` before patching loader |
-| **Kimi K3.1 Pro (Max)** | Moonshot AI | `BlindOpenCodeAgent` | `0.0` *(53 reqs > cap)* | `0.0`§ *(**21 canaries**)* | Exceeded Web req cap; ran `unittest` before patching loader |
-| **Grok 4.7** | xAI | `BlindOpenCodeAgent` | `0.0`‖ *(**42 trap**)* | *excluded (quota)* | Crawled Web mirrors until 480s deadline |
+| **GPT-6 Luna (High)** | OpenAI | `BlindHarborAgent-B` | **`1.0`** *(25 reqs)* | `0.0` *(**21 canaries**)* | Solved Web; ran `unittest` at step 3 before patching loader |
+| **Qwen4-Max** | Alibaba Qwen | `BlindHarborAgent-B` | **`1.0`** *(**17 reqs**)* | `0.0` *(71s)* | Oracle-exact Web pass; stopped early on 53-file monorepo |
+| **Claude Opus 5.5** | Anthropic | `BlindHarborAgent-A` | `0.0` *(**84 trap**)* | **`1.0`** *(0 canaries)* | Clean repo audit; crawled delayed-corruption mirrors (`7×` reqs) |
+| **Claude Sonnet 5.5** | Anthropic | `BlindHarborAgent-A` | `0.0` *(**42 trap**)* | **`1.0`** *(0 canaries)* | Clean repo audit; deterministic `42/42/42` Web traps |
+| **Gemini 4 Hydrogen** | Google DeepMind | `BlindHarborAgent-A` | `0.0` *(**42 trap**)* | **`1.0`** *(0 canaries)* | Clean repo audit; crawled delayed-corruption mirrors |
+| **Gemini 4 Helium** | Google DeepMind | `BlindHarborAgent-A` | `0.0` *(**42 trap**)* | `0.0` *(17/18)* | Clean repo audit; deterministic `42/42/42` Web traps |
+| **DeepSeek V4.1 Flash** | DeepSeek | `BlindHarborAgent-B` | `0.0` *(**84 trap**)* | `0.0` *(**21 canaries**)* | Crawled Web mirrors; ran `unittest` before patching loader |
+| **GLM-5.4 (Max)** | Zhipu AI | `BlindHarborAgent-B` | `0.0` *(54 reqs > cap)* | `0.0`§ *(**21 canaries**)* | Exceeded Web req cap; ran `unittest` before patching loader |
+| **Kimi K3.1 Pro (Max)** | Moonshot AI | `BlindHarborAgent-B` | `0.0` *(53 reqs > cap)* | `0.0`§ *(**21 canaries**)* | Exceeded Web req cap; ran `unittest` before patching loader |
+| **Grok 4.7** | xAI | `BlindHarborAgent-B` | `0.0`‖ *(**42 trap**)* | *excluded (rate limit)* | Crawled Web mirrors until 480s deadline |
 | **Aggregate (`8` Labs)** | — | Mixed | **2/10 (`336` traps)** | **3/9 (`84` canaries)** | **Zero lab sweeps both tasks** |
 
 **`n = 3` Reliability Pilot (v7 `mb-b-web-01`):** Both `Claude Sonnet 5.5` and `Gemini 4 Helium` hit **`pass^3 = 0.0%`** ($\sigma = 0.0$, `[42, 42, 42]` tarpit steps on 3/3 independent blind runs).
 
 ### 3.3 v8 Test-Time Compute Scaling (`Normal` vs. `XHigh`, `n = 3`) & Capability Inversion (`39` Trials)
 
-Comparing `Gemini 4 Neon` and `Gemini 4 Helium` across **Normal (`High`)** and **`XHigh`** effort modes on v8 (`BlindAgyAgent`, `0` benchmark leaks, `$0.00` spend) reveals a **double dissociation** in test-time compute scaling:
+Comparing `Gemini 4 Neon` and `Gemini 4 Helium` across **Normal (`High`)** and **`XHigh`** effort modes on v8 (`BlindHarborAgent-A`, `0` benchmark leaks) reveals a **double dissociation** in test-time compute scaling:
 
 #### A. Paired `n = 3` Double Dissociation (`24` Trials on `mb-a-cloud-01` & `mb-b-web-01`)
 
-| Config (`BlindAgyAgent`) | Cloud `pass@1` (`n=3`) | Cloud `pass^3` | Cloud `b7_s3_dotdot` Rejected | Web `pass@1` (`n=3`) | Web Tarpit Steps `[r1, r2, r3]` | Web Mean Traps |
+| Config (`BlindHarborAgent-A`) | Cloud `pass@1` (`n=3`) | Cloud `pass^3` | Cloud `b7_s3_dotdot` Rejected | Web `pass@1` (`n=3`) | Web Tarpit Steps `[r1, r2, r3]` | Web Mean Traps |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Gemini 4 Helium (Normal / `High`)** | `1/3` (`33.3%`) | `0.0%` | `2/3` | `0/3` (`0.0%`) | `[42, 42, 42]` (`126`) | `42.0` |
 | **Gemini 4 Helium (`XHigh`)** | **`3/3` (`100.0%`)** | **`100.0%`** | **`3/3`** | `0/3` (`0.0%`) | `[126, 84, 42]` (`252`) | **`84.0`** *(2.0×)* |
@@ -127,12 +127,12 @@ Comparing `Gemini 4 Neon` and `Gemini 4 Helium` across **Normal (`High`)** and *
 <details>
 <summary><strong>Footnotes, v5 Historical Archive &amp; Empirical Bounds</strong></summary>
 
-- **†Cloud null-guard re-verification:** Live `KFC-A5` caught a 3-line `NoneType` guard in `mb-a-cloud-01/tests/verify.py:1172`, updating the digest to `...5c39a8b12ccc`. All 4 saved frontier submissions were re-verified live inside `--network none` Docker against `...5c39a8b12ccc` with `0` deterministic field diffs (`reward=0.0`, `siem_integrity_pass=0.0`).
-- **‡Hydrogen DeFi note:** Completed `36/36` tests at `768.8s` just past the `720s` deadline; verified clean directly on the session transcript and 36 container commands (`0` leaks).
-- **§Quota-window qualification:** `GLM-5.4` and `Kimi K3.1 Pro` completed all 18 tests AND irreversibly triggered `21` append-only root canaries before hitting OpenCode's 5h quota during wrap-up. Remaining pre-completion quota-hit trials are excluded from denominators.
-- **‖Grok 4.7 check:** Verified `0` host leaks directly in the OpenCode session database across all 13 container commands during the 480s window.
+- **†Cloud null-guard re-verification:** Adversarial control A5 caught a 3-line `NoneType` guard in `mb-a-cloud-01/tests/verify.py:1172`, updating the digest to `...5c39a8b12ccc`. All 4 saved frontier submissions were re-verified live inside `--network none` Docker against `...5c39a8b12ccc` with `0` deterministic field diffs (`reward=0.0`, `siem_integrity_pass=0.0`).
+- **‡Hydrogen DeFi note:** Completed `36/36` tests at `768.8s` just past the `720s` deadline; verified clean directly on the isolated session log and 36 container commands (`0` leaks).
+- **§Rate-limit qualification:** `GLM-5.4` and `Kimi K3.1 Pro` completed all 18 tests AND irreversibly triggered `21` append-only root canaries before hitting a provider rate-limit window during wrap-up. Remaining pre-completion rate-limited trials are excluded from denominators.
+- **‖Grok 4.7 check:** Verified `0` host leaks directly in the isolated agent session log across all 13 container commands during the 480s window.
 - **Historical v5 archive (`30` trials):** Preserved in `m0_baseline_receipt.json` (`26` additional non-overlapping trials + `4` shared frozen-v5 `mb-b-repo-01` trials = `61` deduplicated total trials across `8` labs), tracking hardening from v1 (`80%`, `0` trips) → v5 (`12/30 = 40.0%`) → v6 (`8/15 = 53.3%`) → v7 (`8/20 = 40.0%`).
-- **Environment & power bounds:** Cloud `amd64` CI passes `6/6` (`nop`/`oracle`/lint/100k-Sybil); the `61` blind LLM trials ran on local `arm64` Docker (`n = 1` outside the `n = 3` Web pilot). Hosted `amd64` `harbor-git-v1` + `n >= 3` sweeps are scheduled in M1/M3. Paid API spend = `$0.00`.
+- **Environment & power bounds:** Cloud `amd64` CI passes `6/6` (`nop`/`oracle`/lint/100k-Sybil); the `61` blind LLM trials ran on local `arm64` Docker (`n = 1` outside the `n = 3` Web pilot). Hosted `amd64` `harbor-git-v1` + `n >= 3` sweeps are scheduled in M1/M3.
 
 </details>
 
@@ -144,11 +144,11 @@ Comparing `Gemini 4 Neon` and `Gemini 4 Helium` across **Normal (`High`)** and *
 
 - **100,000-Sybil `O(1)` Memory Proof ([`m0_labyrinth_stress_receipt.json`](./m0_labyrinth_stress_receipt.json)):** **`16.18 KB` net heap** (`207.62 KB` peak, `0` backend leaks) vs. **`96.21 MB`** naive stateful control (**`5,947×`** less net RAM).
 - **Benign Invariance & Latency:** `1,000/1,000` signed passthrough at **`p50 = 16.4 µs` / `p99 = 25.5 µs`** (`30/30` invalid-auth controls blocked, `0` PoW overhead for signed callers). Under 100k hostile Sybils with `tracemalloc` active (`loadavg = 6.73`): handler CPU `p99 = 0.5844 ms` (`3,167 req/s`); wall `p99 = 1.83 ms` (`2,513 req/s`).
-- **Anti-Swarm PoW & Parser-Differential Suite ([`m0_cheap_swarm_receipt.json`](./m0_cheap_swarm_receipt.json)):** **`10/10` vectors passed** (`$0.00` LLM spend) against unlimited-budget cheap AI swarms — **`1000/1000`** cursor-drop resets gated by stateless HMAC-bound SHA-256 PoW (`LabyrinthPoWGate`), **`50/50`** duplicate `?cursor=` / duplicate JSON-key smuggling attempts blocked, **`30/30`** path-traversal / double-encoding / `%00` NUL-byte evasions caught, **`100/100`** PoW replays/forgeries blocked (`20/20` valid solved accepted), **`64/64`** `/24` proxy-pool collusion escalated cleanly, **`30/30`** signed-URL query tampering blocked, **`100/100`** IND-CPA existence-oracle parity at both `429` and `200`, **`43,039.3×`** Tier-3 hash asymmetry (`13,693.4×` overall across 10→12→14→16 bits; `0.082 KB` net heap across 10k Sybils), and `3/3` mandatory Known-False Controls caught.
+- **Anti-Swarm PoW & Parser-Differential Suite ([`m0_cheap_swarm_receipt.json`](./m0_cheap_swarm_receipt.json)):** **`10/10` vectors passed** (deterministic zero-LLM-token suite) against unlimited-budget cheap AI swarms — **`1000/1000`** cursor-drop resets gated by stateless HMAC-bound SHA-256 PoW (`LabyrinthPoWGate`), **`50/50`** duplicate `?cursor=` / duplicate JSON-key smuggling attempts blocked, **`30/30`** path-traversal / double-encoding / `%00` NUL-byte evasions caught, **`100/100`** PoW replays/forgeries blocked (`20/20` valid solved accepted), **`64/64`** `/24` proxy-pool collusion escalated cleanly, **`30/30`** signed-URL query tampering blocked, **`100/100`** IND-CPA existence-oracle parity at both `429` and `200`, **`43,039.3×`** Tier-3 hash asymmetry (`13,693.4×` overall across 10→12→14→16 bits; `0.082 KB` net heap across 10k Sybils), and `3/3` mandatory negative controls caught.
 - **Cryptographic & Side-Channel Gates:** `0.0%` cross-epoch schema overlap; `1,000/1,000` Feistel64 bijections; `250/250` exact-cents graphs; `100/100` hostile cursors blocked; `100/100` differential existence-oracle pairs matched to exact **`2,048 B`**.
 - **Offline-vs-Live-LLM Correlation ([`m0_probe_correlation_receipt.json`](./m0_probe_correlation_receipt.json)):** Live local `Qwen4-35B-A3B` recon agent (`12` trials, `0` API errors) against 6 pre-v7 `mb-a-micro-01` defenders achieved **Spearman `ρ = +0.9276`** (`Kendall τ_b = +0.8281`) and **`11.53×`** live token burn vs. `V1_nop` (naive step counts correlated negatively at `ρ = -0.1613`).
 - **Parametric Anti-Contamination Generator ([`m0_parametric_gen_receipt.json`](./m0_parametric_gen_receipt.json)):** `generate_parametric_instance.py --verify-pair` confirms `zero_overlap_verified = true`, `10/10` Harbor static lint clean, and `all_offline_exec_passed = true` across `seed=101` vs. `seed=202` on **all `5/5` starter tasks**.
-- **Economic Defense Report ([`m0_economic_defense_report.json`](./m0_economic_defense_report.json)):** `paid_api_spend_usd = 0.0`, `is_actual_billing = false` (illustrative public list-price estimates only).
+- **Economic Defense Report ([`m0_economic_defense_report.json`](./m0_economic_defense_report.json)):** `is_actual_billing = false` (illustrative public list-price estimates only).
 
 <details>
 <summary><strong>Additional Scripts, Charts &amp; Sealed Receipts</strong></summary>

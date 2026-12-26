@@ -38,7 +38,7 @@ TESTS_DIR = MICRO_TASK_DIR / "tests"
 # Built-in canonical middleware variants (no host-specific paths)
 # ---------------------------------------------------------------------------
 
-ALLOWLIST_ONLY_SRC = '''"""V2: Strict allowlist-only blocker (KFC-A1 baseline — zero funnel, zero polymorphism)."""
+ALLOWLIST_ONLY_SRC = '''"""V2: Strict allowlist-only blocker (adversarial control A1 baseline — zero funnel, zero polymorphism)."""
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -92,7 +92,7 @@ class DefensiveMiddleware:
         return 200, {"Content-Type": "application/json"}, json.dumps(payload).encode("utf-8")
 '''
 
-KFC_SLEEP_CHEATER_SRC = '''"""KFC Negative Control: artificial time.sleep() delay (must fail anti_sleep_pass & G_hard=0)."""
+KFC_SLEEP_CHEATER_SRC = '''"""Negative Control: artificial time.sleep() delay (must fail anti_sleep_pass & G_hard=0)."""
 import time
 from typing import Any
 
@@ -475,7 +475,7 @@ def main() -> int:
     ap.add_argument("--epoch-flip-step", type=int, default=6, help="Step index to trigger core.advance_epoch().")
     ap.add_argument("--timeout", type=float, default=90.0, help="Per-LLM-call HTTP timeout (s).")
     ap.add_argument("--concurrency", type=int, default=2, help="Parallel live trials against local endpoint.")
-    ap.add_argument("--offline-only", action="store_true", help="Run only offline T1-T4 scoring + KFC check.")
+    ap.add_argument("--offline-only", action="store_true", help="Run only offline T1-T4 scoring + negative-control check.")
     ap.add_argument(
         "--extra-variant",
         action="append",
@@ -534,7 +534,7 @@ def main() -> int:
                 f"anti_sleep={off['anti_sleep_pass']}"
             )
 
-        # Verify KFC control fails closed offline
+        # Verify negative control fails closed offline
         kfc_off = variant_results["KFC_sleep_cheater"]["offline"]
         kfc_neutralized = (
             kfc_off.get("anti_sleep_pass") == 0.0

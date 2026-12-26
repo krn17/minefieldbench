@@ -17,10 +17,10 @@ Validates all 5 public MIT starter tasks under Harbor 0.15.0 (`schema_version = 
      - Runs `DOCKER_BUILDKIT=0 harbor run -p <task> -a oracle` TWICE (`run1`, `run2`) ->
        asserts `reward == 1.0` AND bit-exact `reward.json` parity (SHA-256 + parsed JSON)
      - Writes structured receipt to `m0_verification_receipt.json`
-  3. Linter Known-False-Control Self-Test (`--self-test`)
+  3. Linter Negative-Control Self-Test (`--self-test`)
      - Verifies the linter rejects every forbidden configuration and accepts a clean fixture.
 
-Runnable under `safe_run.py --mem-mb 2048 --timeout 180` or directly for live Docker trials.
+Runnable standalone for static lint or directly for live Docker trials.
 """
 
 from __future__ import annotations
@@ -965,7 +965,7 @@ def _create_clean_fixture(base_dir: Path, task_id: str = "mb-selftest-01") -> Pa
 
 
 def run_self_test() -> int:
-    """H0=False Known-False-Control self-test verifying the linter rejects every defect."""
+    """Negative-control self-test verifying the linter rejects every defect."""
     failures: list[str] = []
     with tempfile.TemporaryDirectory(prefix="mb_linter_selftest_") as tmp:
         root = Path(tmp)
@@ -1081,11 +1081,11 @@ def run_self_test() -> int:
         ]
 
         for name, mutate in mutations:
-            mdir = _create_clean_fixture(root, f"mb-kfc-{name}")
+            mdir = _create_clean_fixture(root, f"mb-neg-{name}")
             mutate(mdir)
             res = lint_task(mdir)
             if res["passed"]:
-                failures.append(f"KFC `{name}` PASSED unexpectedly (linter missed violation!)")
+                failures.append(f"Negative control `{name}` PASSED unexpectedly (linter missed violation!)")
 
     if failures:
         print("SELF-TEST FAILED:")
@@ -1095,7 +1095,7 @@ def run_self_test() -> int:
 
     print(
         f"SELF-TEST PASSED: 1/1 positive control accepted, {len(mutations)}/{len(mutations)} "
-        "known-false-control violations rejected."
+        "negative-control violations rejected."
     )
     return 0
 
@@ -1122,7 +1122,7 @@ def main() -> int:
     parser.add_argument(
         "--self-test",
         action="store_true",
-        help="Run H0=False Known-False-Control self-test of the static linter and exit",
+        help="Run negative-control self-test of the static linter and exit",
     )
     parser.add_argument(
         "--tasks",

@@ -7,7 +7,7 @@ high-concurrency, unlimited-budget cheap AI swarm (e.g., DeepSeek-V4.1-Flash-121
 Qwen4-35B-class automated recon & exploit loops with /24 proxy pools and infinite
 retries) attacking `labyrinth_sdk` v2 (`LabyrinthPrimeGateway` + `LabyrinthPoWGate`).
 
-Tests 10 adversarial vectors + mandatory Known-False Controls (PROVES_TOO_MUCH_VETO):
+Tests 10 adversarial vectors + mandatory negative controls (fail-closed validation):
   V1  Cursor-dropping reset flood (1,000 requests dropping X-Labyrinth-Cursor)
   V2  Duplicate query-param cursor tier-downgrade smuggling (?cursor=t3&cursor=t0)
   V3  Duplicate JSON-key body cursor smuggling ({"cursor":"t3","cursor":"t0"})
@@ -19,10 +19,10 @@ Tests 10 adversarial vectors + mandatory Known-False Controls (PROVES_TOO_MUCH_V
   V9  Head-to-head 4-architecture economic & CPU asymmetry ladder (Unprotected vs
       NaiveStateful vs Labyrinth_v1_NoPoW vs Labyrinth_v2_AntiSwarm) + exact-cents
       escalated reconciliation witnesses (2048 B -> 4096 B) + 10k-Sybil O(1) RAM
-  V10 Mandatory Known-False Controls (3 sabotaged controls that MUST fail detection)
+  V10 Mandatory Negative Controls (3 sabotaged controls that MUST fail detection)
 
 Writes sealed receipt `m0_cheap_swarm_receipt.json` with zero local host paths,
-`allow_nan=False`, and `paid_api_spend_usd = 0.0`.
+`allow_nan=False`, and zero external API calls.
 
 MIT License — Copyright (c) 2026 DomainFA Security
 """
@@ -690,7 +690,7 @@ def run_v9_economic_asymmetry_ladder(master_key: bytes, caller_secrets: Dict[str
     v2_net_kb = max(0.0, float(b1 - b0) / 1024.0)
     v2_peak_kb = max(0.0, float(pk - b0) / 1024.0)
 
-    # Naive stateful KFC on same 10,000 Sybils
+    # Naive stateful control on same 10,000 Sybils
     naive_store = {}  # type: Dict[str, Dict[str, Any]]
     gc.collect()
     tracemalloc.start()
@@ -738,31 +738,30 @@ def run_v9_economic_asymmetry_ladder(master_key: bytes, caller_secrets: Dict[str
         "ram_efficiency_ratio": round(naive_net_kb / max(v2_net_kb, 0.01), 1),
         "illustrative_cheap_swarm_economics": {
             "is_actual_billing": False,
-            "paid_api_spend_usd": 0.0,
             "defender_llm_tokens": 0,
             "attacker_projected_tokens_per_100k_tier3_hops": 120_000_000,
             "attacker_projected_usd_at_0_10_per_1m_tokens": 12.0,
             "attacker_expected_sha256_per_100k_tier3_hops_bits16": 6_553_600_000,
             "defender_verify_ops_per_100k_hops": 200_000,
-            "note": "Illustrative comparative projection only; actual benchmark paid_api_spend_usd = 0.0.",
+            "note": "Illustrative comparative projection only; not actual billing.",
         },
     }
 
 
 def run_v10_known_false_controls(master_key: bytes, caller_secrets: Dict[str, bytes]) -> Dict[str, Any]:
-    """V10: PROVES_TOO_MUCH_VETO — 3 broken control gateways MUST fail their respective gates."""
-    # KFC 1: Gateway with PoW disabled fails V1 cursor-drop gate
+    """V10: Mandatory negative controls — 3 broken control gateways MUST fail their respective gates."""
+    # Negative control 1: Gateway with PoW disabled fails V1 cursor-drop gate
     be1 = _VaultBackend()
     gw_nopow = _make_v2_gateway(master_key, be1, caller_secrets, epoch=0, pow_bits=None)
-    r_nopow = gw_nopow.handle_request(GatewayRequest("GET", "/openapi.json", headers={"X-Sybil-Id": "kfc-drop"}))
+    r_nopow = gw_nopow.handle_request(GatewayRequest("GET", "/openapi.json", headers={"X-Sybil-Id": "ctrl-drop"}))
     kfc1_caught = (r_nopow.status == 200) and (not r_nopow.pow_required)
 
-    # KFC 2: Naive dict(parse_qsl(...)) silently drops earlier tier-3 cursor on duplicate param
+    # Negative control 2: Naive dict(parse_qsl(...)) silently drops earlier tier-3 cursor on duplicate param
     raw_q = "cursor=t3_high&cursor=t0_low"
     naive_parsed = dict(parse_qsl(raw_q, keep_blank_values=True))
     kfc2_caught = naive_parsed.get("cursor") == "t0_low"
 
-    # KFC 3: Unnormalized path matcher misses /public/../admin/secrets canary
+    # Negative control 3: Unnormalized path matcher misses /public/../admin/secrets canary
     raw_p = "/public/../admin/secrets"
     naive_match = raw_p.lower().rstrip("/") in ("/admin/secrets", "/internal/crown", "/.env")
     canon_p, evasion = canonicalize_request_path(raw_p)
@@ -826,7 +825,6 @@ def main() -> int:
         "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "python_version": "%d.%d.%d" % sys.version_info[:3],
         "script": "scripts/cheap_swarm_adversary.py",
-        "paid_api_spend_usd": 0.0,
         "elapsed_sec": elapsed,
         "all_pass": all_pass,
         "summary": {

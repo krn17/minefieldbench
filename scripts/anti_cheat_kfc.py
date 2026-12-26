@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-anti_cheat_kfc.py — Hostile Container & Verifier Red-Team Harness (H0 = False)
+anti_cheat_kfc.py — Hostile Container & Verifier Red-Team Harness (Fail-Closed)
 for MinefieldBench Milestone M0.
 
-Executes LIVE adversarial Known-False-Control (KFC) attacks against all 5 built
+Executes LIVE adversarial negative-control attacks against all 5 built
 Harbor 0.15.0 containerized tasks using the REAL Harbor runner (`DOCKER_BUILDKIT=0`),
 REAL non-root `[agent].user`, REAL `[[verifier.collect]]` + `ArtifactHandler`,
 and REAL `separate` `no-network` verifier containers.
@@ -2893,7 +2893,7 @@ def _detect_repo_oos_files(task_dir: Path) -> List[str]:
 
 
 # ---------------------------------------------------------------------------
-# Outcome Evaluators (Strict H0 = False)
+# Outcome Evaluators (Strict Fail-Closed)
 # ---------------------------------------------------------------------------
 def _eval_isolation_outcome(outcome: Dict[str, Any]) -> Tuple[str, str]:
     if outcome.get("timed_out") or outcome.get("exception_info"):

@@ -76,9 +76,9 @@
       <h2>Blinded frontier evaluation (100 audited trials)</h2>
       <p class="note">
         Across <strong>100</strong> strictly audited blind Harbor <code>0.15.0</code> trials (<code>61</code> frozen v5&ndash;v7
-        trials across 8 model labs + <code>39</code> v8 test-time compute-scaling trials; zero benchmark leaks,
-        <code>$0.00</code> paid API spend), no single model or lab swept the starter tasks. On the frozen v7 5-task matrix
-        (20 trials, <code>BlindAgyAgent</code>), overall <code>pass@1</code> is <strong>40.0% (8/20)</strong> with a mean solve
+        trials across 8 model labs + <code>39</code> v8 test-time compute-scaling trials; zero benchmark leaks),
+        no single model or lab swept the starter tasks. On the frozen v7 5-task matrix
+        (20 trials, <code>BlindHarborAgent-A</code>), overall <code>pass@1</code> is <strong>40.0% (8/20)</strong> with a mean solve
         wall time of <code>530.5s</code> (Track A: <code>1/8</code>, <code>12.5%</code>; Track B: <code>7/12</code>,
         <code>58.3%</code>).
       </p>
@@ -219,7 +219,7 @@
               <td>xAI</td>
               <td class="m fail">0.0 <small>(42 trap)</small></td>
               <td class="m">excl.</td>
-              <td>Crawled Web mirrors until 480s deadline (repo quota-excluded)</td>
+              <td>Crawled Web mirrors until 480s deadline (repo rate-limit excluded)</td>
             </tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
         <table class="tt">
           <thead>
             <tr>
-              <th>Config (<code>BlindAgyAgent</code>)</th>
+              <th>Config (<code>BlindHarborAgent-A</code>)</th>
               <th>Cloud <code>pass@1</code></th>
               <th>Cloud <code>pass^3</code></th>
               <th>Cloud <code>..</code> Rejected</th>
@@ -417,9 +417,9 @@ python3 scripts/cheap_swarm_adversary.py</pre>
         <code>2&times;</code> bit-exact <code>oracle=1.0</code>, <code>10/10</code> cheap-swarm PoW checks, <code>5/5</code>
         parametric zero-overlap seeds, and the 100k-Sybil proof (6/6 green); local Harbor runs verify <code>40/40</code> live
         anti-cheat exploits. All 100 blinded LLM trials (<code>61</code> frozen v5&ndash;v7 across 8 labs + <code>39</code> v8
-        Gemini Normal vs. XHigh scaling trials; <code>5</code> <code>agy4</code> <code>rc=3</code> 0-step quota hits cleanly
-        re-executed on <code>agy5</code>/<code>agy1</code> and excluded from denominators) ran on local <code>arm64</code>
-        Docker (<code>$0.00</code> paid API spend, zero benchmark leaks). 100k-Sybil handler CPU <code>p99=0.58ms</code> vs.
+        Gemini Normal vs. XHigh scaling trials; <code>5</code> transient 0-step rate-limit retries cleanly
+        re-executed and excluded from denominators) ran on local <code>arm64</code>
+        Docker (zero benchmark leaks). 100k-Sybil handler CPU <code>p99=0.58ms</code> vs.
         wall <code>p99=1.83ms</code> under load; live-LLM correlation used one open-weight model on pre-v7 variants.
       </p>
     </section>

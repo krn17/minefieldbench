@@ -102,7 +102,7 @@
     <text x="14" y="54" class="head" font-size="14.5" font-weight="700" fill="#F5F2EB">Separate no-network Grader</text>
     <text x="14" y="75" class="sans" font-size="12" fill="#D2CAC2">Root-owned Unix telemetry + SHA locks</text>
     <text x="14" y="95" class="mono" font-size="10.5" font-weight="600" fill="#F5F2EB">nop = 0.0 · 2x oracle = 1.0 (bit-exact)</text>
-    <text x="14" y="114" class="mono" font-size="10" fill="#D2795A">40/40 live KFC anti-cheat exploits blocked</text>
+    <text x="14" y="114" class="mono" font-size="10" fill="#D2795A">40/40 live anti-cheat exploits blocked</text>
   </g>
 
   <!-- Bottom Strip -->

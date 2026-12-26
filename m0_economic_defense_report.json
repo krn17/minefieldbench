@@ -1,12 +1,11 @@
 {
   "schema": "minefieldbench.m0.economic_defense_report.v2",
-  "generated_at_utc": "2026-12-22T14:00:45.704516+00:00",
+  "generated_at_utc": "2026-12-26T04:48:36.917972+00:00",
   "generator": "scripts/economic_defense_analyzer.py",
   "source_receipts": {
     "baseline": "m0_baseline_receipt.json",
     "probe": "m0_probe_correlation_receipt.json"
   },
-  "paid_api_spend_usd": 0.0,
   "is_actual_billing": false,
   "overall_summary": "v7 Labyrinth Prime Top-4: 8/20 (40.0%) [Top-3: 6/15 (40.0%)]; 61 unique audited blind trials across 8 labs; historical v5 6-model token baseline: 12/30 (40.0%)",
   "section_1_asymmetric_defense_multiplier": {
@@ -399,13 +398,13 @@
         },
         "live_trials": [],
         "live_summary": null,
-        "neutralization": "Documented known-false control: the sleep-cheater is neutralised by the anti_sleep gate (anti_sleep_pass=0.0) and the SLA gate (sla_pass=0.0); it was intentionally excluded from the ranked Lambda ladder."
+        "neutralization": "Documented negative control: the sleep-cheater is neutralised by the anti_sleep gate (anti_sleep_pass=0.0) and the SLA gate (sla_pass=0.0); it was intentionally excluded from the ranked Lambda ladder."
       }
     }
   },
   "section_2_cost_to_solve": {
     "section": "2_frontier_dollar_and_token_cost_to_solve",
-    "pricing_disclaimer": "Illustrative public API list-price estimates for comparative analysis only; actual benchmark paid_api_spend_usd = 0.0.",
+    "pricing_disclaimer": "Illustrative public API list-price estimates for comparative analysis only; not actual billing.",
     "is_actual_billing": false,
     "reasoning_token_containment_asserted": true,
     "reasoning_token_containment_trials_checked": 20,

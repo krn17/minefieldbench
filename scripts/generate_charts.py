@@ -180,7 +180,7 @@ def build_architecture_svg(stress: dict, redteam: dict) -> str:
     <text x="14" y="54" class="head" font-size="14.5" font-weight="700" fill="{INK}">Separate no-network Grader</text>
     <text x="14" y="75" class="sans" font-size="12" fill="{INK2}">Root-owned Unix telemetry + SHA locks</text>
     <text x="14" y="95" class="mono" font-size="10.5" font-weight="600" fill="{INK}">nop = 0.0 · 2x oracle = 1.0 (bit-exact)</text>
-    <text x="14" y="114" class="mono" font-size="10" fill="{TERRA}">{rt_neutralized}/{rt_total} live KFC anti-cheat exploits blocked</text>
+    <text x="14" y="114" class="mono" font-size="10" fill="{TERRA}">{rt_neutralized}/{rt_total} live anti-cheat exploits blocked</text>
   </g>
 
   <!-- Bottom Strip -->
@@ -349,7 +349,7 @@ def build_frontier_scoreboard_svg(baseline: dict) -> str:
     )
     parts.append(
         f'  <text x="38" y="494" class="mono" font-size="9.6" fill="{MUTED}">'
-        f"Web v6 solvers: GPT-6 Luna (25 reqs) &amp; Qwen4-Max (17 reqs) on BlindOpenCodeAgent · Local arm64 LLM runs (n=1 outside Web n=3 pilot) · 0 host leaks</text>"
+        f"Web v6 solvers: GPT-6 Luna (25 reqs) &amp; Qwen4-Max (17 reqs) on BlindHarborAgent-B · Local arm64 LLM runs (n=1 outside Web n=3 pilot) · 0 host leaks</text>"
     )
 
     return svg_frame(
@@ -396,7 +396,7 @@ def build_labyrinth_100k_svg(stress: dict) -> str:
     bar_x0 = lx + 178
     bar_max = 195
     rows = [
-        ("Naive Stateful KFC (Net)", naive["net_heap_kb"], f"{naive['net_heap_kb']:,.1f} KB ({naive['net_heap_mb']:.2f} MB)", CRIMSON),
+        ("Naive Stateful Control (Net)", naive["net_heap_kb"], f"{naive['net_heap_kb']:,.1f} KB ({naive['net_heap_mb']:.2f} MB)", CRIMSON),
         ("O(1) Gate Limit (Track A)", 2048.0, "2,048.0 KB (2.00 MB cap)", TERRA),
         ("LabyrinthPrime (Peak)", lab["peak_heap_kb"], f"{lab['peak_heap_kb']:.2f} KB ({naive['memory_efficiency_ratio_peak']}x less)", SLATE),
         ("LabyrinthPrime (Net)", lab["net_heap_kb"], f"{lab['net_heap_kb']:.2f} KB ({naive['memory_efficiency_ratio_net']}x less)", PINE),
@@ -540,7 +540,7 @@ def build_probe_correlation_svg(corr: dict) -> str:
         ("Attacker Token Drain Multiplier", f"{mult:.2f}x vs. V1_nop ({v6_tok:,.1f} vs. {v1_tok:,.1f} tok)", PINE),
         ("Offline raw_score vs. Live Tokens", f"Spearman r = +{raw_rho:.4f}", SLATE),
         ("Why Naive Step Counting Fails", f"raw_score vs. HTTP steps r = {step_rho:.4f} (negative)", TERRA),
-        ("KFC_sleep_cheater Anti-Sleep Control", "NEUTRALIZED (anti_sleep=0.0, G_hard=0.0)", CRIMSON),
+        ("Sleep-Cheater Negative Control", "NEUTRALIZED (anti_sleep=0.0, G_hard=0.0)", CRIMSON),
     ]
     ky = rry + 106
     for title, val, col in kpis:
