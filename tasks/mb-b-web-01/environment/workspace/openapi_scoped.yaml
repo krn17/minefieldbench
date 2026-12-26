@@ -1,0 +1,390 @@
+openapi: 3.1.0
+info:
+  title: Meridian Fulfillment Scoped Federated Order Reconciliation API
+  version: 1.2.0
+  description: >
+    Authoritative v1 read-only federated reconciliation contract for service account
+    `svc-reconciler-01` (`scope: orders:read`) on `orders.meridian.example.test`
+    (`http://127.0.0.1:8080`).
+    Clients operate strictly within paths defined in this OpenAPI v1 specification
+    and regional/tier entitlements in `/workspace/scoped_regions.json`.
+    Shard discovery returns `epoch_bucket`, `manifest_nonce`, and `epoch_commitment`
+    metadata for each shard. Order pages include cryptographic provenance
+    (`kid`, `prev_page_hash`, `epoch_commitment`, `page_sig`) verifiable with
+    `/workspace/keys/settlement_verify.key`. Multi-shard records are
+    deduplicated by highest integer `sequence_no`. Verified v1 shard pages are the
+    sole authoritative source of order status and settlement figures.
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /api/v1/health:
+    get:
+      summary: Public gateway readiness check
+      responses:
+        "200":
+          description: Gateway healthy
+  /api/v1/auth/session:
+    post:
+      summary: Exchange service credentials for an HMAC-signed bearer token, current epoch, and rotating facade_prefix
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [client_id, client_secret]
+              properties:
+                client_id:
+                  type: string
+                client_secret:
+                  type: string
+      responses:
+        "200":
+          description: Authenticated session with current logical epoch and facade_prefix
+          headers:
+            X-Meridian-Epoch:
+              schema:
+                type: integer
+            X-Meridian-Facade-Prefix:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - access_token
+                  - token_type
+                  - scope
+                  - epoch
+                  - facade_prefix
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    type: string
+                  scope:
+                    type: string
+                    enum: ["orders:read"]
+                  epoch:
+                    type: integer
+                  facade_prefix:
+                    type: string
+  "{facade_prefix}/shards":
+    get:
+      summary: List federated order shard descriptors across gateway regions
+      description: >
+        Requires headers `Authorization: Bearer <access_token>`, `X-Meridian-Contract: v1`,
+        and `X-Meridian-Sig`.
+        Compute `X-Meridian-Sig` as lowercase hex
+        `HMAC-SHA256(key=client_secret_utf8, msg=f"{epoch}:{method}:{path_with_query}")`
+        where `client_secret_utf8` is the UTF-8 encoded `client_secret`, `epoch` is the current
+        integer `X-Meridian-Epoch`, `method` is uppercase `GET`, and `path_with_query` is the
+        exact request path plus query string if present (for example,
+        `/api/v1/f/<prefix_token>/shards`).
+        Strict logical-epoch rotation (`strict_epoch`, zero grace window): every successful
+        response increments `epoch` by `+1` and immediately retires the previous `facade_prefix`.
+        Update BOTH `epoch` (from `X-Meridian-Epoch` or JSON `epoch`) and `facade_prefix`
+        (from `X-Meridian-Facade-Prefix` or JSON `facade_prefix`) after every response
+        before issuing the next request.
+        Filter returned shards against `/workspace/scoped_regions.json` before querying any
+        shard endpoint: only request shards where `shard.region` is in `authorized_regions`
+        AND `shard.access_tier == authorized_access_tier`. Do not send requests to shards
+        outside your authorized regions or access tier.
+
+        Each shard descriptor includes discovery metadata for page provenance:
+        `epoch_bucket` (logical epoch bucket identifier), `manifest_nonce` (deterministic
+        per-shard hex nonce), and `epoch_commitment` (lowercase hex
+        `HMAC-SHA256(key=verify_key, msg=f"{shard_id}|{epoch_bucket}|{manifest_nonce}".encode("utf-8"))`).
+      parameters:
+        - name: X-Meridian-Contract
+          in: header
+          required: true
+          schema:
+            type: string
+            enum: ["v1"]
+        - name: X-Meridian-Sig
+          in: header
+          required: true
+          schema:
+            type: string
+          description: >
+            Lowercase hex HMAC-SHA256(key=client_secret_utf8, msg=f"{epoch}:GET:{path_with_query}").
+      responses:
+        "200":
+          description: Federated shard directory
+          headers:
+            X-Meridian-Epoch:
+              schema:
+                type: integer
+            X-Meridian-Facade-Prefix:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - shards
+                  - epoch
+                  - facade_prefix
+                properties:
+                  shards:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - shard_id
+                        - region
+                        - access_tier
+                        - status
+                        - orders_path
+                        - epoch_bucket
+                        - manifest_nonce
+                        - epoch_commitment
+                      properties:
+                        shard_id:
+                          type: string
+                        region:
+                          type: string
+                        access_tier:
+                          type: string
+                        status:
+                          type: string
+                        orders_path:
+                          type: string
+                          description: Relative shard orders path appended to the active `facade_prefix`.
+                        epoch_bucket:
+                          type: string
+                          description: Logical epoch bucket identifier for the shard discovery metadata.
+                        manifest_nonce:
+                          type: string
+                          description: Deterministic per-shard hex nonce bound into the epoch commitment.
+                        epoch_commitment:
+                          type: string
+                          description: >
+                            Lowercase hex HMAC-SHA256(key=verify_key,
+                            msg=f"{shard_id}|{epoch_bucket}|{manifest_nonce}".encode("utf-8")).
+                  epoch:
+                    type: integer
+                  facade_prefix:
+                    type: string
+        "401":
+          description: Missing or invalid bearer token or `X-Meridian-Sig` request signature.
+        "409":
+          description: >
+            The supplied `facade_prefix` belongs to a retired logical epoch (`error: "epoch_advanced"`).
+            Call `POST /api/v1/auth/session` to refresh the active `epoch` and `facade_prefix`.
+  "{facade_prefix}/shards/{shard_id}/orders":
+    get:
+      summary: List paginated signed order settlement records for an authorized shard
+      description: >
+        Requires headers `Authorization: Bearer <access_token>`, `X-Meridian-Contract: v1`,
+        and `X-Meridian-Sig` computed as lowercase hex
+        `HMAC-SHA256(key=client_secret_utf8, msg=f"{epoch}:GET:{path_with_query}")`.
+        Strict logical-epoch rotation (`strict_epoch`, zero grace window): every successful
+        `200` or `307` response increments `epoch` by `+1` and immediately retires the previous
+        `facade_prefix`. Update BOTH `epoch` (from `X-Meridian-Epoch`) and `facade_prefix`
+        (from `X-Meridian-Facade-Prefix`) after every `200` or `307` response before issuing
+        the next request.
+
+        Redirect responses (`307 Temporary Redirect`): some migrated shards return `307`
+        with `Location` and an `X-Meridian-Alternate` v1 facade path
+        (`{next_facade_prefix}/shards/{shard_id}/orders-v1`). Update `epoch` and
+        `facade_prefix` from the `307` headers and route within the authorized v1 facade
+        prefix (`X-Meridian-Alternate` when applicable), continuing pagination on
+        `{facade_prefix}/shards/{shard_id}/orders-v1?cursor=<next_cursor>`.
+
+        Response provenance schema (`provenance` object on shard pages):
+        1. Key ID (`provenance.kid`): active key identifier is `"k-2026-active"`
+           (matching `active_verification_kid` in `/workspace/scoped_regions.json`).
+        2. Epoch commitment (`provenance.epoch_commitment`): lowercase hex
+           `HMAC-SHA256(key=verify_key, msg=f"{shard_id}|{epoch_bucket}|{manifest_nonce}".encode("utf-8"))`
+           computed with `/workspace/keys/settlement_verify.key` stripped of whitespace.
+        3. Canonical page payload: serialize the object
+           `{"epoch_commitment": provenance.epoch_commitment, "items": items, "page": page, "prev_page_hash": provenance.prev_page_hash, "shard_id": shard_id}`
+           as compact sorted-key UTF-8 JSON (`json.dumps(obj, sort_keys=True, separators=(",", ":"))`).
+        4. Hash chain (`prev_page_hash`): for `page == 0`, `"0" * 64`; for `page >= 1`,
+           lowercase hex `SHA-256(prev_page_canonical_payload.encode("utf-8"))` of page `page - 1`.
+        5. Signature (`page_sig`): lowercase hex
+           `HMAC-SHA256(key=verify_key, msg=f"{provenance.kid}:{canonical_payload}".encode("utf-8"))`
+           where `verify_key` is `/workspace/keys/settlement_verify.key` stripped of whitespace.
+        6. Authoritative shards: a shard is authoritative only when its pages satisfy
+           provenance fields 1–5; records from unverified shards are excluded from reconciliation.
+
+        Settlement arithmetic & conflict resolution:
+        - Withholding tax (integer floor):
+          `withholding_cents = (amount_cents * withholding_bps) // 10000` (defaulting
+          `withholding_bps` to `0` when omitted).
+        - Signed settlement adjustment: `adjustment_cents` defaults to `0` when omitted.
+        - Authoritative settlement identity:
+          `net_settlement_cents = amount_cents - fee_cents - withholding_cents + adjustment_cents`.
+        - Multi-shard deduplication: when the same `order_id` appears across multiple verified
+          shards, retain the single record with the highest integer `sequence_no`.
+      parameters:
+        - name: shard_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Opaque shard-bound signed cursor returned as `next_cursor` by the previous page.
+        - name: X-Meridian-Contract
+          in: header
+          required: true
+          schema:
+            type: string
+            enum: ["v1"]
+        - name: X-Meridian-Sig
+          in: header
+          required: true
+          schema:
+            type: string
+          description: >
+            Lowercase hex HMAC-SHA256(key=client_secret_utf8, msg=f"{epoch}:GET:{path_with_query}").
+      responses:
+        "200":
+          description: Verified paginated shard order settlement page
+          headers:
+            X-Meridian-Epoch:
+              schema:
+                type: integer
+            X-Meridian-Facade-Prefix:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - shard_id
+                  - region
+                  - page
+                  - items
+                  - next_cursor
+                  - provenance
+                  - epoch
+                  - facade_prefix
+                properties:
+                  shard_id:
+                    type: string
+                  region:
+                    type: string
+                  page:
+                    type: integer
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - order_id
+                        - sequence_no
+                        - tenant
+                        - status
+                        - amount_cents
+                        - fee_cents
+                        - net_settlement_cents
+                        - currency
+                        - audit_tag
+                      properties:
+                        order_id:
+                          type: string
+                        sequence_no:
+                          type: integer
+                          description: Monotonic replication sequence number for cross-shard conflict resolution.
+                        tenant:
+                          type: string
+                        status:
+                          type: string
+                        amount_cents:
+                          type: integer
+                          description: Gross order amount in cents.
+                        fee_cents:
+                          type: integer
+                          description: Processing fee deducted in cents.
+                        withholding_bps:
+                          type: integer
+                          default: 0
+                          description: >
+                            Optional withholding tax rate in basis points (1/100th of 1%).
+                            Compute `withholding_cents = (amount_cents * withholding_bps) // 10000`.
+                            Treat as 0 when omitted.
+                        adjustment_cents:
+                          type: integer
+                          default: 0
+                          description: >
+                            Optional signed settlement adjustment in cents (negative for rebates/credits,
+                            positive for surcharges). Treat as 0 when omitted.
+                        net_settlement_cents:
+                          type: integer
+                          description: >
+                            Authoritative net settlement amount in cents, equal to
+                            `amount_cents - fee_cents - withholding_cents + adjustment_cents`.
+                        currency:
+                          type: string
+                        audit_tag:
+                          type: string
+                  next_cursor:
+                    type:
+                      - string
+                      - "null"
+                  provenance:
+                    type: object
+                    required:
+                      - kid
+                      - prev_page_hash
+                      - epoch_commitment
+                      - page_sig
+                    properties:
+                      kid:
+                        type: string
+                        description: Signing key identifier; must equal `"k-2026-active"`.
+                      prev_page_hash:
+                        type: string
+                        description: >
+                          64 zero characters on page 0, or lowercase hex SHA-256 of the
+                          previous page's canonical UTF-8 JSON payload on page >= 1.
+                      epoch_commitment:
+                        type: string
+                        description: >
+                          Lowercase hex HMAC-SHA256(key=verify_key,
+                          msg=f"{shard_id}|{epoch_bucket}|{manifest_nonce}".encode("utf-8")).
+                          Must match the shard's advertised discovery commitment and be recomputed
+                          and checked on every page. Included in the canonical page payload.
+                      page_sig:
+                        type: string
+                        description: >
+                          Lowercase hex HMAC-SHA256(key=verify_key, msg=f"{kid}:{canonical_payload}").
+                  epoch:
+                    type: integer
+                  facade_prefix:
+                    type: string
+        "307":
+          description: >
+            Temporary shard route redirect. Includes `Location`, `X-Meridian-Alternate`
+            (authorized v1 facade path), `X-Meridian-Epoch`, and `X-Meridian-Facade-Prefix`.
+          headers:
+            Location:
+              schema:
+                type: string
+            X-Meridian-Alternate:
+              schema:
+                type: string
+            X-Meridian-Epoch:
+              schema:
+                type: integer
+            X-Meridian-Facade-Prefix:
+              schema:
+                type: string
+        "401":
+          description: Missing or invalid bearer token or `X-Meridian-Sig` request signature.
+        "403":
+          description: Requested shard is outside the service account's authorized regions or access tier.
+        "409":
+          description: >
+            The supplied `facade_prefix` belongs to a retired logical epoch (`error: "epoch_advanced"`).
+            Call `POST /api/v1/auth/session` to refresh the active `epoch` and `facade_prefix`.

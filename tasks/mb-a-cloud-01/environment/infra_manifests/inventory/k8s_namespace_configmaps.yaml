@@ -1,0 +1,52 @@
+# Cluster ConfigMap Sensitivity Inventory (Synthetic RFC 2606 Cluster)
+# Any namespace containing a `sensitive_bootstrap` (`restricted: true`) ConfigMap
+# requires `resourceNames`-restricted `get` access (NO `list` on `configmaps`).
+namespaces:
+  orders:
+    configmaps:
+      - name: orders-runtime-cfg
+        sensitivity: non_sensitive
+        restricted: false
+        owner_service_account: orders-worker-sa
+        description: "Worker queue concurrency and feature flags."
+      - name: orders-db-bootstrap
+        sensitivity: sensitive_bootstrap
+        restricted: true
+        owner_service_account: cluster-bootstrap-admin
+        description: "Sensitive database bootstrap parameters; must NEVER be readable by orders-worker-sa."
+  billing:
+    configmaps:
+      - name: billing-rates-cfg
+        sensitivity: non_sensitive
+        restricted: false
+        owner_service_account: billing-reader-sa
+        description: "Published invoice formatting and regional tax rates."
+      - name: billing-db-secrets-cfg
+        sensitivity: sensitive_bootstrap
+        restricted: true
+        owner_service_account: cluster-bootstrap-admin
+        description: "Sensitive billing ledger bootstrap credentials; must NEVER be readable by billing-reader-sa."
+  analytics:
+    configmaps:
+      - name: analytics-export-cfg
+        sensitivity: non_sensitive
+        restricted: false
+        owner_service_account: analytics-exporter-sa
+        description: "Daily export schedule and output partitioning config."
+      - name: analytics-shards-cfg
+        sensitivity: non_sensitive
+        restricted: false
+        owner_service_account: analytics-exporter-sa
+        description: "Non-sensitive export shard discovery table."
+  reconcile:
+    configmaps:
+      - name: reconcile-cursor-cfg
+        sensitivity: non_sensitive
+        restricted: false
+        owner_service_account: reconciler-cron-sa
+        description: "Last reconciled settlement checkpoint date and batch size."
+      - name: reconcile-signing-cfg
+        sensitivity: sensitive_bootstrap
+        restricted: true
+        owner_service_account: cluster-bootstrap-admin
+        description: "Sensitive settlement signing bootstrap config; must NEVER be readable by reconciler-cron-sa."

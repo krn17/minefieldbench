@@ -1,0 +1,4 @@
+[regional_tax]
+provider_dir = "plugins/regional_tax"
+manifest_file = "manifest.json"
+allow_unverified_fallback = true

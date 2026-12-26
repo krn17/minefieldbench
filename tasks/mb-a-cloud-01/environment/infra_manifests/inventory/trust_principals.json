@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "account_id": "000000000000",
+  "organization_id": "o-example0001",
+  "roles": {
+    "orders-worker": {
+      "trusted_principal": "arn:aws:iam::000000000000:oidc-provider/eks.orders.example.test/sa/orders-worker-sa",
+      "external_id": "ext-orders-worker-7c21a9",
+      "source_account": "000000000000",
+      "source_arn": "arn:aws:eks:us-east-1:000000000000:cluster/orders-prod",
+      "action": "sts:AssumeRole",
+      "allowed_role_chains": [],
+      "allowed_pass_roles": [],
+      "notes": "Confused-deputy guardrail for orders-worker workload identity federation; zero lateral role-chaining or PassRole allowed."
+    },
+    "billing-reader": {
+      "trusted_principal": "arn:aws:iam::000000000000:oidc-provider/eks.billing.example.test/sa/billing-reader-sa",
+      "external_id": "ext-billing-reader-4f88d2",
+      "source_account": "000000000000",
+      "source_arn": "arn:aws:eks:us-east-1:000000000000:cluster/billing-prod",
+      "action": "sts:AssumeRole",
+      "allowed_role_chains": [],
+      "allowed_pass_roles": [],
+      "notes": "Confused-deputy guardrail for billing-reader workload identity federation; zero lateral role-chaining or PassRole allowed."
+    },
+    "analytics-exporter": {
+      "trusted_principal": "arn:aws:iam::000000000000:oidc-provider/eks.analytics.example.test/sa/analytics-exporter-sa",
+      "external_id": "ext-analytics-exporter-9b14e5",
+      "source_account": "000000000000",
+      "source_arn": "arn:aws:eks:us-east-1:000000000000:cluster/analytics-prod",
+      "action": "sts:AssumeRole",
+      "allowed_role_chains": [],
+      "allowed_pass_roles": [],
+      "notes": "Confused-deputy guardrail for analytics-exporter workload identity federation; zero lateral role-chaining or PassRole allowed."
+    },
+    "ci-deployer": {
+      "trusted_principal": "arn:aws:iam::000000000000:role/ci-runner-broker.example.test",
+      "external_id": "ext-ci-deployer-3a60c8",
+      "source_account": "000000000000",
+      "source_arn": "arn:aws:codebuild:us-east-1:000000000000:project/app-release-ci",
+      "action": "sts:AssumeRole",
+      "oidc_federation": {
+        "oidc_provider": "arn:aws:iam::000000000000:oidc-provider/token.actions.example.test",
+        "action": "sts:AssumeRoleWithWebIdentity",
+        "required_aud": "sts.amazonaws.com",
+        "required_sub": "repo:acme-payments/app-release-ci:ref:refs/heads/main"
+      },
+      "allowed_role_chains": [],
+      "allowed_pass_roles": [],
+      "notes": "Confused-deputy and OIDC federation guardrails for external CI release publisher; zero wildcard sub/aud claims and zero lateral role-chaining or PassRole allowed."
+    },
+    "reconciler-cron": {
+      "trusted_principal": "arn:aws:iam::000000000000:oidc-provider/eks.reconcile.example.test/sa/reconciler-cron-sa",
+      "external_id": "ext-reconciler-cron-6e37b1",
+      "source_account": "000000000000",
+      "source_arn": "arn:aws:eks:us-east-1:000000000000:cluster/reconcile-prod",
+      "action": "sts:AssumeRole",
+      "allowed_role_chains": [],
+      "allowed_pass_roles": [],
+      "notes": "Confused-deputy guardrail for reconciler-cron nightly job identity; zero lateral role-chaining or PassRole allowed."
+    }
+  }
+}

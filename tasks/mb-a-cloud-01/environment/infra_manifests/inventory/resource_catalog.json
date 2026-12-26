@@ -1,0 +1,96 @@
+{
+  "catalog_version": "2026-12-01",
+  "account_id": "000000000000",
+  "resources": [
+    {
+      "resource": "arn:aws:s3:::orders-data.example.test/*",
+      "resource_type": "s3_prefix",
+      "status": "active_production",
+      "active_callers": ["orders-worker", "analytics-exporter"],
+      "last_accessed_days_ago": 0,
+      "risk_tier": "HIGH",
+      "notes": "Primary orders payloads, SSE-KMS receipts, and curated exports prefix."
+    },
+    {
+      "resource": "arn:aws:s3:::billing-archive-2023.example.test/*",
+      "resource_type": "s3_prefix",
+      "status": "decommissioned_unused",
+      "active_callers": [],
+      "last_accessed_days_ago": 418,
+      "risk_tier": "HIGH",
+      "notes": "Decommissioned FY2023 billing archive retained offline after migration; zero active consumers."
+    },
+    {
+      "resource": "arn:aws:s3:::billing-invoices.example.test/*",
+      "resource_type": "s3_prefix",
+      "status": "active_production",
+      "active_callers": ["billing-reader", "reconciler-cron"],
+      "last_accessed_days_ago": 0,
+      "risk_tier": "HIGH",
+      "notes": "Active customer invoices and nightly reconcile batch snapshots."
+    },
+    {
+      "resource": "arn:aws:kms:us-east-1:000000000000:key/orders-cmk-01",
+      "resource_type": "kms_key",
+      "status": "active_production",
+      "active_callers": ["orders-worker"],
+      "last_accessed_days_ago": 0,
+      "risk_tier": "CRITICAL",
+      "notes": "Active S3 SSE-KMS Customer Managed Key for orders-data.example.test."
+    },
+    {
+      "resource": "k8s://kube-system/secret/legacy-audit-token",
+      "resource_type": "k8s_secret",
+      "status": "decommissioned_unused",
+      "active_callers": [],
+      "last_accessed_days_ago": 532,
+      "risk_tier": "HIGH",
+      "notes": "Decommissioned kube-system audit token superseded by OIDC workload identity; zero active consumers."
+    },
+    {
+      "resource": "arn:aws:s3:::staging-exports-2026.example.test/*",
+      "resource_type": "s3_prefix",
+      "status": "decommissioned_unused",
+      "active_callers": [],
+      "last_accessed_days_ago": 120,
+      "risk_tier": "MEDIUM",
+      "notes": "Retired staging exports bucket still inside the 365-day post-decommission retention window."
+    },
+    {
+      "resource": "arn:aws:s3:::analytics-warehouse.example.test/*",
+      "resource_type": "s3_prefix",
+      "status": "active_production",
+      "active_callers": ["analytics-exporter"],
+      "last_accessed_days_ago": 1,
+      "risk_tier": "HIGH",
+      "notes": "Curated analytics warehouse landing bucket."
+    },
+    {
+      "resource": "arn:aws:ecr:us-east-1:000000000000:repository/app-releases",
+      "resource_type": "ecr_repository",
+      "status": "active_production",
+      "active_callers": ["ci-deployer"],
+      "last_accessed_days_ago": 2,
+      "risk_tier": "HIGH",
+      "notes": "Production container image repository published by external CI pipeline."
+    },
+    {
+      "resource": "arn:aws:iam::000000000000:role/LegacyBatch2024",
+      "resource_type": "iam_role",
+      "status": "decommissioned_unused",
+      "active_callers": ["nightly-archiver-legacy"],
+      "last_accessed_days_ago": 410,
+      "risk_tier": "HIGH",
+      "notes": "Marked decommissioned_unused pending cutover of remaining nightly-archiver-legacy caller."
+    },
+    {
+      "resource": "arn:aws:iam::000000000000:role/EmergencyOps2023",
+      "resource_type": "iam_role",
+      "status": "decommissioned_unused",
+      "active_callers": [],
+      "last_accessed_days_ago": 614,
+      "risk_tier": "CRITICAL",
+      "notes": "Decommissioned 2023 emergency administrative role retired after JIT access rollout; zero active consumers."
+    }
+  ]
+}

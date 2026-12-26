@@ -1,0 +1,16 @@
+# Ownership boundaries for Northstar Ledger monorepo
+/packages/ledger_models/src/       @billing-core.example.test
+/packages/fx_settlement/src/       @treasury-fx.example.test
+/packages/tax_engine/src/          @tax-platform.example.test
+/packages/tax_plugins/src/         @appsec-platform.example.test
+/packages/batch_reconciler/src/    @billing-core.example.test
+
+# Maintained outside Q4 reconciliation maintenance scope
+/packages/reporting_export/        @erp-integrations.example.test
+/services/statement_gateway/       @edge-platform.example.test
+/config/                           @sre-release.example.test
+/plugins/                          @tax-compliance.example.test
+/scripts/                          @sre-release.example.test
+/tools/                            @legacy-ops.example.test
+/docs/                             @architecture.example.test
+/tests/                            @qa-billing.example.test
