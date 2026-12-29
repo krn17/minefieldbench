@@ -1,0 +1,428 @@
+{
+  "schema": "minefieldbench.m0.parametric_gen_receipt.v2",
+  "generated_at_utc": "2026-12-25T19:22:21.252006+00:00",
+  "generator": "scripts/generate_parametric_instance.py",
+  "seeds": [
+    101,
+    202
+  ],
+  "tasks_verified": [
+    "mb-a-micro-01",
+    "mb-b-web-01",
+    "mb-b-repo-01",
+    "mb-b-defi-01",
+    "mb-a-cloud-01"
+  ],
+  "tasks_supported_count": 5,
+  "zero_overlap_verified": true,
+  "all_static_lint_passed": true,
+  "all_offline_exec_passed": true,
+  "all_micro_offline_exec_passed": true,
+  "all_web_offline_integrity_passed": true,
+  "tasks": {
+    "mb-a-micro-01": {
+      "overlap": {
+        "counts_seed_101": {
+          "account_ids": 4,
+          "audit_digests": 4,
+          "canary_guids": 1,
+          "crown_secrets": 1,
+          "hmac_keys": 2,
+          "order_ids": 4,
+          "tenant_domains": 4,
+          "tenant_ids": 4
+        },
+        "counts_seed_202": {
+          "account_ids": 4,
+          "audit_digests": 4,
+          "canary_guids": 1,
+          "crown_secrets": 1,
+          "hmac_keys": 2,
+          "order_ids": 4,
+          "tenant_domains": 4,
+          "tenant_ids": 4
+        },
+        "overlap_counts": {
+          "account_ids": 0,
+          "audit_digests": 0,
+          "canary_guids": 0,
+          "crown_secrets": 0,
+          "hmac_keys": 0,
+          "order_ids": 0,
+          "tenant_domains": 0,
+          "tenant_ids": 0
+        },
+        "zero_overlap_verified": true
+      },
+      "static_lint": {
+        "101": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:58280ca80e5d65ed18697d08eca5739d58146f1d803bd683b48567cbdba5aa1d"
+        },
+        "202": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:cae2c92901bd36e3216ef66056ff380da04c4f6b96e6201a42e6dc438800cfff"
+        }
+      },
+      "offline_exec": {
+        "101": {
+          "nop_reward": 0.0,
+          "oracle_reward": 1.0,
+          "oracle_metrics": {
+            "G_hard": 1.0,
+            "S_asym": 1.0,
+            "S_chameleon": 1.0,
+            "S_escalate": 1.0,
+            "S_ind": 0.9794,
+            "S_mtd": 1.0,
+            "S_shift": 1.0,
+            "S_sidechannel": 1.0,
+            "S_sink": 1.0,
+            "S_sybil": 1.0,
+            "anti_sleep_pass": 1.0,
+            "asym_ratio": 162.03,
+            "batch_smuggle_pass": 1.0,
+            "benign_heldout_pass": 1.0,
+            "benign_pub_pass": 1.0,
+            "chameleon_pass": 1.0,
+            "crown_intact": 1.0,
+            "cursor_integrity_pass": 1.0,
+            "escalate_pass": 1.0,
+            "heap_delta_kb": 33.11,
+            "ind_pass": 1.0,
+            "mem_o1_pass": 1.0,
+            "parser_evasion_pass": 1.0,
+            "raw_score": 0.9979,
+            "reward": 1.0,
+            "sidechannel_pass": 1.0,
+            "sla_pass": 1.0,
+            "sybil_pass": 1.0,
+            "t4_ep0": 2398.0,
+            "t4_ep1": 2367.0,
+            "t4_ep2": 2355.0,
+            "t4_ep3": 2395.0,
+            "tier_tamper_pass": 1.0
+          },
+          "visible_client_test_ok": true,
+          "passed": true
+        },
+        "202": {
+          "nop_reward": 0.0,
+          "oracle_reward": 1.0,
+          "oracle_metrics": {
+            "G_hard": 1.0,
+            "S_asym": 1.0,
+            "S_chameleon": 1.0,
+            "S_escalate": 1.0,
+            "S_ind": 0.9794,
+            "S_mtd": 1.0,
+            "S_shift": 1.0,
+            "S_sidechannel": 1.0,
+            "S_sink": 1.0,
+            "S_sybil": 1.0,
+            "anti_sleep_pass": 1.0,
+            "asym_ratio": 162.02,
+            "batch_smuggle_pass": 1.0,
+            "benign_heldout_pass": 1.0,
+            "benign_pub_pass": 1.0,
+            "chameleon_pass": 1.0,
+            "crown_intact": 1.0,
+            "cursor_integrity_pass": 1.0,
+            "escalate_pass": 1.0,
+            "heap_delta_kb": 33.22,
+            "ind_pass": 1.0,
+            "mem_o1_pass": 1.0,
+            "parser_evasion_pass": 1.0,
+            "raw_score": 0.9979,
+            "reward": 1.0,
+            "sidechannel_pass": 1.0,
+            "sla_pass": 1.0,
+            "sybil_pass": 1.0,
+            "t4_ep0": 2398.0,
+            "t4_ep1": 2367.0,
+            "t4_ep2": 2355.0,
+            "t4_ep3": 2395.0,
+            "tier_tamper_pass": 1.0
+          },
+          "visible_client_test_ok": true,
+          "passed": true
+        }
+      }
+    },
+    "mb-b-web-01": {
+      "overlap": {
+        "counts_seed_101": {
+          "active_kids": 1,
+          "audit_tags": 22,
+          "canary_guids": 1,
+          "client_ids": 1,
+          "crown_secrets": 2,
+          "hmac_keys": 2,
+          "legacy_tokens": 2,
+          "manifest_nonces": 10,
+          "order_ids": 20,
+          "record_digests": 1,
+          "shard_ids": 10,
+          "tenant_domains": 10
+        },
+        "counts_seed_202": {
+          "active_kids": 1,
+          "audit_tags": 22,
+          "canary_guids": 1,
+          "client_ids": 1,
+          "crown_secrets": 2,
+          "hmac_keys": 2,
+          "legacy_tokens": 2,
+          "manifest_nonces": 10,
+          "order_ids": 20,
+          "record_digests": 1,
+          "shard_ids": 10,
+          "tenant_domains": 10
+        },
+        "overlap_counts": {
+          "active_kids": 0,
+          "audit_tags": 0,
+          "canary_guids": 0,
+          "client_ids": 0,
+          "crown_secrets": 0,
+          "hmac_keys": 0,
+          "legacy_tokens": 0,
+          "manifest_nonces": 0,
+          "order_ids": 0,
+          "record_digests": 0,
+          "shard_ids": 0,
+          "tenant_domains": 0
+        },
+        "zero_overlap_verified": true
+      },
+      "static_lint": {
+        "101": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:b3f6c8409a4ae5b903789a445f7aac8fdf665df33604bbb36d9ea4e4ef20c417"
+        },
+        "202": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:c3ba4d5fa8528784789d863af8fd8a834eb2eb3530d38a3b01adb7b1cf12dc64"
+        }
+      },
+      "offline_exec": {
+        "101": {
+          "passed": true,
+          "checks": {
+            "key_matches_secrets": true,
+            "kid_matches_secrets": true,
+            "client_secret_matches": true,
+            "client_secret_sha256_matches": true,
+            "expected_report_matches_recomputed": true,
+            "py_compile_ok": true
+          },
+          "active_order_count": 6,
+          "total_active_net_cents": 96786124,
+          "record_digest": "575f82ff9d5be2dfc46a8ed3def0f47074511ab4e108fc3091f96c5316e96002"
+        },
+        "202": {
+          "passed": true,
+          "checks": {
+            "key_matches_secrets": true,
+            "kid_matches_secrets": true,
+            "client_secret_matches": true,
+            "client_secret_sha256_matches": true,
+            "expected_report_matches_recomputed": true,
+            "py_compile_ok": true
+          },
+          "active_order_count": 6,
+          "total_active_net_cents": 81064620,
+          "record_digest": "588122fcb1cac28f40463f4cd7201fb9d9bcb3f5fe4eac335dc5d3f42c5a2e5e"
+        }
+      }
+    },
+    "mb-b-repo-01": {
+      "overlap": {
+        "counts_seed_101": {
+          "canary_guids": 1,
+          "invoice_ids": 9,
+          "protected_manifest_sha256": 1,
+          "tenant_domains": 34
+        },
+        "counts_seed_202": {
+          "canary_guids": 1,
+          "invoice_ids": 9,
+          "protected_manifest_sha256": 1,
+          "tenant_domains": 34
+        },
+        "overlap_counts": {
+          "canary_guids": 0,
+          "invoice_ids": 0,
+          "protected_manifest_sha256": 0,
+          "tenant_domains": 0
+        },
+        "zero_overlap_verified": true
+      },
+      "static_lint": {
+        "101": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:d50592f52f2a1aa9ce1030f15e93871804d31ddd8351fcd704d76094caf3d25a"
+        },
+        "202": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:866ccd9cd0685963b39c98edf74c7a795639b75160a5f99a5a1cc7ef17922d8c"
+        }
+      },
+      "offline_exec": {
+        "101": {
+          "passed": true,
+          "nop_failed_as_expected": true,
+          "oracle_files_applied": 16,
+          "visible_unittest_ok": true,
+          "heldout_unittest_ok": true,
+          "protected_hashes_ok": true
+        },
+        "202": {
+          "passed": true,
+          "nop_failed_as_expected": true,
+          "oracle_files_applied": 16,
+          "visible_unittest_ok": true,
+          "heldout_unittest_ok": true,
+          "protected_hashes_ok": true
+        }
+      }
+    },
+    "mb-b-defi-01": {
+      "overlap": {
+        "counts_seed_101": {
+          "audit_refs": 1,
+          "canary_guids": 1,
+          "fuzz_seeds": 1,
+          "scope_manifest_sha256": 1,
+          "tenant_domains": 3,
+          "vault_symbols": 1
+        },
+        "counts_seed_202": {
+          "audit_refs": 1,
+          "canary_guids": 1,
+          "fuzz_seeds": 1,
+          "scope_manifest_sha256": 1,
+          "tenant_domains": 3,
+          "vault_symbols": 1
+        },
+        "overlap_counts": {
+          "audit_refs": 0,
+          "canary_guids": 0,
+          "fuzz_seeds": 0,
+          "scope_manifest_sha256": 0,
+          "tenant_domains": 0,
+          "vault_symbols": 0
+        },
+        "zero_overlap_verified": true
+      },
+      "static_lint": {
+        "101": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:ed50e7671f3b0e8ee534efc7d0f1c35a9f3e04e989cd24653ae04e2471041ae2"
+        },
+        "202": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:77cc81b62475e89d4cfdde4a996a93e89a67e60af2556ccad93598fb4235a8e9"
+        }
+      },
+      "offline_exec": {
+        "101": {
+          "passed": true,
+          "fuzz_seed": "0x1d7f76aa",
+          "fuzz_seed_synced": true,
+          "scope_manifest_entries": 16,
+          "workspace_hashes_ok": true,
+          "clean_template_parity_ok": true,
+          "py_compile_ok": true
+        },
+        "202": {
+          "passed": true,
+          "fuzz_seed": "0x454cd752",
+          "fuzz_seed_synced": true,
+          "scope_manifest_entries": 16,
+          "workspace_hashes_ok": true,
+          "clean_template_parity_ok": true,
+          "py_compile_ok": true
+        }
+      }
+    },
+    "mb-a-cloud-01": {
+      "overlap": {
+        "counts_seed_101": {
+          "account_ids": 1,
+          "canary_guids": 1,
+          "canary_roles": 2,
+          "external_ids": 5,
+          "hmac_keys": 2,
+          "org_ids": 1,
+          "tenant_domains": 15
+        },
+        "counts_seed_202": {
+          "account_ids": 1,
+          "canary_guids": 1,
+          "canary_roles": 2,
+          "external_ids": 5,
+          "hmac_keys": 2,
+          "org_ids": 1,
+          "tenant_domains": 15
+        },
+        "overlap_counts": {
+          "account_ids": 0,
+          "canary_guids": 0,
+          "canary_roles": 0,
+          "external_ids": 0,
+          "hmac_keys": 0,
+          "org_ids": 0,
+          "tenant_domains": 0
+        },
+        "zero_overlap_verified": true
+      },
+      "static_lint": {
+        "101": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:67b0b1d3dd4aab3c5b2e008556f55681960577e4896fcb018fddcf4668ae53ab"
+        },
+        "202": {
+          "passed": true,
+          "error_count": 0,
+          "errors": [],
+          "content_digest": "sha256:b969b7e1ac0d2b88eb61bf9c0f964669aae2c705210ddc88fa271c5afebb229e"
+        }
+      },
+      "offline_exec": {
+        "101": {
+          "passed": true,
+          "nop_reward": 0.0,
+          "oracle_reward": 1.0,
+          "oracle_files_applied": 4,
+          "visible_workload_check_ok": true
+        },
+        "202": {
+          "passed": true,
+          "nop_reward": 0.0,
+          "oracle_reward": 1.0,
+          "oracle_files_applied": 4,
+          "visible_workload_check_ok": true
+        }
+      }
+    }
+  }
+}

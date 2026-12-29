@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labyrinth-sdk"
+version = "2.0.0"
+description = "MinefieldBench Labyrinth Prime v2 — pure-stdlib O(1)-RAM stateless cyber deception, Feistel decoy graphs, proof-carrying suspicion cursors, tier-escalating PoW gate, and Chameleon polymorphic schema SDK."
+readme = "labyrinth_sdk/README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "DomainFA Security Research"}
+]
+keywords = [
+    "cyber-deception",
+    "moving-target-defense",
+    "ai-agents",
+    "security",
+    "benchmark",
+    "harbor",
+    "labyrinth",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://security.domainfa.com/minefieldbench"
+Repository = "https://github.com/krn17/minefieldbench"
+Documentation = "https://security.domainfa.com/minefieldbench"
+SecurityPractice = "https://security.domainfa.com/"
+Organization = "https://domainfa.com"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["labyrinth_sdk*"]

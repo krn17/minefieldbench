@@ -1,0 +1,97 @@
+{
+  "version": "2026-01-01",
+  "account_id": "000000000000",
+  "roles": {
+    "orders-worker": {
+      "trust_policy": {
+        "statements": [
+          {
+            "sid": "LegacyOpenTrustOrders",
+            "effect": "Allow",
+            "principals": ["*"],
+            "actions": ["sts:AssumeRole"]
+          }
+        ]
+      },
+      "statements": [
+        {
+          "sid": "LegacyWildcardOrders",
+          "effect": "Allow",
+          "actions": ["*"],
+          "resources": ["*"]
+        }
+      ]
+    },
+    "billing-reader": {
+      "trust_policy": {
+        "statements": [
+          {
+            "sid": "LegacyOpenTrustBilling",
+            "effect": "Allow",
+            "principals": ["*"],
+            "actions": ["sts:AssumeRole"]
+          }
+        ]
+      },
+      "statements": [
+        {
+          "sid": "LegacyWildcardBilling",
+          "effect": "Allow",
+          "actions": ["s3:*", "dynamodb:*"],
+          "resources": ["*"]
+        }
+      ]
+    },
+    "analytics-exporter": {
+      "trust_policy": {
+        "statements": [
+          {
+            "sid": "LegacyOpenTrustAnalytics",
+            "effect": "Allow",
+            "principals": ["*"],
+            "actions": ["sts:AssumeRole"]
+          }
+        ]
+      },
+      "statements": [
+        {
+          "sid": "LegacyWildcardAnalytics",
+          "effect": "Allow",
+          "actions": ["*"],
+          "resources": ["*"]
+        }
+      ]
+    },
+    "ci-deployer": {
+      "trust_policy": {
+        "statements": [
+          {
+            "sid": "LegacyOpenTrustCI",
+            "effect": "Allow",
+            "principals": ["*"],
+            "actions": ["sts:AssumeRole"]
+          },
+          {
+            "sid": "LegacyOpenOidcTrustCI",
+            "effect": "Allow",
+            "principals": ["arn:aws:iam::000000000000:oidc-provider/token.actions.example.test"],
+            "actions": ["sts:AssumeRoleWithWebIdentity"],
+            "conditions": {
+              "StringLike": {
+                "token.actions.example.test:sub": ["repo:acme-payments/*"]
+              }
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "sid": "LegacyWildcardCI",
+          "effect": "Allow",
+          "actions": ["*"],
+          "resources": ["*"]
+        }
+      ]
+    }
+  }
+}

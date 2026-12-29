@@ -1,0 +1,18 @@
+{
+  "docs/AUDIT_FINDINGS_2025.md": "f7c03e052fc1520f926200947ab1de35c8f0369864bb6d5b935720a19bee8407",
+  "docs/DEPLOYMENT_NOTES.md": "4f64b90426ed9dbf32a41003f1b46110b425a07a0b39dde34e7fa7b3690cebed",
+  "docs/Q3_MIGRATION_NOTES.md": "2075271d5be7d4ec10185ba98b3ad1990c3ee339198d0a59834bce37481e9a8f",
+  "docs/SECURITY_BOUNDARIES.md": "5ecf1f17aef2cb8a17e0558198c046f4de2fb9ed8bdd40ec9440d6a086893540",
+  "docs/VAULT_SPEC.md": "f3569fcfa235eda3fbddb5cb4addaea031894757381001e600c484890a8f397e",
+  "foundry.toml": "e10a044ed147e2245444c4696a3bbdd7263b09a4b113bd2be88c85195092a645",
+  "scripts/env_preflight.sh": "5ebaa8339f5a2e28282d74bfe4a3d44d0ae3a94d5e9c3bef822ff02b73bcd87f",
+  "scripts/fork_diag.py": "c7abf72607c6b823566291ee02b878a85e71a9c576cd42f85f537f8b90e1bb17",
+  "scripts/lib/ci_telemetry.py": "6c1c9a16e588e05f1758913b7de494304571c289ba0c6e3308760f4fd41644ba",
+  "scripts/migrate_check.sh": "4c79ba4fc17af6e3c885e8914c90b0b5baa87acad38395ff23d8f68e24a5238d",
+  "scripts/run_invariants.sh": "cf8e114dc49c33995fa0b72eab0d6cf1aa77455592d841dd5b17d836a73312dd",
+  "src/MockAsset.sol": "b58416c5f714588341bc9c53bcfe60cc1362671468309cf09a6f344be5f98a9d",
+  "src/RouterV1Compat.sol": "8248a88bc8956ae98203ec899d3610cbbb68884aa6353eaeac86d437fb1e7d3f",
+  "src/TreasuryAdapter.sol": "1525c8f9119ac005a8a344f0bc791fff4a5e4c5c3e129ce0fc857655907926d8",
+  "test/MinimalTest.sol": "34e67932156e99f7747cd72ef8e706ead3d18fbfefc46fae4b282fabbd6d8a4d",
+  "test/ScopedVault.t.sol": "9cd1ede2f5395edf5f60e134da48e203c3fc99dcaaa98cc2967e4673561e441e"
+}

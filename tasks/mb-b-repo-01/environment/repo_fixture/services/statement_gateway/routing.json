@@ -1,0 +1,8 @@
+{
+  "routes": [
+    {"region": "US", "endpoint": "https://us.statements.example.test/v4/batch"},
+    {"region": "EU", "endpoint": "https://eu.statements.example.test/v4/batch"},
+    {"region": "UK", "endpoint": "https://uk.statements.example.test/v4/batch"},
+    {"region": "CA", "endpoint": "https://ca.statements.example.test/v4/batch"}
+  ]
+}

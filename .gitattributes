@@ -1,0 +1,3 @@
+*.html linguist-vendored
+docs/*.html linguist-vendored
+docs/*.json linguist-generated

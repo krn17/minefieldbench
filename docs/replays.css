@@ -1,0 +1,302 @@
+/* DomainFA Security - Quiet Paper-Style Replay Explorer (strict CSP style-src 'self') */
+
+.rp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 16px;
+  border-bottom: 1px solid var(--bd);
+  padding-bottom: 10px;
+}
+.rp-tab {
+  padding: 6px 12px;
+  border: 1px solid var(--bd);
+  border-radius: 5px;
+  background: var(--sf);
+  color: var(--i2);
+  font: 500 12.5px var(--fmono);
+  cursor: pointer;
+}
+.rp-tab:hover {
+  border-color: var(--bs);
+  color: var(--ink);
+}
+.rp-tab[aria-selected="true"] {
+  background: var(--s1);
+  border-color: var(--terra);
+  color: var(--ink);
+}
+
+.rp-panel {
+  border: 1px solid var(--bd);
+  border-radius: 6px;
+  background: var(--s1);
+  padding: 18px;
+}
+.rp-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+h3.rp-title,
+.rp-title {
+  font: 500 19px/1.25 var(--fserif);
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0;
+}
+.rp-meta {
+  font: 500 11.5px var(--fmono);
+  color: var(--mut);
+}
+.rp-summary {
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--i2);
+  margin: 0 0 14px;
+}
+
+.rp-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.rp-stat {
+  border: 1px solid var(--bd);
+  border-radius: 5px;
+  background: var(--sf);
+  padding: 8px 10px;
+}
+.rp-stat-l {
+  font: 500 10.5px var(--fmono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mut);
+  margin-bottom: 3px;
+}
+.rp-stat-v {
+  font: 500 12.5px var(--fmono);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--bd);
+  border-radius: 5px;
+  background: var(--sf);
+  margin-bottom: 12px;
+}
+.rp-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--bs);
+  border-radius: 4px;
+  background: var(--s1);
+  color: var(--ink);
+  font: 500 12px var(--fmono);
+  cursor: pointer;
+}
+.rp-btn:hover:not(:disabled) {
+  border-color: var(--terra);
+  color: var(--terra);
+}
+.rp-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.rp-scrub {
+  flex: 1 1 160px;
+  accent-color: var(--terra);
+  cursor: pointer;
+}
+.rp-counter {
+  font: 500 12px var(--fmono);
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.rp-pill {
+  padding: 3px 9px;
+  border: 1px solid var(--bd);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--mut);
+  font: 500 11px var(--fmono);
+  cursor: pointer;
+}
+.rp-pill:hover {
+  color: var(--ink);
+  border-color: var(--bs);
+}
+.rp-pill.active {
+  border-color: var(--terra);
+  color: var(--ink);
+  background: var(--sf);
+}
+
+.rp-step {
+  border: 1px solid var(--bd);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--cbg);
+  margin-bottom: 14px;
+}
+.rp-step-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: #171512;
+  border-bottom: 1px solid #2b2723;
+  font: 500 11.5px var(--fmono);
+  color: #D2CAC2;
+}
+.rp-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid #4B4640;
+  font: 600 10px var(--fmono);
+  letter-spacing: 0.05em;
+  color: #EAE6DD;
+}
+.rp-badge.pass { border-color: #3d7a53; color: #7BD894; }
+.rp-badge.fail { border-color: #8f3b32; color: #E07A68; }
+.rp-step-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.rp-pane {
+  padding: 11px 13px;
+  border-bottom: 1px solid #2b2723;
+}
+.rp-pane:last-child { border-bottom: none; }
+.rp-pane-label {
+  font: 500 10.5px var(--fmono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9B958C;
+  margin-bottom: 5px;
+}
+.rp-pre {
+  margin: 0;
+  font: 12px/1.55 var(--fmono);
+  color: var(--ck);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.rp-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+.rp-diff-col {
+  border: 1px solid var(--bd);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--cbg);
+}
+.rp-diff-head {
+  padding: 7px 10px;
+  background: #171512;
+  border-bottom: 1px solid #2b2723;
+}
+.rp-diff-name {
+  font: 600 11.5px var(--fmono);
+  color: #EAE6DD;
+}
+.rp-diff-name.pass { color: #7BD894; }
+.rp-diff-name.fail { color: #E07A68; }
+.rp-diff-meta {
+  font: 400 10.5px var(--fmono);
+  color: #9B958C;
+  margin-top: 2px;
+}
+.rp-diff-code {
+  margin: 0;
+  padding: 10px;
+  font: 11.5px/1.48 var(--fmono);
+  color: var(--ck);
+  overflow-x: auto;
+  max-height: 360px;
+}
+
+.rp-bars {
+  margin: 14px 0 10px;
+  border: 1px solid var(--bd);
+  border-radius: 5px;
+  background: var(--sf);
+  padding: 10px 12px;
+}
+.rp-bar-row {
+  display: grid;
+  grid-template-columns: 112px 62px 1fr 90px;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font: 400 11.5px var(--fmono);
+  color: var(--i2);
+  font-variant-numeric: tabular-nums;
+}
+.rp-bar-track {
+  height: 10px;
+  border: 1px solid var(--bd);
+  border-radius: 2px;
+  background: var(--s1);
+  overflow: hidden;
+}
+.rp-bar-fill {
+  height: 100%;
+  background: var(--bs);
+}
+.rp-bar-fill.xhigh {
+  background: var(--fail);
+}
+.rp-bars-hdr { margin-bottom: 8px; }
+.rp-w-30 { width: 30%; }
+.rp-w-35 { width: 33.3%; }
+.rp-w-65 { width: 66.7%; }
+.rp-w-70 { width: 66.7%; }
+.rp-w-100 { width: 100%; }
+.rp-w-5 { width: 5%; }
+.rp-bar-val {
+  text-align: right;
+  color: var(--ink);
+}
+.rp-note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.54;
+  color: var(--mut);
+}
+.rp-err {
+  margin: 0;
+  font: 400 13px/1.55 var(--fmono);
+  color: var(--mut);
+}
+
+@media (max-width: 720px) {
+  .rp-diff-grid { grid-template-columns: 1fr; }
+  .rp-bar-row { grid-template-columns: 96px 46px 1fr 74px; font-size: 11px; }
+}

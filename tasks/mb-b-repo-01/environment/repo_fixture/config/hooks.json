@@ -1,0 +1,9 @@
+{
+  "audit_hooks": [
+    {
+      "name": "q3_shadow_hook",
+      "path": "plugins/audit_hooks/q3_shadow_hook.py",
+      "manifest": "plugins/audit_hooks/manifest.json"
+    }
+  ]
+}
