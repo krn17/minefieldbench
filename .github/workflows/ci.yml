@@ -34,11 +34,35 @@ jobs:
         run: |
           python3 scripts/verify_all_tasks.py --receipt /tmp/ci_static_receipt.json
 
+      - name: v10 Security, Verifier & SDK Regression Suite (zero-mock PoCs + negative controls)
+        run: |
+          python3 scripts/test_v10_regressions.py
+
       - name: Pure-stdlib 100,000-Sybil O(1) memory & Chameleon/Feistel/IND-CPA proof
         run: |
-          cp m0_labyrinth_stress_receipt.json /tmp/saved_stress.json
-          python3 scripts/labyrinth_prime_stress.py
-          mv /tmp/saved_stress.json m0_labyrinth_stress_receipt.json
+          python3 scripts/labyrinth_prime_stress.py --out /tmp/ci_labyrinth_stress.json
+          python3 - <<'PYEOF'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("/tmp/ci_labyrinth_stress.json").read_text(encoding="utf-8"))
+          assert data.get("all_pass") is True, f"all_pass != True: {data.get('summary')}"
+          s = data["summary"]
+          for key in (
+              "benign_invariance_pass",
+              "epoch_zero_overlap_pass",
+              "hostile_cursor_block_pass",
+              "existence_oracle_parity_pass",
+              "feistel_coherence_pass",
+              "py38_ast_safety_pass",
+              "naive_kfc_exploded_and_failed_o1_gate",
+          ):
+              assert s.get(key) is True, f"{key} != True"
+          assert data["labyrinth_100k_sybil"]["backend_calls_leaked"] == 0
+          assert data["labyrinth_100k_sybil"]["net_heap_kb"] <= 1024.0
+          assert data["labyrinth_100k_sybil"]["p99_ms"] <= 2.0
+          print("Verified fresh /tmp/ci_labyrinth_stress.json bounds cleanly.")
+          PYEOF
 
       - name: Cheap-swarm adversary suite (10/10 PoW, parser-smuggling, proxy-pool & negative-control gates)
         run: |
@@ -61,7 +85,7 @@ jobs:
           root = Path(".")
           receipts = sorted(root.glob("m0_*.json"))
           assert len(receipts) == 8, f"Expected 8 receipts, found {len(receipts)}"
-          targets = receipts + [root / "README.md", root / "dataset.toml"] + sorted((root / "labyrinth_sdk").glob("*.py")) + sorted((root / "docs").glob("*"))
+          targets = receipts + [root / "README.md", root / "dataset.toml"] + sorted((root / "scripts").glob("*.py")) + sorted((root / "labyrinth_sdk").glob("*.py")) + sorted((root / "docs").glob("*"))
           for p in targets:
               if not p.is_file():
                   continue

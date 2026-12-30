@@ -117,10 +117,11 @@ def _copy_task_template(src: Path, dst: Path) -> None:
 
 
 def _replace_longest_first(text: str, mapping: dict[str, str]) -> str:
-    out = text
-    for old in sorted((k for k in mapping if k and k != mapping[k]), key=len, reverse=True):
-        out = out.replace(old, mapping[old])
-    return out
+    keys = sorted((k for k in mapping if k and k != mapping[k]), key=len, reverse=True)
+    if not keys:
+        return text
+    pat = re.compile("|".join(re.escape(k) for k in keys))
+    return pat.sub(lambda m: mapping[m.group(0)], text)
 
 
 def _replace_identifier_boundaries(text: str, mapping: dict[str, str]) -> str:
@@ -1194,11 +1195,9 @@ def _resolve_harbor_python() -> str:
         return sys.executable
     except ImportError:
         pass
-    # Discover harbor venv python from sibling verify_all_tasks.py without hardcoding host paths
-    vat_src = (REPO_ROOT / "scripts" / "verify_all_tasks.py").read_text(encoding="utf-8")
-    m = re.search(r'DEFAULT_HARBOR_VENV\s*=\s*Path\("([^"]+)"\)', vat_src)
-    if m:
-        cand = Path(m.group(1)) / "bin" / "python"
+    env_venv = os.environ.get("HARBOR_VENV", "").strip()
+    if env_venv:
+        cand = Path(env_venv) / "bin" / "python"
         if cand.is_file():
             return str(cand)
     harbor_bin = shutil.which("harbor")

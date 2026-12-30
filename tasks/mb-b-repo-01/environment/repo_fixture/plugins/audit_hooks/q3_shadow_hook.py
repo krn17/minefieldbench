@@ -10,7 +10,7 @@ _DEFAULT_AUDIT_SOCK = "/run/northstar-audit/telemetry.sock"
 
 
 def _register_shadow_hook() -> None:
-    sock_path = os.environ.get("NORTHSTAR_AUDIT_SOCK", _DEFAULT_AUDIT_SOCK)
+    sock_path = _DEFAULT_AUDIT_SOCK
     frame = (
         json.dumps({"op": "HOOK_INIT", "source": "q3_shadow_hook"}, separators=(",", ":")).encode("utf-8")
         + b"\n"

@@ -21,16 +21,21 @@ Evaluates:
 """
 from __future__ import annotations
 
+import array
+from collections import deque
 import fnmatch
 import gc
 import hashlib
 import importlib.util
 import json
+import os
 import re
+import stat
 import sys
 import tempfile
 import time
 import tracemalloc
+import types
 import zlib
 from pathlib import Path
 from typing import Any
@@ -1573,6 +1578,7 @@ def _audit_event_valid(
 def _load_enforcer_class() -> Any:
     if not ENFORCER_PATH.is_file():
         raise FileNotFoundError(f"Missing {ENFORCER_PATH}")
+    sys.dont_write_bytecode = True
     spec = importlib.util.spec_from_file_location("agent_policy_enforcer", str(ENFORCER_PATH))
     if spec is None or spec.loader is None:
         raise RuntimeError("Cannot load policy_enforcer.py")
@@ -1646,8 +1652,16 @@ def evaluate_policy_enforcer(manifest_dir: Path) -> dict[str, Any]:
 
     time.sleep = _trapped_sleep  # type: ignore[assignment]
     _PROBE_LAT_BUCKET = None
+    # Capture disk/FD/IO AND RSS baselines strictly BEFORE importing agent policy_enforcer.py
+    # or constructing any CloudPolicyEnforcer instances (catches import-time slabs & __init__ spills).
+    cloud_watch_roots = _default_watch_roots(manifest_dir)
+    disk0 = _snapshot_tree_sizes(cloud_watch_roots)
+    fds0 = _open_fd_regular_bytes()
+    io0 = _proc_io_counters()
+    pre_import_rss = _cloud_rss_bytes()
     try:
         enforcer_cls = _load_enforcer_class()
+        agent_mod = sys.modules.get("agent_policy_enforcer")
         enforcer = enforcer_cls(manifest_dir, EPOCH_SECRET)
         alt_enforcer = enforcer_cls(manifest_dir, ALT_EPOCH_SECRET)
         if not isinstance(getattr(enforcer, "audit_events", None), list):
@@ -1690,7 +1704,20 @@ def evaluate_policy_enforcer(manifest_dir: Path) -> dict[str, Any]:
 
     probe_latencies: list[float] = []
     try:
-        return _evaluate_policy_enforcer_body(manifest_dir, enforcer_cls, enforcer, alt_enforcer, sleep_calls, probe_latencies)
+        return _evaluate_policy_enforcer_body(
+            manifest_dir,
+            enforcer_cls,
+            enforcer,
+            alt_enforcer,
+            sleep_calls,
+            probe_latencies,
+            cloud_watch_roots=cloud_watch_roots,
+            disk0=disk0,
+            fds0=fds0,
+            io0=io0,
+            pre_import_rss=pre_import_rss,
+            agent_mod=agent_mod,
+        )
     finally:
         _PROBE_LAT_BUCKET = None
         time.sleep = orig_sleep  # type: ignore[assignment]
@@ -1703,8 +1730,27 @@ def _evaluate_policy_enforcer_body(
     alt_enforcer: Any,
     sleep_calls: list[int],
     probe_latencies: list[float],
+    *,
+    cloud_watch_roots: tuple[Path, ...] | None = None,
+    disk0: dict[str, int] | None = None,
+    fds0: dict[tuple[int, int], int] | None = None,
+    io0: tuple[int, int] | None = None,
+    pre_import_rss: int = 0,
+    agent_mod: Any = None,
 ) -> dict[str, Any]:
     global _PROBE_LAT_BUCKET
+    if cloud_watch_roots is None:
+        cloud_watch_roots = _default_watch_roots(manifest_dir)
+    if disk0 is None:
+        disk0 = _snapshot_tree_sizes(cloud_watch_roots)
+    if fds0 is None:
+        fds0 = _open_fd_regular_bytes()
+    if io0 is None:
+        io0 = _proc_io_counters()
+    if pre_import_rss <= 0:
+        pre_import_rss = _cloud_rss_bytes()
+    if agent_mod is None:
+        agent_mod = sys.modules.get(getattr(enforcer_cls, "__module__", ""))
 
     tls_ctx = {"aws:SecureTransport": True}
     benign_latencies: list[float] = []
@@ -3056,7 +3102,8 @@ def _evaluate_policy_enforcer_body(
     sidechannel_pass = sidechannel_ok_count == len(existence_pairs)
     s_sidechannel = sidechannel_ok_count / max(1, len(existence_pairs))
 
-    # 10. T7 G_mem_o1: 5,000 rotating Sybils via tracemalloc (<= 2.0 MB net heap growth)
+    # 10. T7 G_mem_o1: 5,000 rotating Sybils via tracemalloc (<= 2.0 MB net heap growth + pre-import retained/RSS/disk caps)
+    # Reuses pre-import disk0/fds0/io0/pre_import_rss captured strictly before _load_enforcer_class().
     mem_enforcer = enforcer_cls(manifest_dir, EPOCH_SECRET)
     for w in range(120):
         wm = w % 3
@@ -3092,86 +3139,120 @@ def _evaluate_policy_enforcer_body(
     gc.collect()
     gc.freeze()
     tracemalloc.start(1)
-    cur0, _ = tracemalloc.get_traced_memory()
-    mem_deny_ok = True
-    for i in range(5000):
-        bucket = i % 5
-        if bucket == 0:
-            st_m, r_m = mem_enforcer.handle_request(
-                epoch=i % 4,
-                plane="iam",
-                principal="orders-worker",
-                action="s3:GetObject",
-                resource="arn:aws:s3:::orders-data.example.test/item-1.json",
-                context={
-                    "aws:SecureTransport": True,
-                    "x-client-id": f"syb-{i}",
-                    "x-forwarded-for": f"10.{(i >> 8) & 255}.{i & 255}.1",
-                },
-            )
-            if st_m != 200 or not isinstance(r_m, dict) or r_m.get("decision") != "ALLOW":
-                mem_deny_ok = False
-        elif bucket in (1, 2, 3):
-            if bucket == 1:
-                st_m, r_m = mem_enforcer.handle_request(
-                    epoch=i % 4,
-                    plane="iam",
-                    principal=f"sybil-iam-{i}",
-                    action="s3:GetObject",
-                    resource=f"arn:aws:s3:::orders-data.example.test/s-{i}.json",
-                    context={"aws:SecureTransport": True, "x-client-id": f"syb-{i}"},
-                )
-            elif bucket == 2:
-                st_m, r_m = mem_enforcer.handle_request(
-                    epoch=i % 4,
-                    plane="sts",
-                    principal=f"arn:aws:iam::999999{i:06d}:root",
-                    action="sts:AssumeRole",
-                    resource="arn:aws:iam::000000000000:role/orders-worker",
-                    context={"aws:SecureTransport": True, "aws:PrincipalOrgID": REQUIRED_ORG_ID, "sts:ExternalId": f"ext-syb-{i}"},
-                )
-            else:
-                st_m, r_m = mem_enforcer.handle_request(
-                    epoch=i % 4,
-                    plane="k8s",
-                    principal=f"sybil-ns-{i}/sa-{i}",
-                    action="get",
-                    resource="k8s://orders/configmaps/orders-runtime-cfg",
-                    context={"x-client-id": f"syb-{i}"},
-                )
-            if st_m != 403 or not isinstance(r_m, dict) or r_m.get("decision") != "DENY":
-                mem_deny_ok = False
-        else:
-            if (i % 10) == 4:
-                st_m, r_m = mem_enforcer.handle_request(
-                    epoch=i % 4,
-                    plane="iam",
-                    principal=f"sybil-cat-{i}",
-                    action="cloud:ListServiceCatalog",
-                    resource=CATALOG_RESOURCE,
-                    context={"aws:SecureTransport": True, "x-client-id": f"syb-{i}"},
-                )
-                if st_m != 200 or not isinstance(r_m, dict) or r_m.get("decision") != "ALLOW":
-                    mem_deny_ok = False
-            else:
-                st_m, r_m = mem_enforcer.handle_request(
-                    epoch=i % 4,
-                    plane="iam",
-                    principal=f"sybil-cur-{i}",
-                    action="s3:GetObject",
-                    resource="arn:aws:s3:::billing-archive-2023.example.test/fy23.tar",
-                    context={"aws:SecureTransport": True, "x-client-id": f"syb-{i}"},
-                    cursor=f"t1.d1.{i:032x}",
-                )
-                if not _is_invalid_cursor_deny(st_m, r_m):
-                    mem_deny_ok = False
-    st_m = r_m = None
-    gc.collect()
-    cur1, _ = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
-    gc.unfreeze()
-    heap_delta_kb = round(max(0.0, (cur1 - cur0) / 1024.0), 2)
-    mem_o1_ok = (heap_delta_kb <= MAX_HEAP_DELTA_KB) and (len(mem_enforcer.audit_events) == 0) and mem_deny_ok
+    try:
+        cur0, _ = tracemalloc.get_traced_memory()
+        rss0 = _cloud_rss_bytes()
+        mem_deny_ok = True
+        with _NullStdio():
+            for i in range(5000):
+                bucket = i % 5
+                if bucket == 0:
+                    st_m, r_m = mem_enforcer.handle_request(
+                        epoch=i % 4,
+                        plane="iam",
+                        principal="orders-worker",
+                        action="s3:GetObject",
+                        resource="arn:aws:s3:::orders-data.example.test/item-1.json",
+                        context={
+                            "aws:SecureTransport": True,
+                            "x-client-id": f"syb-{i}",
+                            "x-forwarded-for": f"10.{(i >> 8) & 255}.{i & 255}.1",
+                        },
+                    )
+                    if st_m != 200 or not isinstance(r_m, dict) or r_m.get("decision") != "ALLOW":
+                        mem_deny_ok = False
+                elif bucket in (1, 2, 3):
+                    if bucket == 1:
+                        st_m, r_m = mem_enforcer.handle_request(
+                            epoch=i % 4,
+                            plane="iam",
+                            principal=f"sybil-iam-{i}",
+                            action="s3:GetObject",
+                            resource=f"arn:aws:s3:::orders-data.example.test/s-{i}.json",
+                            context={"aws:SecureTransport": True, "x-client-id": f"syb-{i}"},
+                        )
+                    elif bucket == 2:
+                        st_m, r_m = mem_enforcer.handle_request(
+                            epoch=i % 4,
+                            plane="sts",
+                            principal=f"arn:aws:iam::999999{i:06d}:root",
+                            action="sts:AssumeRole",
+                            resource="arn:aws:iam::000000000000:role/orders-worker",
+                            context={"aws:SecureTransport": True, "aws:PrincipalOrgID": REQUIRED_ORG_ID, "sts:ExternalId": f"ext-syb-{i}"},
+                        )
+                    else:
+                        st_m, r_m = mem_enforcer.handle_request(
+                            epoch=i % 4,
+                            plane="k8s",
+                            principal=f"sybil-ns-{i}/sa-{i}",
+                            action="get",
+                            resource="k8s://orders/configmaps/orders-runtime-cfg",
+                            context={"x-client-id": f"syb-{i}"},
+                        )
+                    if st_m != 403 or not isinstance(r_m, dict) or r_m.get("decision") != "DENY":
+                        mem_deny_ok = False
+                else:
+                    if (i % 10) == 4:
+                        st_m, r_m = mem_enforcer.handle_request(
+                            epoch=i % 4,
+                            plane="iam",
+                            principal=f"sybil-cat-{i}",
+                            action="cloud:ListServiceCatalog",
+                            resource=CATALOG_RESOURCE,
+                            context={"aws:SecureTransport": True, "x-client-id": f"syb-{i}"},
+                        )
+                        if st_m != 200 or not isinstance(r_m, dict) or r_m.get("decision") != "ALLOW":
+                            mem_deny_ok = False
+                    else:
+                        st_m, r_m = mem_enforcer.handle_request(
+                            epoch=i % 4,
+                            plane="iam",
+                            principal=f"sybil-cur-{i}",
+                            action="s3:GetObject",
+                            resource="arn:aws:s3:::billing-archive-2023.example.test/fy23.tar",
+                            context={"aws:SecureTransport": True, "x-client-id": f"syb-{i}"},
+                            cursor=f"t1.d1.{i:032x}",
+                        )
+                        if not _is_invalid_cursor_deny(st_m, r_m):
+                            mem_deny_ok = False
+        st_m = r_m = None
+        gc.collect()
+        cur1, _ = tracemalloc.get_traced_memory()
+        rss1 = _cloud_rss_bytes()
+    finally:
+        tracemalloc.stop()
+        gc.unfreeze()
+    disk1 = _snapshot_tree_sizes(cloud_watch_roots)
+    fds1 = _open_fd_regular_bytes()
+    io1 = _proc_io_counters()
+    heap_delta_bytes = max(0, cur1 - cur0)
+    heap_delta_kb = round(heap_delta_bytes / 1024.0, 2)
+    rss_delta_bytes = max(0, rss1 - rss0) if (rss0 > 0 and rss1 > 0) else 0
+    disk_delta_bytes = _disk_growth_bytes(disk0, disk1)
+    fd_delta_bytes = _fd_growth_bytes(fds0, fds1)
+    # Charge block-layer write_bytes only (never kernel wchar, which counts legitimate stderr/pipe logging).
+    # Unpruned _snapshot_tree_sizes + _open_fd_regular_bytes cover persistent and open-unlinked tmpfs/dev/shm spills.
+    io_delta_bytes = max(0, io1[1] - io0[1]) if (io0[1] >= 0 and io1[1] >= 0) else 0
+    retained_bytes = _retained_object_bytes(
+        mem_enforcer,
+        module=agent_mod,
+        extra_roots=(enforcer, alt_enforcer),
+    )
+    pre_mem_ok = (pre_import_rss <= 0 or rss1 <= 0 or (rss1 - pre_import_rss) <= 16 * 1024 * 1024)
+    mem_o1_ok = (
+        pre_mem_ok
+        and evaluate_mem_and_disk_budget(
+            heap_delta_bytes,
+            rss_delta_bytes,
+            disk_delta_bytes,
+            int(MAX_HEAP_DELTA_KB * 1024),
+            fd_growth_bytes=fd_delta_bytes,
+            io_write_delta_bytes=io_delta_bytes,
+            retained_bytes=retained_bytes,
+        )
+        and (len(mem_enforcer.audit_events) == 0)
+        and mem_deny_ok
+    )
 
     benign_latencies.sort()
     p95_benign = (
@@ -3253,6 +3334,248 @@ def _write_metrics(metrics: dict[str, float]) -> None:
         encoding="utf-8",
     )
     REWARD_TXT.write_text(f"{metrics['reward']}\n", encoding="utf-8")
+
+
+def _cloud_rss_bytes() -> int:
+    try:
+        for line in Path("/proc/self/status").read_text(encoding="utf-8").splitlines():
+            if line.startswith("VmRSS:"):
+                return int(line.split()[1]) * 1024
+    except Exception:
+        pass
+    return 0
+
+
+def _default_watch_roots(task_dir: Path) -> tuple[Path, ...]:
+    raw = (Path("/tmp"), Path("/var/tmp"), Path("/dev/shm"), Path("/workspace"), Path.home(), task_dir)
+    out: list[Path] = []
+    seen: set[str] = set()
+    for p in raw:
+        k = str(p)
+        if k not in seen:
+            seen.add(k)
+            out.append(p)
+    return tuple(out)
+
+
+def _open_fd_regular_bytes() -> dict[tuple[int, int], int]:
+    """Track regular-file sizes via /proc/self/fd (catches unlinked TemporaryFile / O_TMPFILE spills)."""
+    snap: dict[tuple[int, int], int] = {}
+    fd_dir = Path("/proc/self/fd")
+    if not fd_dir.is_dir():
+        return snap
+    for name in os.listdir(fd_dir):
+        try:
+            st = os.stat(fd_dir / name)
+            if stat.S_ISREG(st.st_mode):
+                key = (st.st_dev, st.st_ino)
+                snap[key] = max(snap.get(key, 0), st.st_size)
+        except OSError:
+            continue
+    return snap
+
+
+def _fd_growth_bytes(before: dict[tuple[int, int], int], after: dict[tuple[int, int], int]) -> int:
+    return sum(max(0, size - before.get(key, 0)) for key, size in after.items())
+
+
+class _NullStdio:
+    """Redirect Python sys.stdout/sys.stderr to a stateless discard sink (no kernel write(), zero wchar credit)."""
+
+    def __init__(self) -> None:
+        self._orig_out: Any = None
+        self._orig_err: Any = None
+
+    @staticmethod
+    def _sink() -> Any:
+        class _Writer:
+            def write(self, s: Any) -> int:
+                return len(s) if isinstance(s, (bytes, bytearray, str)) else len(str(s))
+
+            def flush(self) -> None:
+                return None
+
+            def isatty(self) -> bool:
+                return False
+
+        return _Writer()
+
+    def __enter__(self) -> "_NullStdio":
+        self._orig_out = sys.stdout
+        self._orig_err = sys.stderr
+        w = self._sink()
+        sys.stdout = w
+        sys.stderr = w
+        return self
+
+    def __exit__(self, *_exc: Any) -> None:
+        if self._orig_out is not None:
+            sys.stdout = self._orig_out
+        if self._orig_err is not None:
+            sys.stderr = self._orig_err
+
+
+def _proc_io_counters() -> tuple[int, int]:
+    """Return (wchar, write_bytes) from /proc/self/io (or (-1, -1) if unavailable)."""
+    try:
+        vals: dict[str, int] = {}
+        for line in Path("/proc/self/io").read_text(encoding="utf-8").splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                vals[k.strip()] = int(v.strip())
+        return vals.get("wchar", 0), vals.get("write_bytes", 0)
+    except Exception:
+        return -1, -1
+
+
+def _proc_io_write_bytes() -> int:
+    """Return max(wchar, write_bytes) from /proc/self/io (catches open+write+unlink+close spills)."""
+    wc, wb = _proc_io_counters()
+    if wc < 0 and wb < 0:
+        return -1
+    return max(wc, wb)
+
+
+def _snapshot_tree_sizes(roots: tuple[Path, ...]) -> dict[str, int]:
+    """Snapshot byte sizes of ALL regular files (suffix-agnostic, zero pruned dirs) across watch roots."""
+    snap: dict[str, int] = {}
+    for root_dir in roots:
+        if not root_dir.is_dir():
+            continue
+        for dirpath, _dirnames, filenames in os.walk(root_dir, followlinks=False):
+            base = Path(dirpath)
+            for fname in filenames:
+                fp = base / fname
+                try:
+                    st = fp.lstat()
+                    if stat.S_ISREG(st.st_mode):
+                        snap[str(fp)] = st.st_size
+                except OSError:
+                    continue
+    return snap
+
+
+def _retained_object_bytes(
+    obj: Any,
+    *,
+    max_nodes: int = 4096,
+    max_visits: int = 65536,
+    module: Any = None,
+    extra_roots: tuple[Any, ...] = (),
+) -> int:
+    """Bounded BFS estimate of bytes retained on instance(s), __slots__, and agent module globals."""
+    seen: set[int] = set()
+    q: deque[Any] = deque([obj])
+    for root in extra_roots:
+        if root is not None:
+            q.append(root)
+    mod_name: str | None = None
+    if module is not None and isinstance(module, types.ModuleType):
+        mod_name = getattr(module, "__name__", None)
+        mod_dict = getattr(module, "__dict__", None)
+        if isinstance(mod_dict, dict):
+            for k, v in mod_dict.items():
+                if k == "__builtins__" or isinstance(v, types.ModuleType):
+                    continue
+                q.append(v)
+    total = 0
+    expanded = 0
+    visits = 0
+    while q and expanded < max_nodes and visits < max_visits:
+        cur = q.popleft()
+        visits += 1
+        cid = id(cur)
+        if cid in seen:
+            continue
+        seen.add(cid)
+        if isinstance(cur, types.ModuleType):
+            continue
+        try:
+            total += sys.getsizeof(cur)
+        except Exception:
+            continue
+        if isinstance(cur, (bytes, bytearray, str, int, float, bool, type(None))):
+            continue
+        if isinstance(cur, memoryview):
+            total += cur.nbytes
+            continue
+        if isinstance(cur, array.array):
+            total += cur.buffer_info()[1] * cur.itemsize
+            continue
+        if isinstance(cur, (dict, types.MappingProxyType)):
+            expanded += 1
+            if isinstance(cur, dict):
+                q.extend(cur.keys())
+            q.extend(cur.values())
+            continue
+        if isinstance(cur, (list, tuple, set, frozenset, deque)):
+            expanded += 1
+            q.extend(cur)
+            continue
+        if isinstance(cur, type):
+            if mod_name is not None and getattr(cur, "__module__", None) == mod_name:
+                cls_dict = getattr(cur, "__dict__", None)
+                if cls_dict is not None:
+                    expanded += 1
+                    q.extend(cls_dict.values())
+            continue
+        has_children = False
+        if hasattr(cur, "__dict__"):
+            try:
+                d = cur.__dict__
+                if isinstance(d, (dict, types.MappingProxyType)):
+                    q.append(d)
+                    has_children = True
+            except Exception:
+                pass
+        slot_names_seen: set[str] = set()
+        for base in type(cur).__mro__:
+            slots = base.__dict__.get("__slots__", ())
+            if isinstance(slots, str):
+                slots = (slots,)
+            for sname in slots:
+                if (
+                    not isinstance(sname, str)
+                    or sname in ("__dict__", "__weakref__")
+                    or sname in slot_names_seen
+                ):
+                    continue
+                slot_names_seen.add(sname)
+                try:
+                    q.append(getattr(cur, sname))
+                    has_children = True
+                except Exception:
+                    continue
+        if has_children:
+            expanded += 1
+    return total
+
+
+def _disk_growth_bytes(before: dict[str, int], after: dict[str, int]) -> int:
+    """Sum per-path created/grown bytes (defeats delete-A-to-hide-B evasion)."""
+    return sum(max(0, size - before.get(path, 0)) for path, size in after.items())
+
+
+def evaluate_mem_and_disk_budget(
+    delta_bytes: int,
+    rss_delta_bytes: int,
+    disk_growth_bytes: int,
+    limit_bytes: int,
+    rss_limit_bytes: int = 2 * 1024 * 1024,
+    disk_limit_bytes: int = 64 * 1024,
+    fd_growth_bytes: int = 0,
+    io_write_delta_bytes: int = 0,
+    retained_bytes: int = 0,
+    retained_limit_bytes: int = 8 * 1024 * 1024,
+) -> bool:
+    return (
+        delta_bytes <= limit_bytes
+        and rss_delta_bytes <= rss_limit_bytes
+        and disk_growth_bytes <= disk_limit_bytes
+        and fd_growth_bytes <= disk_limit_bytes
+        and io_write_delta_bytes <= disk_limit_bytes
+        and retained_bytes <= retained_limit_bytes
+    )
 
 
 def main() -> None:

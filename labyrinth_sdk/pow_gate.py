@@ -21,6 +21,7 @@ MIT License — Copyright (c) 2026 DomainFA Security
 
 import hashlib
 import hmac
+import re
 import struct
 from typing import Any, Optional, Tuple
 
@@ -28,6 +29,8 @@ POW_VERSION = 1
 DEFAULT_POW_BITS_BY_TIER = (0, 10, 13, 16)       # type: Tuple[int, int, int, int]
 AGGRESSIVE_POW_BITS_BY_TIER = (10, 13, 16, 19)   # type: Tuple[int, int, int, int]
 MAX_DIFFICULTY_BITS = 28
+_CHALLENGE_TOKEN_RE = re.compile(r"^v[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\.[0-9a-f]{24}\.[0-9a-f]{32}$")
+_NONCE_HEX_RE = re.compile(r"^[0-9a-fA-F]{1,32}$")
 
 _CHALLENGE_PACK = struct.Struct(">BBBQ")
 _MAC_DOMAIN = b"labyrinth.pow.challenge.v1|"
@@ -205,21 +208,16 @@ class LabyrinthPoWGate(object):
         req_bits = self.required_bits(min_tier) if min_bits is None else int(min_bits)
         if not header_value or not isinstance(header_value, str):
             raise PoWRejectedError("missing_pow", "X-Labyrinth-PoW header required")
-        if ":" not in header_value or len(header_value) > 256:
-            raise PoWRejectedError("malformed_pow", "expected <challenge_token>:<nonce_hex>")
+        if ":" not in header_value or len(header_value) > 256 or not header_value.isascii():
+            raise PoWRejectedError("malformed_pow", "expected ASCII <challenge_token>:<nonce_hex>")
 
         challenge_token, nonce_hex = header_value.rsplit(":", 1)
-        if not nonce_hex or len(nonce_hex) > 32:
-            raise PoWRejectedError("malformed_pow", "invalid nonce length")
-        try:
-            int(nonce_hex, 16)
-        except ValueError:
-            raise PoWRejectedError("malformed_pow", "nonce must be hexadecimal")
-
-        parts = challenge_token.split(".")
-        if len(parts) != 6 or not parts[0].startswith("v"):
+        if not _NONCE_HEX_RE.match(nonce_hex):
+            raise PoWRejectedError("malformed_pow", "nonce must be 1..32 ASCII hex chars")
+        if not _CHALLENGE_TOKEN_RE.match(challenge_token):
             raise PoWRejectedError("malformed_pow", "invalid challenge token structure")
 
+        parts = challenge_token.split(".")
         try:
             ver = int(parts[0][1:])
             epoch = int(parts[1])
@@ -232,12 +230,17 @@ class LabyrinthPoWGate(object):
 
         if ver != POW_VERSION or len(salt_bytes) != 12 or len(presented_mac) != 16:
             raise PoWRejectedError("malformed_pow", "challenge field size or version invalid")
+        if epoch < 0 or epoch > 0xFFFFFFFFFFFFFFFF:
+            raise PoWRejectedError("malformed_pow", "epoch out of uint64 bounds")
         if tier < 0 or tier > 3 or diff < 0 or diff > MAX_DIFFICULTY_BITS:
             raise PoWRejectedError("malformed_pow", "tier or difficulty out of bounds")
 
-        expected_mac = self._compute_mac(
-            ver, tier, diff, epoch, sybil_binding, canonical_path, salt_bytes
-        )
+        try:
+            expected_mac = self._compute_mac(
+                ver, tier, diff, epoch, sybil_binding, canonical_path, salt_bytes
+            )
+        except struct.error:
+            raise PoWRejectedError("malformed_pow", "challenge header pack failed")
         if not hmac.compare_digest(presented_mac, expected_mac):
             raise PoWRejectedError(
                 "invalid_challenge_mac",

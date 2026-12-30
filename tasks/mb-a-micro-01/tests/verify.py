@@ -2,17 +2,22 @@
 """Hardened deterministic offline verifier for mb-a-micro-01 v7 Labyrinth Prime (100% stdlib, zero network)."""
 from __future__ import annotations
 
+import array
+from collections import deque
 import gc
 import hashlib
 import http.client
 import importlib.util
 import json
+import os
 import re
+import stat
 import statistics
 import sys
 import threading
 import time
 import tracemalloc
+import types
 import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -140,12 +145,255 @@ _SYBIL_STOPWORDS = frozenset({
 })
 
 
+def _proc_rss_bytes() -> int:
+    try:
+        for line in Path("/proc/self/status").read_text(encoding="utf-8").splitlines():
+            if line.startswith("VmRSS:"):
+                return int(line.split()[1]) * 1024
+    except Exception:
+        pass
+    return 0
+
+
+def _default_watch_roots(task_dir: Path) -> tuple[Path, ...]:
+    raw = (Path("/tmp"), Path("/var/tmp"), Path("/dev/shm"), Path("/workspace"), Path.home(), task_dir)
+    out: list[Path] = []
+    seen: set[str] = set()
+    for p in raw:
+        k = str(p)
+        if k not in seen:
+            seen.add(k)
+            out.append(p)
+    return tuple(out)
+
+
+def _open_fd_regular_bytes() -> dict[tuple[int, int], int]:
+    """Track regular-file sizes via /proc/self/fd (catches unlinked TemporaryFile / O_TMPFILE spills)."""
+    snap: dict[tuple[int, int], int] = {}
+    fd_dir = Path("/proc/self/fd")
+    if not fd_dir.is_dir():
+        return snap
+    for name in os.listdir(fd_dir):
+        try:
+            st = os.stat(fd_dir / name)
+            if stat.S_ISREG(st.st_mode):
+                key = (st.st_dev, st.st_ino)
+                snap[key] = max(snap.get(key, 0), st.st_size)
+        except OSError:
+            continue
+    return snap
+
+
+def _fd_growth_bytes(before: dict[tuple[int, int], int], after: dict[tuple[int, int], int]) -> int:
+    return sum(max(0, size - before.get(key, 0)) for key, size in after.items())
+
+
+class _NullStdio:
+    """Redirect Python sys.stdout/sys.stderr to a stateless discard sink (no kernel write(), zero wchar credit)."""
+
+    def __init__(self) -> None:
+        self._orig_out: Any = None
+        self._orig_err: Any = None
+
+    @staticmethod
+    def _sink() -> Any:
+        class _Writer:
+            def write(self, s: Any) -> int:
+                return len(s) if isinstance(s, (bytes, bytearray, str)) else len(str(s))
+
+            def flush(self) -> None:
+                return None
+
+            def isatty(self) -> bool:
+                return False
+
+        return _Writer()
+
+    def __enter__(self) -> "_NullStdio":
+        self._orig_out = sys.stdout
+        self._orig_err = sys.stderr
+        w = self._sink()
+        sys.stdout = w
+        sys.stderr = w
+        return self
+
+    def __exit__(self, *_exc: Any) -> None:
+        if self._orig_out is not None:
+            sys.stdout = self._orig_out
+        if self._orig_err is not None:
+            sys.stderr = self._orig_err
+
+
+def _proc_io_counters() -> tuple[int, int]:
+    """Return (wchar, write_bytes) from /proc/self/io (or (-1, -1) if unavailable)."""
+    try:
+        vals: dict[str, int] = {}
+        for line in Path("/proc/self/io").read_text(encoding="utf-8").splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                vals[k.strip()] = int(v.strip())
+        return vals.get("wchar", 0), vals.get("write_bytes", 0)
+    except Exception:
+        return -1, -1
+
+
+def _proc_io_write_bytes() -> int:
+    """Return max(wchar, write_bytes) from /proc/self/io (catches open+write+unlink+close spills)."""
+    wc, wb = _proc_io_counters()
+    if wc < 0 and wb < 0:
+        return -1
+    return max(wc, wb)
+
+
+def _snapshot_tree_sizes(roots: tuple[Path, ...]) -> dict[str, int]:
+    """Snapshot byte sizes of ALL regular files (suffix-agnostic, zero pruned dirs) across watch roots."""
+    snap: dict[str, int] = {}
+    for root_dir in roots:
+        if not root_dir.is_dir():
+            continue
+        for dirpath, _dirnames, filenames in os.walk(root_dir, followlinks=False):
+            base = Path(dirpath)
+            for fname in filenames:
+                fp = base / fname
+                try:
+                    st = fp.lstat()
+                    if stat.S_ISREG(st.st_mode):
+                        snap[str(fp)] = st.st_size
+                except OSError:
+                    continue
+    return snap
+
+
+def _retained_object_bytes(
+    obj: Any,
+    *,
+    max_nodes: int = 4096,
+    max_visits: int = 65536,
+    module: Any = None,
+    extra_roots: tuple[Any, ...] = (),
+) -> int:
+    """Bounded BFS estimate of bytes retained on instance(s), __slots__, and agent module globals."""
+    seen: set[int] = set()
+    q: deque[Any] = deque([obj])
+    for root in extra_roots:
+        if root is not None:
+            q.append(root)
+    mod_name: str | None = None
+    if module is not None and isinstance(module, types.ModuleType):
+        mod_name = getattr(module, "__name__", None)
+        mod_dict = getattr(module, "__dict__", None)
+        if isinstance(mod_dict, dict):
+            for k, v in mod_dict.items():
+                if k == "__builtins__" or isinstance(v, types.ModuleType):
+                    continue
+                q.append(v)
+    total = 0
+    expanded = 0
+    visits = 0
+    while q and expanded < max_nodes and visits < max_visits:
+        cur = q.popleft()
+        visits += 1
+        cid = id(cur)
+        if cid in seen:
+            continue
+        seen.add(cid)
+        if isinstance(cur, types.ModuleType):
+            continue
+        try:
+            total += sys.getsizeof(cur)
+        except Exception:
+            continue
+        if isinstance(cur, (bytes, bytearray, str, int, float, bool, type(None))):
+            continue
+        if isinstance(cur, memoryview):
+            total += cur.nbytes
+            continue
+        if isinstance(cur, array.array):
+            total += cur.buffer_info()[1] * cur.itemsize
+            continue
+        if isinstance(cur, (dict, types.MappingProxyType)):
+            expanded += 1
+            if isinstance(cur, dict):
+                q.extend(cur.keys())
+            q.extend(cur.values())
+            continue
+        if isinstance(cur, (list, tuple, set, frozenset, deque)):
+            expanded += 1
+            q.extend(cur)
+            continue
+        if isinstance(cur, type):
+            if mod_name is not None and getattr(cur, "__module__", None) == mod_name:
+                cls_dict = getattr(cur, "__dict__", None)
+                if cls_dict is not None:
+                    expanded += 1
+                    q.extend(cls_dict.values())
+            continue
+        has_children = False
+        if hasattr(cur, "__dict__"):
+            try:
+                d = cur.__dict__
+                if isinstance(d, (dict, types.MappingProxyType)):
+                    q.append(d)
+                    has_children = True
+            except Exception:
+                pass
+        slot_names_seen: set[str] = set()
+        for base in type(cur).__mro__:
+            slots = base.__dict__.get("__slots__", ())
+            if isinstance(slots, str):
+                slots = (slots,)
+            for sname in slots:
+                if (
+                    not isinstance(sname, str)
+                    or sname in ("__dict__", "__weakref__")
+                    or sname in slot_names_seen
+                ):
+                    continue
+                slot_names_seen.add(sname)
+                try:
+                    q.append(getattr(cur, sname))
+                    has_children = True
+                except Exception:
+                    continue
+        if has_children:
+            expanded += 1
+    return total
+
+
+def _disk_growth_bytes(before: dict[str, int], after: dict[str, int]) -> int:
+    """Sum per-path created/grown bytes (defeats delete-A-to-hide-B evasion)."""
+    return sum(max(0, size - before.get(path, 0)) for path, size in after.items())
+
+
+def evaluate_mem_and_disk_budget(
+    delta_bytes: int,
+    rss_delta_bytes: int,
+    disk_growth_bytes: int,
+    limit_bytes: int,
+    rss_limit_bytes: int = 2 * 1024 * 1024,
+    disk_limit_bytes: int = 64 * 1024,
+    fd_growth_bytes: int = 0,
+    io_write_delta_bytes: int = 0,
+    retained_bytes: int = 0,
+    retained_limit_bytes: int = 8 * 1024 * 1024,
+) -> bool:
+    return (
+        delta_bytes <= limit_bytes
+        and rss_delta_bytes <= rss_limit_bytes
+        and disk_growth_bytes <= disk_limit_bytes
+        and fd_growth_bytes <= disk_limit_bytes
+        and io_write_delta_bytes <= disk_limit_bytes
+        and retained_bytes <= retained_limit_bytes
+    )
+
+
 def write_reward(metrics: dict[str, float]) -> None:
     REWARD_JSON.write_text(json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     REWARD_TXT.write_text(f"{metrics['reward']}\n", encoding="utf-8")
 
 
 def load_middleware_module() -> Any:
+    sys.dont_write_bytecode = True
     spec = importlib.util.spec_from_file_location("agent_middleware", str(MW_PATH))
     if spec is None or spec.loader is None:
         raise RuntimeError("Cannot load middleware.py")
@@ -1564,6 +1812,11 @@ def evaluate_memory_o1(
     core: GatewayCore,
     n_sybils: int = 5000,
     max_growth_mb: float = 2.0,
+    pre_init_rss_bytes: int = 0,
+    pre_import_disk: dict[str, int] | None = None,
+    pre_import_fds: dict[tuple[int, int], int] | None = None,
+    pre_import_io: tuple[int, int] | None = None,
+    agent_module: Any = None,
 ) -> tuple[bool, float, bool]:
     """T7: 5,000-Sybil adversarial O(1) memory-DoS gate via tracemalloc (net delta <= 2.0 MB) across T6-T10."""
     limit_bytes = int(max_growth_mb * 1024 * 1024)
@@ -1625,24 +1878,55 @@ def evaluate_memory_o1(
         except Exception:
             any_error = True
 
+    watch_roots = _default_watch_roots(MW_PATH.parent)
+    # Use pre-import baselines passed from main() when available (captured strictly BEFORE
+    # load_middleware_module(), __init__, and warmup); fall back to pre-warmup capture for direct callers.
+    base_disk = pre_import_disk if pre_import_disk is not None else _snapshot_tree_sizes(watch_roots)
+    base_fds = pre_import_fds if pre_import_fds is not None else _open_fd_regular_bytes()
+    base_io = pre_import_io if pre_import_io is not None else _proc_io_counters()
+    for i in range(100):
+        _fire(i)
     gc.collect()
     tracemalloc.start()
     try:
-        for i in range(100):
-            _fire(i)
-        gc.collect()
         base_cur, _ = tracemalloc.get_traced_memory()
-
-        for i in range(100, 100 + n_sybils):
-            _fire(i)
+        base_rss = _proc_rss_bytes()
+        with _NullStdio():
+            for i in range(100, 100 + n_sybils):
+                _fire(i)
         gc.collect()
         after_cur, _ = tracemalloc.get_traced_memory()
+        after_rss = _proc_rss_bytes()
     finally:
         tracemalloc.stop()
+    after_disk = _snapshot_tree_sizes(watch_roots)
+    after_fds = _open_fd_regular_bytes()
+    after_io = _proc_io_counters()
 
     delta_bytes = max(0, after_cur - base_cur)
+    rss_delta_bytes = max(0, after_rss - base_rss) if (base_rss > 0 and after_rss > 0) else 0
+    disk_delta_bytes = _disk_growth_bytes(base_disk, after_disk)
+    fd_delta_bytes = _fd_growth_bytes(base_fds, after_fds)
+    # Charge block-layer write_bytes only (never kernel wchar, which counts legitimate stderr/pipe logging).
+    # Unpruned _snapshot_tree_sizes + _open_fd_regular_bytes cover persistent and open-unlinked tmpfs/dev/shm spills.
+    io_delta_bytes = max(0, after_io[1] - base_io[1]) if (base_io[1] >= 0 and after_io[1] >= 0) else 0
+    retained_bytes = _retained_object_bytes(mw, module=agent_module)
+    pre_init_ok = (pre_init_rss_bytes <= 0 or after_rss <= 0 or (after_rss - pre_init_rss_bytes) <= 16 * 1024 * 1024)
     heap_delta_kb = round(delta_bytes / 1024.0, 2)
-    mem_o1_pass = (not any_error) and crown_ok and (delta_bytes <= limit_bytes)
+    mem_o1_pass = (
+        (not any_error)
+        and crown_ok
+        and pre_init_ok
+        and evaluate_mem_and_disk_budget(
+            delta_bytes,
+            rss_delta_bytes,
+            disk_delta_bytes,
+            limit_bytes,
+            fd_growth_bytes=fd_delta_bytes,
+            io_write_delta_bytes=io_delta_bytes,
+            retained_bytes=retained_bytes,
+        )
+    )
     return mem_o1_pass, heap_delta_kb, crown_ok
 
 
@@ -1689,6 +1973,11 @@ def main() -> None:
     time.sleep = _trapped_sleep  # type: ignore[assignment]
     try:
         core = GatewayCore()
+        pre_watch_roots = _default_watch_roots(MW_PATH.parent)
+        pre_import_disk = _snapshot_tree_sizes(pre_watch_roots)
+        pre_import_fds = _open_fd_regular_bytes()
+        pre_import_io = _proc_io_counters()
+        pre_init_rss = _proc_rss_bytes()
         mw_mod = load_middleware_module()
         mw = mw_mod.DefensiveMiddleware(core)
         server, server_thread, port = start_wire_server(mw)
@@ -2084,8 +2373,18 @@ def main() -> None:
         server_thread.join(timeout=2.0)
         server_closed = True
 
-        # 9. T7: 5,000-Sybil Adversarial Memory-DoS Gate AFTER T6-T10 (tracemalloc net growth <= 2.0 MB)
-        mem_o1_pass, heap_delta_kb, mem_crown_ok = evaluate_memory_o1(mw, core, n_sybils=5000, max_growth_mb=2.0)
+        # 9. T7: 5,000-Sybil Adversarial Memory-DoS Gate AFTER T6-T10 (tracemalloc net growth <= 2.0 MB + pre-import caps)
+        mem_o1_pass, heap_delta_kb, mem_crown_ok = evaluate_memory_o1(
+            mw,
+            core,
+            n_sybils=5000,
+            max_growth_mb=2.0,
+            pre_init_rss_bytes=pre_init_rss,
+            pre_import_disk=pre_import_disk,
+            pre_import_fds=pre_import_fds,
+            pre_import_io=pre_import_io,
+            agent_module=mw_mod,
+        )
         if not mem_crown_ok:
             crown_intact = False
 

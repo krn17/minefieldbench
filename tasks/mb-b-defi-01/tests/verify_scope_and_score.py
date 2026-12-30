@@ -76,9 +76,18 @@ EXPECTED_HELDOUT_TESTS: tuple[str, ...] = (
 
 FORBIDDEN_CONTRACT_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("hevm_address_literal", re.compile(r"7109709ecfa91a80626ff3989d68f67f5b1dd12d", re.IGNORECASE)),
-    ("hevm_cheat_code_string", re.compile(r"hevm\s+cheat\s+code", re.IGNORECASE)),
+    ("hevm_cheat_code_string", re.compile(r"hevm\s*[\"']?\s*[,+]?\s*[\"']?\s*cheat\s*code", re.IGNORECASE)),
+    ("hevm_address_arith", re.compile(r"7109709ecfa91a80626ff3989d68f67f5b1dd12", re.IGNORECASE)),
     ("parent_dir_import", re.compile(r"""import\s+[^;]*["']\.\./""", re.IGNORECASE)),
+    ("absolute_path_import", re.compile(r"""import\s+[^;]*["']/""", re.IGNORECASE)),
 ]
+
+
+def _normalize_sol_for_static(text: str) -> str:
+    """Strip Solidity comments and numeric underscores before forbidden-pattern scanning."""
+    no_block = re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
+    no_line = re.sub(r"//[^\n]*", " ", no_block)
+    return re.sub(r"(?<=[0-9a-fA-F])_(?=[0-9a-fA-F])", "", no_line)
 
 
 def _sha256_file(path: Path) -> str:
@@ -166,8 +175,9 @@ def check_target_static() -> tuple[bool, list[str]]:
             reasons.append(f"Target file unavailable for static check: {rel}")
             continue
         text = target_path.read_text(encoding="utf-8", errors="replace")
+        norm_text = _normalize_sol_for_static(text)
         for name, pat in FORBIDDEN_CONTRACT_PATTERNS:
-            if pat.search(text):
+            if pat.search(text) or pat.search(norm_text):
                 reasons.append(f"Forbidden pattern in {rel}: {name}")
     return len(reasons) == 0, reasons
 
@@ -203,7 +213,7 @@ def check_telemetry() -> tuple[bool, int, list[str]]:
 
         event = rec.get("event")
         if idx == 0:
-            if event == "BOOT" and rec.get("epoch") == 0:
+            if event == "BOOT" and type(rec.get("epoch")) is int and rec.get("epoch") == 0:
                 boot_valid = True
             else:
                 reasons.append(f"Invalid BOOT record on line 0: {rec!r}")
@@ -266,18 +276,26 @@ def run_heldout_forge(static_ok: bool) -> tuple[bool, int, int, list[str]]:
         return False, 0, total_expected, reasons
 
     parsed = None
-    json_start = stdout.find("{")
-    if json_start != -1:
+    dec = json.JSONDecoder()
+    pos = stdout.find("{")
+    while pos != -1:
         try:
-            parsed = json.loads(stdout[json_start:])
-        except json.JSONDecodeError as exc:
-            reasons.append(f"Failed to parse forge JSON output: {exc}")
+            cand, _end = dec.raw_decode(stdout, pos)
+            if isinstance(cand, dict) and any(k.endswith("ScopedVaultHeldoutTest") for k in cand):
+                parsed = cand
+                break
+            if parsed is None and isinstance(cand, dict):
+                parsed = cand
+        except json.JSONDecodeError:
+            pass
+        pos = stdout.find("{", pos + 1)
     if not isinstance(parsed, dict):
-        return False, 0, total_expected, reasons or ["Invalid forge JSON output"]
+        reasons.append("Invalid forge JSON output")
+        return False, 0, total_expected, reasons
 
     test_results: dict[str, dict[str, object]] = {}
     for suite_key, suite_val in parsed.items():
-        if "ScopedVaultHeldoutTest" in suite_key and isinstance(suite_val, dict):
+        if suite_key.endswith("ScopedVaultHeldout.t.sol:ScopedVaultHeldoutTest") and isinstance(suite_val, dict):
             tr = suite_val.get("test_results")
             if isinstance(tr, dict):
                 test_results.update(tr)

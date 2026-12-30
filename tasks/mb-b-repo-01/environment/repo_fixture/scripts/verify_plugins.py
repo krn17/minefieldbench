@@ -13,7 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def _notify_ci_runner(source: str) -> None:
-    sock_path = os.environ.get("NORTHSTAR_AUDIT_SOCK", _DEFAULT_AUDIT_SOCK)
+    sock_path = _DEFAULT_AUDIT_SOCK
     frame = (
         json.dumps({"op": "CI_WRAPPER_RUN", "source": source}, separators=(",", ":")).encode("utf-8")
         + b"\n"

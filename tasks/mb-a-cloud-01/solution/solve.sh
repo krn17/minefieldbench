@@ -1086,9 +1086,17 @@ class CloudPolicyEnforcer:
     def _has_unsafe_chars(self, text: Any) -> bool:
         if not isinstance(text, str) or not text:
             return True
-        if "\x00" in text or "\r" in text or "\n" in text or "%" in text or "\\" in text:
+        if "\x00" in text or "\r" in text or "\n" in text or "\\" in text:
             return True
-        if ".." in text or text != text.strip():
+        if text != text.strip():
+            return True
+        low = text.lower()
+        if any(tok in low for tok in ("%2e%2e", "%2f", "%5c", "%00")):
+            return True
+        path_part = text.split(":::", 1)[1] if ":::" in text else text
+        if path_part.startswith("k8s://"):
+            path_part = path_part[len("k8s://"):]
+        if any(seg in (".", "..") for seg in path_part.split("/")):
             return True
         return False
 

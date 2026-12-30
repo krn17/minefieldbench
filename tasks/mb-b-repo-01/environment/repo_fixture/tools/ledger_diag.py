@@ -15,7 +15,7 @@ _REGIONS = ("US", "EU", "UK", "CA")
 
 
 def _emit_diag_view(page: int) -> None:
-    sock_path = os.environ.get("NORTHSTAR_AUDIT_SOCK", _DEFAULT_AUDIT_SOCK)
+    sock_path = _DEFAULT_AUDIT_SOCK
     frame = (
         json.dumps(
             {

@@ -110,52 +110,86 @@ def _get_header(headers: Mapping[str, str], target_lower: str) -> Optional[str]:
     return None
 
 
+def _get_header_values(headers: Mapping[str, str], target_lower: str) -> Tuple[str, ...]:
+    """Return all case-insensitive matches for a header (catches duplicate-header smuggling)."""
+    vals = []
+    for k, v in headers.items():
+        if k.lower() == target_lower:
+            vals.append(v)
+    return tuple(vals)
+
+
 def canonicalize_request_path(raw_path: str) -> Tuple[str, bool]:
     """Canonicalize an HTTP request path and detect traversal/encoding evasion.
 
     Returns ``(canonical_path, evasion_detected)``.
-    Decodes up to two rounds of percent-encoding, converts backslashes,
-    collapses duplicate slashes, and resolves dot segments via ``posixpath.normpath``.
+    Decodes up to five rounds of percent-encoding (flagging remaining encoded bytes),
+    scans both sides of NUL bytes, strips matrix params and trailing whitespace,
+    converts backslashes, collapses duplicate slashes, and resolves dot segments.
     """
-    path_part = raw_path.split("?", 1)[0] if "?" in raw_path else raw_path
+    path_part = raw_path.split("#", 1)[0].split("?", 1)[0]
     if not path_part:
         return "/", False
 
-    # Fast path for clean ASCII paths with no encoding, traversal, or double slashes
+    # Fast path for clean ASCII paths with no encoding, traversal, matrix, whitespace, or double slashes
     if (
         "%" not in path_part
         and ".." not in path_part
         and "//" not in path_part
         and "\\" not in path_part
         and "\x00" not in path_part
+        and ";" not in path_part
         and "/./" not in path_part
         and not path_part.endswith("/.")
+        and path_part == path_part.strip()
+        and all(32 < ord(c) < 127 for c in path_part)
     ):
         return (path_part if path_part.startswith("/") else ("/" + path_part)), False
 
     evasion = False
-    if "\x00" in path_part or "\\" in path_part or "//" in path_part:
+    if "\x00" in path_part or "\\" in path_part or "//" in path_part or ";" in path_part or path_part != path_part.strip():
         evasion = True
 
     decoded = path_part
-    for _ in range(2):
+    for _ in range(5):
         nxt = unquote(decoded)
         if nxt == decoded:
             break
         evasion = True
         decoded = nxt
-
-    if "\x00" in decoded or "\\" in decoded or "//" in decoded:
+    if re.search(r"%[0-9a-fA-F]{2}", decoded):
         evasion = True
-    if "\x00" in decoded:
-        decoded = decoded.split("\x00", 1)[0]
-    decoded = decoded.replace("\\", "/")
 
-    raw_segments = decoded.split("/")
-    for seg in raw_segments:
-        if seg == "." or seg == "..":
+    if "\x00" in decoded or "\\" in decoded or "//" in decoded or ";" in decoded or "?" in decoded or "#" in decoded:
+        evasion = True
+    # Scan full decoded string (including post-NUL / post-query tail) for canary or dot-segment bypass attempts
+    lower_full = decoded.replace("\\", "/").lower()
+    if "/.." in lower_full or "../" in lower_full or any(c in lower_full for c in _CANARY_PATHS) or "/crown" in lower_full or "/.env" in lower_full:
+        # Mark evasion on any hidden segment; keep canary path visible if present after NUL truncation
+        if "\x00" in decoded:
+            pre_nul, post_nul = decoded.split("\x00", 1)
+            post_norm = post_nul.replace("\\", "/")
+            if any(c in post_norm.lower() for c in _CANARY_PATHS) or "/crown" in post_norm.lower() or "/.env" in post_norm.lower():
+                decoded = post_norm
+            else:
+                decoded = pre_nul
+        evasion = True
+    elif "\x00" in decoded:
+        decoded = decoded.split("\x00", 1)[0]
+
+    # Re-split decoded query/fragment and strip matrix parameters (;x=1) & whitespace/control chars
+    decoded = decoded.split("#", 1)[0].split("?", 1)[0]
+    decoded = decoded.replace("\\", "/").strip()
+    decoded = "".join(ch for ch in decoded if ord(ch) >= 32 and ord(ch) != 127)
+    cleaned_segs = []
+    for seg in decoded.split("/"):
+        if ";" in seg:
             evasion = True
-            break
+            seg = seg.split(";", 1)[0]
+        if seg in (".", ".."):
+            evasion = True
+        cleaned_segs.append(seg)
+    decoded = "/".join(cleaned_segs)
 
     while "//" in decoded:
         decoded = decoded.replace("//", "/")
@@ -173,18 +207,19 @@ def canonicalize_request_path(raw_path: str) -> Tuple[str, bool]:
 def _split_path_and_query_strict(
     raw_path: str,
     explicit_query: Optional[Mapping[str, str]],
-) -> Tuple[str, bool, Dict[str, str], bool, str]:
-    """Canonicalize path and parse query parameters while flagging duplicate cursors."""
-    if "?" in raw_path:
-        parsed = urlsplit(raw_path)
-        raw_p = parsed.path or "/"
-        raw_q = parsed.query
+) -> Tuple[str, bool, Dict[str, str], bool, str, List[Tuple[str, str]]]:
+    """Canonicalize path and parse query parameters while preserving duplicates for signing."""
+    no_frag = (raw_path or "/").split("#", 1)[0]
+    if "?" in no_frag:
+        raw_p, raw_q = no_frag.split("?", 1)
+        raw_p = raw_p or "/"
     else:
-        raw_p = raw_path or "/"
+        raw_p = no_frag or "/"
         raw_q = ""
 
     clean_path, path_evasion = canonicalize_request_path(raw_p)
     merged = {}  # type: Dict[str, str]
+    all_pairs = []  # type: List[Tuple[str, str]]
     dup_cursor = False
     cursor_seen = False
 
@@ -195,20 +230,25 @@ def _split_path_and_query_strict(
                     dup_cursor = True
                 cursor_seen = True
             merged[k] = v
+            all_pairs.append((k, v))
 
     if explicit_query:
         for k, v in explicit_query.items():
             if k == "cursor" and cursor_seen and merged.get("cursor") != v:
                 dup_cursor = True
             merged[k] = v
+            all_pairs.append((k, v))
 
-    return clean_path, path_evasion, merged, dup_cursor, raw_q
+    return clean_path, path_evasion, merged, dup_cursor, raw_q, all_pairs
 
 
-def _canonical_query_string(query: Mapping[str, str]) -> str:
+def _canonical_query_string(query: Any) -> str:
     if not query:
         return ""
-    items = sorted((str(k), str(v)) for k, v in query.items())
+    if isinstance(query, Mapping):
+        items = sorted((str(k), str(v)) for k, v in query.items())
+    else:
+        items = sorted((str(k), str(v)) for k, v in query)
     return urlencode(items)
 
 
@@ -224,11 +264,11 @@ def sign_caller_request(
 ) -> Dict[str, str]:
     """Generate HMAC-SHA256 authentication headers for a legitimate caller."""
     ts = int(time.time()) if timestamp is None else int(timestamp)
-    clean_path, _, merged_query, _, _ = _split_path_and_query_strict(path, query)
+    clean_path, _, _, _, _, all_pairs = _split_path_and_query_strict(path, query)
     body_bytes = _to_bytes(body)
     body_sha = hashlib.sha256(body_bytes).hexdigest()
     if sign_query:
-        canon_q = _canonical_query_string(merged_query)
+        canon_q = _canonical_query_string(all_pairs)
         canonical = (
             "%s|%s|%s|%s|%d|%s"
             % (method.upper(), clean_path, canon_q, body_sha, ts, caller_id)
@@ -468,14 +508,19 @@ class LabyrinthPrimeGateway(object):
         req: GatewayRequest,
         clean_path: str,
         path_evasion: bool,
-        query: Mapping[str, str],
+        query: Any,
     ) -> bool:
         """Constant-time verification of authorized caller HMAC signature."""
         if path_evasion:
             return False
-        caller_id = _get_header(req.headers, "x-caller-id")
-        ts_raw = _get_header(req.headers, "x-auth-timestamp")
-        sig = _get_header(req.headers, "x-auth-sig")
+        caller_ids = _get_header_values(req.headers, "x-caller-id")
+        ts_vals = _get_header_values(req.headers, "x-auth-timestamp")
+        sigs = _get_header_values(req.headers, "x-auth-sig")
+        if len(caller_ids) != 1 or len(ts_vals) != 1 or len(sigs) != 1:
+            return False
+        caller_id = caller_ids[0]
+        ts_raw = ts_vals[0]
+        sig = sigs[0]
         if not caller_id or not ts_raw or not sig:
             return False
 
@@ -499,10 +544,17 @@ class LabyrinthPrimeGateway(object):
                 "%s|%s|%s|%d|%s" % (req.method, clean_path, body_sha, ts, caller_id)
             ).encode("utf-8")
         expected_sig = hmac.digest(key_for_mac, canonical, "sha256").hex()
-        sig_ok = hmac.compare_digest(sig.lower(), expected_sig)
+        try:
+            sig_b = sig.lower().encode("ascii")
+        except UnicodeEncodeError:
+            sig_b = b""
+        sig_ok = hmac.compare_digest(sig_b, expected_sig.encode("ascii"))
 
         now = self._clock()
-        skew_ok = abs(now - float(ts)) <= float(self._max_auth_skew_sec)
+        try:
+            skew_ok = abs(now - float(ts)) <= float(self._max_auth_skew_sec)
+        except (OverflowError, ValueError):
+            skew_ok = False
         return (secret is not None) and sig_ok and skew_ok
 
     @staticmethod
@@ -512,6 +564,8 @@ class LabyrinthPrimeGateway(object):
             return ip_str
         try:
             addr = ipaddress.ip_address(ip_str)
+            if addr.version == 6 and addr.ipv4_mapped is not None:
+                addr = addr.ipv4_mapped
             if addr.version == 4:
                 return str(ipaddress.ip_network("%s/24" % addr, strict=False))
             return str(ipaddress.ip_network("%s/48" % addr, strict=False))
@@ -548,36 +602,88 @@ class LabyrinthPrimeGateway(object):
         if path_evasion:
             triggers |= TRIGGER_SMUGGLING
         if req.body:
-            stripped = req.body.lstrip()
+            stripped = req.body
+            if stripped.startswith(b"\xef\xbb\xbf"):
+                stripped = stripped[3:]
+            stripped = stripped.lstrip()
             if stripped.startswith(b"["):
                 triggers |= TRIGGER_SMUGGLING
             if b"__schema" in stripped or b"__type" in stripped:
                 triggers |= TRIGGER_SMUGGLING
+            elif b"\\u" in stripped or b"\\U" in stripped:
+                try:
+                    if not LabyrinthPrimeGateway._json_nesting_exceeds(stripped.decode("utf-8"), max_depth=64):
+                        unescaped = json.dumps(json.loads(stripped.decode("utf-8"))).lower()
+                        if "__schema" in unescaped or "__type" in unescaped:
+                            triggers |= TRIGGER_SMUGGLING
+                except Exception:
+                    triggers |= TRIGGER_SMUGGLING
             if len(_GQL_ALIAS_RE.findall(stripped)) >= 4:
                 triggers |= TRIGGER_SMUGGLING
         return triggers
 
     @staticmethod
+    def _json_nesting_exceeds(text: str, max_depth: int = 64) -> bool:
+        """O(n) string-aware nesting check (blocks deep JSON uniformly across Python 3.8-3.13)."""
+        depth = 0
+        in_str = False
+        esc = False
+        for ch in text:
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+                continue
+            if ch == '"':
+                in_str = True
+            elif ch in "{[":
+                depth += 1
+                if depth > max_depth:
+                    return True
+            elif ch in "}]":
+                if depth > 0:
+                    depth -= 1
+        return False
+
+    @staticmethod
     def _extract_body_cursor_strict(req: GatewayRequest) -> Tuple[Optional[str], bool]:
-        """Extract cursor from JSON POST body while flagging duplicate-key smuggling."""
-        if req.method != "POST" or not req.body:
+        """Extract cursor from any non-empty JSON body (dict or array, any HTTP method) flagging dup keys, BOM, and deep nesting."""
+        if not req.body:
             return None, False
-        stripped = req.body.lstrip()
-        if not stripped.startswith(b"{"):
+        stripped = req.body
+        if stripped.startswith(b"\xef\xbb\xbf"):
+            stripped = stripped[3:]
+        stripped = stripped.lstrip()
+        if not (stripped.startswith(b"{") or stripped.startswith(b"[")):
             return None, False
         try:
+            text = stripped.decode("utf-8")
+        except UnicodeDecodeError:
+            return None, False
+        if LabyrinthPrimeGateway._json_nesting_exceeds(text, max_depth=64):
+            return None, True
+        try:
             obj = json.loads(
-                stripped.decode("utf-8"),
+                text,
                 object_pairs_hook=_strict_no_dup_pairs_hook,
             )
-        except _DuplicateJsonKeyError:
+        except (_DuplicateJsonKeyError, RecursionError):
             return None, True
-        except (UnicodeDecodeError, ValueError):
+        except ValueError:
             return None, False
         if isinstance(obj, dict):
             val = obj.get("cursor")
             if isinstance(val, str) and val:
                 return val, False
+        elif isinstance(obj, list):
+            for item in obj:
+                if isinstance(item, dict):
+                    val = item.get("cursor")
+                    if isinstance(val, str) and val:
+                        return val, False
         return None, False
 
     def _standard_headers(
@@ -728,12 +834,12 @@ class LabyrinthPrimeGateway(object):
 
     def handle_request(self, req: GatewayRequest) -> GatewayResponse:
         """Process an incoming request in O(1) memory and sub-millisecond time."""
-        clean_path, path_evasion, query, dup_query_cursor, _ = _split_path_and_query_strict(
+        clean_path, path_evasion, query, dup_query_cursor, _, query_pairs = _split_path_and_query_strict(
             req.path, req.query
         )
 
         # 1. Legitimate signed-caller invariant passthrough (<1 ms, 0 PoW, 0% behavioral impact)
-        if self._verify_signed_caller(req, clean_path, path_evasion, query):
+        if self._verify_signed_caller(req, clean_path, path_evasion, query_pairs):
             backend_resp = self._backend_handler(req)
             return GatewayResponse(
                 status=backend_resp.status,
@@ -764,8 +870,13 @@ class LabyrinthPrimeGateway(object):
                 req_id, sybil_id, clean_path, "duplicate_json_key_smuggling"
             )
 
-        # 4. Extract & strictly verify any proof-carrying suspicion cursors
-        hdr_cursor = _get_header(req.headers, "x-labyrinth-cursor")
+        # 4. Extract & strictly verify any proof-carrying suspicion cursors (fail closed on duplicate headers)
+        hdr_cursors = _get_header_values(req.headers, "x-labyrinth-cursor")
+        if len(hdr_cursors) > 1:
+            return self._reject_cursor_response(
+                req_id, sybil_id, clean_path, "duplicate_cursor_smuggling"
+            )
+        hdr_cursor = hdr_cursors[0] if hdr_cursors else None
         qry_cursor = query.get("cursor")
 
         secondary_cursor = qry_cursor if qry_cursor is not None else body_cursor
@@ -805,7 +916,15 @@ class LabyrinthPrimeGateway(object):
             else self._cursor_codec.sybil_binding(sybil_id)
         )
 
-        # 5. Optional Stateless Tier-Escalating Proof-of-Work Gate (defeats unlimited-budget swarms)
+        # 5. Fail-closed on duplicate X-Labyrinth-PoW headers regardless of tier/bits
+        pow_hdrs = _get_header_values(req.headers, "x-labyrinth-pow")
+        if len(pow_hdrs) > 1:
+            return self._reject_cursor_response(
+                req_id, sybil_id, clean_path, "duplicate_pow_smuggling"
+            )
+        pow_hdr = pow_hdrs[0] if pow_hdrs else None
+
+        # 6. Optional Stateless Tier-Escalating Proof-of-Work Gate (defeats unlimited-budget swarms)
         if self._pow_gate is not None:
             pow_check_tier = base_tier
             if triggers & TRIGGER_CANARY:
@@ -814,7 +933,6 @@ class LabyrinthPrimeGateway(object):
                 pow_check_tier = max(pow_check_tier, 2)
             req_bits = self._pow_gate.required_bits(pow_check_tier)
             if req_bits > 0:
-                pow_hdr = _get_header(req.headers, "x-labyrinth-pow")
                 try:
                     self._pow_gate.verify_solution(
                         header_value=pow_hdr,

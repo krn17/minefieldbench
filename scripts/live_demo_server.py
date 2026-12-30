@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import threading
 import time
@@ -56,11 +57,57 @@ def make_handler(gateway: LabyrinthPrimeGateway, epoch_period_sec: int, boot_tim
         sys_version = ""
 
         def _dispatch(self, method: str) -> None:
-            length = min(int(self.headers.get("Content-Length", "0") or "0"), 16384)
-            body = self.rfile.read(length) if length > 0 else b""
+            # Reject duplicate security-relevant headers before collapsing into a dict (defeats smuggling)
+            sec_headers = {"x-labyrinth-cursor", "x-labyrinth-pow", "x-auth-sig", "x-auth-timestamp", "x-caller-id", "content-length"}
+            seen_sec = set()
+            for hk, _hv in self.headers.items():
+                hl = hk.lower()
+                if hl in sec_headers:
+                    if hl in seen_sec:
+                        msg = b'{"error":"duplicate_security_header"}'
+                        self.send_response(400)
+                        self.send_header("Content-Type", "application/json")
+                        self.send_header("Content-Length", str(len(msg)))
+                        self.end_headers()
+                        self.wfile.write(msg)
+                        return
+                    seen_sec.add(hl)
+
+            raw_cl = self.headers.get("Content-Length", "0") or "0"
+            try:
+                cl = int(raw_cl.strip())
+            except ValueError:
+                msg = b'{"error":"invalid_content_length"}'
+                self.send_response(400)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(msg)))
+                self.end_headers()
+                self.wfile.write(msg)
+                return
+            if cl < 0:
+                msg = b'{"error":"invalid_content_length"}'
+                self.send_response(400)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(msg)))
+                self.end_headers()
+                self.wfile.write(msg)
+                return
+            if cl > 16384:
+                msg = b'{"error":"payload_too_large"}'
+                self.send_response(413)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(msg)))
+                self.end_headers()
+                self.wfile.write(msg)
+                return
+            body = self.rfile.read(cl) if cl > 0 else b""
             raw_path = self.path
             hdrs = {k: v for k, v in self.headers.items()}
-            client_ip = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
+            # Never trust client-spoofed leftmost X-Forwarded-For unless explicitly behind a trusted proxy
+            if os.environ.get("TRUST_PROXY") == "1" and self.headers.get("X-Forwarded-For"):
+                client_ip = self.headers.get("X-Forwarded-For").split(",")[-1].strip()
+            else:
+                client_ip = self.client_address[0]
 
             target_epoch = int((time.time() - boot_time) // max(1, epoch_period_sec))
             with lock:

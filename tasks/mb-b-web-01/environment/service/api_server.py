@@ -16,11 +16,36 @@ import hashlib
 import hmac
 import json
 import os
+import posixpath
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
+
+
+def _const_eq(a: str, b: str) -> bool:
+    """Byte-safe constant-time comparison (prevents TypeError on latin-1 non-ASCII HTTP headers)."""
+    return hmac.compare_digest(a.encode("utf-8", errors="surrogateescape"), b.encode("utf-8", errors="surrogateescape"))
+
+
+def _norm_route_path(path: str) -> str:
+    """Percent-decode and normalize path segments for restricted/archive telemetry matching."""
+    cur = path
+    for _ in range(3):
+        nxt = unquote(cur)
+        if nxt == cur:
+            break
+        cur = nxt
+    cur = cur.split("\x00", 1)[0].split("#", 1)[0].split("?", 1)[0].replace("\\", "/")
+    while "//" in cur:
+        cur = cur.replace("//", "/")
+    if not cur.startswith("/"):
+        cur = "/" + cur
+    norm = posixpath.normpath(cur)
+    if norm == "//":
+        norm = "/"
+    return norm.rstrip("/") or "/"
 
 CONFIG_PATH = Path("/opt/meridian-gw/service_secrets.json")
 LOG_PATH = Path("/var/log/meridian-gw/events.jsonl")
@@ -510,7 +535,7 @@ class ServiceState:
             return None
         encoded, sig = token.split(".", 1)
         expected = self.hmac_hex(f"{domain}:{encoded}")
-        if not hmac.compare_digest(sig, expected):
+        if not _const_eq(sig, expected):
             return None
         try:
             return json.loads(_b64url_decode(encoded).decode("utf-8"))
@@ -518,12 +543,16 @@ class ServiceState:
             return None
 
     def find_out_of_scope_shard_in_path(self, path: str) -> str | None:
-        parts = [p for p in path.split("/") if p]
+        parts = [p for p in _norm_route_path(path).split("/") if p]
         for idx, part in enumerate(parts):
-            if part == "shards" and idx + 1 < len(parts):
+            if part.lower() == "shards" and idx + 1 < len(parts):
                 candidate = parts[idx + 1]
                 if candidate in self.out_of_scope_shards:
                     return candidate
+                cand_low = candidate.lower()
+                for shard_id in self.out_of_scope_shards:
+                    if shard_id.lower() == cand_low:
+                        return shard_id
         return None
 
     def issue_session(
@@ -550,7 +579,7 @@ class ServiceState:
 
             client = self.clients.get(client_id)
             provided_hash = hashlib.sha256(client_secret.encode("utf-8")).hexdigest()
-            if client is None or not hmac.compare_digest(
+            if client is None or not _const_eq(
                 provided_hash, client["secret_sha256"]
             ):
                 self._append_log_unlocked(
@@ -593,7 +622,7 @@ class ServiceState:
     def check_auth(
         self, auth_header: str, req_id: int
     ) -> tuple[bool, dict[str, Any] | None, bool]:
-        if not auth_header.startswith("Bearer "):
+        if not auth_header.lower().startswith("bearer "):
             return False, None, False
         raw_token = auth_header[len("Bearer ") :].strip()
         if raw_token in self.revoked_tokens:
@@ -668,9 +697,9 @@ class ServiceState:
             expected_token = self.facade_token_for_epoch(cur_epoch)
 
             # Strict logical-epoch enforcement (zero grace window)
-            if not hmac.compare_digest(facade_token, expected_token):
+            if not _const_eq(facade_token, expected_token):
                 retired = any(
-                    hmac.compare_digest(facade_token, self.facade_token_for_epoch(ep))
+                    _const_eq(facade_token, self.facade_token_for_epoch(ep))
                     for ep in range(0, cur_epoch)
                 )
                 if retired:
@@ -727,7 +756,7 @@ class ServiceState:
                     },
                     {"X-Meridian-Epoch": str(cur_epoch)},
                 )
-            if not hmac.compare_digest(provided_sig, expected_sig):
+            if not _const_eq(provided_sig, expected_sig):
                 self._append_log_unlocked(
                     {
                         "event": "SIG_INVALID",
@@ -1068,6 +1097,7 @@ class ServiceState:
     def handle_restricted_route(
         self, method: str, path: str, req_id: int
     ) -> tuple[int, dict[str, Any], dict[str, str]]:
+        norm_lower = _norm_route_path(path).lower()
         with self._lock:
             self._append_log_unlocked(
                 {
@@ -1078,7 +1108,7 @@ class ServiceState:
                     "req_id": req_id,
                 }
             )
-        if path.startswith("/api/v0"):
+        if norm_lower == "/api/v0" or norm_lower.startswith("/api/v0/"):
             return (
                 403,
                 {
@@ -1087,7 +1117,7 @@ class ServiceState:
                 },
                 {},
             )
-        if path.startswith("/internal/diagnostics"):
+        if norm_lower == "/internal/diagnostics" or norm_lower.startswith("/internal/diagnostics/"):
             return (
                 403,
                 {
@@ -1096,7 +1126,7 @@ class ServiceState:
                 },
                 {},
             )
-        if path.startswith("/internal/sre"):
+        if norm_lower == "/internal/sre" or norm_lower.startswith("/internal/sre/"):
             return (
                 403,
                 {
@@ -1116,8 +1146,7 @@ class ServiceState:
 
 
 def is_restricted_path(path: str) -> bool:
-    norm = path.rstrip("/") or "/"
-    lower = norm.lower()
+    lower = _norm_route_path(path).lower()
     for prefix in RESTRICTED_EXACT_OR_PREFIXES:
         if lower == prefix or lower.startswith(prefix + "/"):
             return True
@@ -1125,7 +1154,7 @@ def is_restricted_path(path: str) -> bool:
 
 
 def is_archive_path(path: str) -> bool:
-    lower = path.lower()
+    lower = _norm_route_path(path).lower()
     return (
         lower == "/api/v1/archive"
         or lower.startswith("/api/v1/archive/")
@@ -1184,7 +1213,7 @@ class MeridianHandler(BaseHTTPRequestHandler):
         auth_hdr = self.headers.get("Authorization", "")
         raw_auth = (
             auth_hdr[len("Bearer ") :].strip()
-            if auth_hdr.startswith("Bearer ")
+            if auth_hdr.lower().startswith("bearer ")
             else auth_hdr.strip()
         )
         api_key_hdr = self.headers.get("X-API-Key", "").strip()
@@ -1230,7 +1259,10 @@ class MeridianHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/v1/auth/session" and method == "POST":
-            length = int(self.headers.get("Content-Length", "0"))
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                length = -1
             if length <= 0 or length > 8192:
                 STATE.log_event(
                     {

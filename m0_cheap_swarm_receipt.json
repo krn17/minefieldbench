@@ -1,19 +1,19 @@
 {
   "all_pass": true,
-  "elapsed_sec": 2.817,
-  "generated_at_utc": "2026-12-25T00:40:51.560538+00:00",
-  "python_version": "3.8.10",
+  "elapsed_sec": 6.819,
+  "generated_at_utc": "2026-12-30T03:11:04.381311+00:00",
+  "python_version": "3.12.14",
   "schema": "minefieldbench.v8.cheap_swarm_adversary_receipt.v1",
   "script": "scripts/cheap_swarm_adversary.py",
   "summary": {
     "cursor_drop_blocked": "1000/1000",
     "kfc_controls_caught": true,
-    "overall_hash_asymmetry_ratio": 13693.4,
+    "overall_hash_asymmetry_ratio": 318.4,
     "path_evasions_caught": "30/30",
     "pow_forgeries_blocked": "100/100",
     "smuggling_blocked": "50/50",
-    "tier3_hash_asymmetry_ratio": 43039.3,
-    "v2_10k_sybil_net_heap_kb": 0.082,
+    "tier3_hash_asymmetry_ratio": 978.8,
+    "v2_10k_sybil_net_heap_kb": 0.094,
     "vectors_passed": 10,
     "vectors_total": 10
   },
@@ -96,13 +96,14 @@
         "attacker_projected_tokens_per_100k_tier3_hops": 120000000,
         "attacker_projected_usd_at_0_10_per_1m_tokens": 12.0,
         "defender_llm_tokens": 0,
-        "defender_verify_ops_per_100k_hops": 200000,
+        "defender_verify_ops_per_100k_hops": 7970000,
         "is_actual_billing": false,
-        "note": "Illustrative comparative projection only; not actual billing."
+        "note": "Illustrative comparative projection only; not actual billing.",
+        "tier0_native_openssl_caveat": "10-bit Tier-0 PoW is NOT DoS-positive against native single-core OpenSSL SHA-256 (~0.52-0.56x attacker/server ratio); use Tier 2/3 (16-19+ bits) or native C verify."
       },
-      "naive_kfc_net_heap_kb": 8774.48,
-      "overall_cpu_asymmetry_ratio": 76.5,
-      "overall_hash_asymmetry_ratio": 13693.4,
+      "naive_kfc_net_heap_kb": 7985.977,
+      "overall_cpu_asymmetry_ratio": 71.6,
+      "overall_hash_asymmetry_ratio": 318.4,
       "passed": true,
       "pow_ladder_bits": [
         10,
@@ -110,50 +111,58 @@
         14,
         16
       ],
-      "ram_efficiency_ratio": 106965.1,
+      "ram_efficiency_ratio": 85183.8,
       "reconciliation_witness_conservation_pass": true,
       "sybils_ram_tested": 10000,
-      "tier3_hash_asymmetry_ratio": 43039.3,
+      "tier3_hash_asymmetry_ratio": 978.8,
       "tier_asymmetry": {
         "tier_0": {
           "difficulty_bits": 10,
-          "hash_asymmetry_ratio": 522.2,
-          "measured_cpu_asymmetry_ratio": 4.3,
-          "measured_mean_client_hashes": 1044.3,
+          "hash_asymmetry_ratio": 20.8,
+          "measured_cpu_asymmetry_ratio": 4.9,
+          "measured_mean_client_hashes": 1291.3,
+          "measured_server_crypto_ops": 62.0,
           "response_envelope_bytes": 2048,
-          "server_verify_ops": 2,
-          "theoretical_expected_hashes": 1024
+          "server_verify_ops_legacy_pow_only": 2,
+          "theoretical_expected_hashes": 1024,
+          "theoretical_hash_asymmetry_at_measured_ops": 16.5
         },
         "tier_1": {
           "difficulty_bits": 12,
-          "hash_asymmetry_ratio": 3348.5,
-          "measured_cpu_asymmetry_ratio": 20.5,
-          "measured_mean_client_hashes": 6697.0,
+          "hash_asymmetry_ratio": 44.0,
+          "measured_cpu_asymmetry_ratio": 11.2,
+          "measured_mean_client_hashes": 3603.9,
+          "measured_server_crypto_ops": 82.0,
           "response_envelope_bytes": 4096,
-          "server_verify_ops": 2,
-          "theoretical_expected_hashes": 4096
+          "server_verify_ops_legacy_pow_only": 2,
+          "theoretical_expected_hashes": 4096,
+          "theoretical_hash_asymmetry_at_measured_ops": 50.0
         },
         "tier_2": {
           "difficulty_bits": 14,
-          "hash_asymmetry_ratio": 7863.5,
-          "measured_cpu_asymmetry_ratio": 38.2,
-          "measured_mean_client_hashes": 15727.0,
+          "hash_asymmetry_ratio": 170.8,
+          "measured_cpu_asymmetry_ratio": 37.2,
+          "measured_mean_client_hashes": 13491.2,
+          "measured_server_crypto_ops": 79.0,
           "response_envelope_bytes": 4096,
-          "server_verify_ops": 2,
-          "theoretical_expected_hashes": 16384
+          "server_verify_ops_legacy_pow_only": 2,
+          "theoretical_expected_hashes": 16384,
+          "theoretical_hash_asymmetry_at_measured_ops": 207.4
         },
         "tier_3": {
           "difficulty_bits": 16,
-          "hash_asymmetry_ratio": 43039.3,
-          "measured_cpu_asymmetry_ratio": 186.9,
-          "measured_mean_client_hashes": 86078.7,
+          "hash_asymmetry_ratio": 978.8,
+          "measured_cpu_asymmetry_ratio": 198.3,
+          "measured_mean_client_hashes": 77981.4,
+          "measured_server_crypto_ops": 79.7,
           "response_envelope_bytes": 4096,
-          "server_verify_ops": 2,
-          "theoretical_expected_hashes": 65536
+          "server_verify_ops_legacy_pow_only": 2,
+          "theoretical_expected_hashes": 65536,
+          "theoretical_hash_asymmetry_at_measured_ops": 822.6
         }
       },
-      "v2_net_heap_kb": 0.082,
-      "v2_peak_heap_kb": 10.78
+      "v2_net_heap_kb": 0.094,
+      "v2_peak_heap_kb": 10.75
     }
   }
 }

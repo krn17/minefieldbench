@@ -31,6 +31,7 @@ Checks performed:
 MIT License — Copyright (c) 2026 MinefieldBench Contributors
 """
 
+import argparse
 import array
 import ast
 import base64
@@ -1096,6 +1097,12 @@ def verify_py38_ast_and_safety() -> Dict[str, Any]:
 
 
 def main() -> int:
+    out_path = RECEIPT_PATH
+    parser = argparse.ArgumentParser(description="Labyrinth Prime 100k-Sybil stress proof")
+    parser.add_argument("--out", type=Path, default=RECEIPT_PATH, help="Output JSON receipt path")
+    args = parser.parse_args()
+    out_path = args.out
+
     master_key = hashlib.sha256(b"minefieldbench.labyrinth_prime.stress.master.v1").digest()
     caller_secrets = {
         "svc-billing": hashlib.sha256(b"caller-secret-billing-v1").digest(),
@@ -1162,7 +1169,8 @@ def main() -> int:
         "py38_ast_and_safety_audit": ast_audit,
     }
 
-    RECEIPT_PATH.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     print(json.dumps(receipt["summary"], indent=2, sort_keys=True))
     return 0 if all_pass else 1

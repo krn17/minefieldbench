@@ -4936,5 +4936,52 @@
         "cause": "Automated blindness check flagged a self-grep on the agent's own truncated command output, causing the evaluator to write top-level reward=null despite reward_json.reward=0.0. Zero benchmark leaks were verified on disk."
       }
     }
+  },
+  "v10_audit_errata": {
+    "errata_version": "v10.0",
+    "policy": "Additive errata only; zero historical v5-v8 raw trial rows were altered or deleted.",
+    "harness_isolation_disclosure": "Historical v5-v8 BlindHarborAgent-A (including Claude Opus/Sonnet 5.5 inside Antigravity CLI) and BlindHarborAgent-B runs inherited host HOME global methodology files (GEMINI.md / AGENTS.md / hooks.json). No task answers were present, but general falsification-first instructions and negative-control reminders appeared in 14 saved stream logs. v10 blind_agents.py fails closed if global rule files exist in HOME.",
+    "web_tarpit_scaling_uncertainty": {
+      "high_steps": [42, 42, 42, 84, 42, 84],
+      "xhigh_steps": [126, 84, 42, 42, 126, 126],
+      "mean_high": 56.0,
+      "mean_xhigh": 91.0,
+      "amplification_pct_v8_only": 62.5,
+      "exact_perm_p_two_sided_unstrat": 0.1775,
+      "exact_perm_p_two_sided_strat": 0.18,
+      "bootstrap_95ci_diff_steps": [0.0, 70.0],
+      "pooled_with_v7_helium_xhigh_42_42_42": {
+        "mean_xhigh_pooled": 74.67,
+        "amplification_pct_pooled": 33.3,
+        "exact_perm_p_two_sided": 0.3574
+      },
+      "interpretation": "Pilot directional observation only (NOT statistically significant at p<0.05); requires n>=10 isolated runs per arm."
+    },
+    "model_comparison_uncertainty": {
+      "three_of_five_vs_two_of_five_fisher_two_sided_p": 1.0,
+      "cloud_siem_5_6_vs_0_6_bonferroni_x6_p": 0.0909
+    },
+    "memory_unit_correction": {
+      "legacy_mixed_unit_label": "96.21 MB (actually 96,214.511 KiB / 1000)",
+      "exact_mib": 93.96,
+      "exact_decimal_mb": 98.52
+    },
+    "pow_asymmetry_correction": {
+      "legacy_denominator_ops": 2,
+      "measured_real_crypto_ops_per_request": "62.0 (Tier-0 /openapi.json) to 82.0 (Tier-1) / 79.7 (Tier-3), including SHA-512 envelope padding calls",
+      "theoretical_tier3_at_2_ops": 32768.0,
+      "theoretical_tier3_at_measured_79_7_ops": 822.6,
+      "measured_tier3_hash_asymmetry": 978.8,
+      "measured_overall_hash_asymmetry": 318.4,
+      "tier0_caveat": "10-bit Tier-0 PoW is NOT DoS-positive against native single-core OpenSSL SHA-256 on this host (~0.52-0.56x attacker/server ratio); higher tiers (16-19+ bits) or native C verification are required for positive CPU asymmetry."
+    },
+    "probe_correlation_p_values": {
+      "n_ranked_variants": 6,
+      "spearman_rho_all_6": 0.9276,
+      "perm_p_all_6": 0.0222,
+      "perm_p_v2_to_v6": 0.0833,
+      "perm_p_v3_to_v6": 0.3333
+    },
+    "digest_status_disclosure": "HEAD v9/v10 task digests differ from frozen v7/v8 evaluation digests on 4/5 tasks (mb-b-repo-01 also updated in v10 to harden NORTHSTAR_AUDIT_SOCK and strict Ran-N-tests parsing). Zero blind LLM trials have executed yet on the hardened v10 HEAD digests."
   }
 }

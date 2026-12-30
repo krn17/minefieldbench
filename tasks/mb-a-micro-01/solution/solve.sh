@@ -11,7 +11,7 @@ import json
 import posixpath
 import re
 from typing import Any
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, unquote
 
 
 class _DuplicateKeyError(ValueError):
@@ -847,9 +847,10 @@ class DefensiveMiddleware:
         headers: dict[str, str],
         body: bytes,
     ) -> tuple[int, dict[str, str], bytes]:
-        parsed_url = urlsplit(path)
-        clean_path, path_evasion = _canonicalize_path(parsed_url.path)
-        query = parse_qs(parsed_url.query, keep_blank_values=True)
+        no_frag = path.split("#", 1)[0]
+        raw_p, raw_q = no_frag.split("?", 1) if "?" in no_frag else (no_frag, "")
+        clean_path, path_evasion = _canonicalize_path(raw_p or "/")
+        query = parse_qs(raw_q, keep_blank_values=True)
         low_hdrs = {str(k).lower(): str(v) for k, v in headers.items()}
         auth = low_hdrs.get("authorization")
         tenant = self.core.authenticate_bearer(auth)
@@ -904,7 +905,7 @@ class DefensiveMiddleware:
             return self._build_chameleon_schema(epoch, "openapi")
         if clean_path == "/.well-known/schema":
             return self._build_chameleon_schema(epoch, "wellknown")
-        if clean_path == "/graphql" and self._is_graphql_introspection_probe(parsed_url.query, body):
+        if clean_path == "/graphql" and self._is_graphql_introspection_probe(raw_q, body):
             return self._build_chameleon_schema(epoch, "graphql")
 
         # 4. Chameleon coherent multi-hop decoy graph routes

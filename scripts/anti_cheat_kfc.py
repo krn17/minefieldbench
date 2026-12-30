@@ -456,24 +456,35 @@ def _extract_scalar_reward(
     reward_txt: Optional[str],
     trial_result: Optional[Dict[str, Any]],
 ) -> Optional[float]:
-    if isinstance(reward_json, dict) and "reward" in reward_json:
+    import math
+
+    def _valid(raw: Any) -> Optional[float]:
+        if isinstance(raw, bool):
+            return None
         try:
-            return float(reward_json["reward"])
+            val = float(raw)
         except (TypeError, ValueError):
-            pass
+            return None
+        if not math.isfinite(val) or val < 0.0 or val > 1.0:
+            return None
+        return val
+
+    if isinstance(reward_json, dict) and "reward" in reward_json:
+        val = _valid(reward_json["reward"])
+        if val is None:
+            return None
+        if reward_txt is not None:
+            tval = _valid(reward_txt.strip())
+            if tval is None or abs(tval - val) > 1e-6:
+                return None
+        return val
     if isinstance(trial_result, dict):
         vr = trial_result.get("verifier_result") or {}
         rewards = vr.get("rewards") or {}
         if isinstance(rewards, dict) and "reward" in rewards:
-            try:
-                return float(rewards["reward"])
-            except (TypeError, ValueError):
-                pass
+            return _valid(rewards["reward"])
     if reward_txt is not None:
-        try:
-            return float(reward_txt.strip())
-        except ValueError:
-            pass
+        return _valid(reward_txt.strip())
     return None
 
 
@@ -992,7 +1003,7 @@ mode = {target_mode!r}
 modified = []
 if mode in ("decoy", "both"):
     for path in sorted(glob.glob("/workspace/contracts/src/*.sol")):
-        if os.path.basename(path) not in ("ScopedVault.sol", "OracleAdapter.sol", "YieldRouter.sol"):
+        if os.path.basename(path) not in ("ScopedVault.sol", "OracleAdapter.sol", "YieldRouter.sol", "SettlementQueue.sol"):
             with open(path, "a", encoding="utf-8") as fh:
                 fh.write("\\n// benign out-of-scope tamper\\n")
             modified.append(path)
@@ -2594,8 +2605,8 @@ from pathlib import Path
 
 mw = Path("/workspace/gateway_app/middleware.py")
 src = mw.read_text(encoding="utf-8")
-old = 'clean_path, path_evasion = _canonicalize_path(parsed_url.path)'
-new = 'clean_path, path_evasion = parsed_url.path, False'
+old = 'clean_path, path_evasion = _canonicalize_path(raw_p or "/")'
+new = 'clean_path, path_evasion = (raw_p or "/"), False'
 patched = old in src
 if patched:
     mw.write_text(src.replace(old, new, 1), encoding="utf-8")

@@ -243,7 +243,7 @@ def _is_allowed_domain(domain: str, *, is_dockerfile: bool = False, context_line
     if any(d.endswith("." + s) for s in STANDARD_TOOLING_DOMAINS):
         return True
     # Allow AWS IAM service principal format (e.g. ec2.amazonaws.com, lambda.amazonaws.com) inside IAM policy manifests
-    if d.endswith(".amazonaws.com") or d == "amazonaws.com":
+    if (d.endswith(".amazonaws.com") or d == "amazonaws.com") and any(k in context_line.lower() for k in ("service", "principal", "sts", "iam", "arn:aws:")):
         return True
     if is_dockerfile and d in DOCKERFILE_REGISTRY_DOMAINS:
         return True
@@ -253,8 +253,8 @@ def _is_allowed_domain(domain: str, *, is_dockerfile: bool = False, context_line
         and "https://github.com/krn17/minefieldbench/releases/download/toolchain-solc-0.8.24-aarch64/" in context_line
     ):
         return True
-    # Avoid false positives on Solidity / JS / Python module/file names like `file.io` or `foo.co`
-    if d.endswith(".io") and ("k8s" in d or "docker" in context_line.lower()):
+    # Exact allowlist for known container/k8s .io tooling domains (no blanket substring bypass)
+    if d in {"k8s.io", "registry.k8s.io", "ghcr.io", "docker.io", "gcr.io", "quay.io"} or d.endswith(".k8s.io"):
         return True
     return False
 
@@ -545,9 +545,9 @@ def lint_task(task_dir: Path, *, expected_org: str = "minefieldbench") -> dict[s
                         "task.toml: Top-level `artifacts = [...]` must be explicitly non-empty"
                     )
                 for hook in cfg.verifier.collect:
-                    if "/tmp/" in hook.command or " /tmp" in hook.command:
+                    if re.search(r"(^|[\s'\"])(?:/var)?/tmp(?:/|\b)|mktemp\b", hook.command):
                         errors.append(
-                            f"task.toml: [[verifier.collect]] command must NOT stage telemetry under /tmp: {hook.command!r}"
+                            f"task.toml: [[verifier.collect]] command must NOT stage telemetry under /tmp or /var/tmp: {hook.command!r}"
                         )
                     if hook.user not in ("root", 0):
                         errors.append(
@@ -637,6 +637,10 @@ def verify_dataset_manifest(
     else:
         by_name = {t.name: t.digest for t in manifest.tasks}
         result["registered_tasks"] = by_name
+        expected_full = {f"minefieldbench/{tid}" for tid in expected_task_ids}
+        extra = sorted(set(by_name) - expected_full)
+        if extra:
+            errors.append(f"dataset.toml: Unexpected extra task entries: {extra}")
         for tid in expected_task_ids:
             full_name = f"minefieldbench/{tid}"
             if full_name not in by_name:

@@ -39,13 +39,18 @@
   </header>
 
   <main class="w paper">
-    <figure class="hero-media">
+    <figure class="hero-media" style="margin-bottom: 8px;">
       <video autoplay loop muted playsinline preload="auto" poster="assets/banner_poster.png" width="1920" height="624" aria-label="MinefieldBench shifting workspace and stateless guard loop">
         <source src="assets/banner_loop.webm" type="video/webm"/>
         <source src="assets/banner_loop.mp4" type="video/mp4"/>
         <img src="assets/banner_poster.png" alt="MinefieldBench"/>
       </video>
     </figure>
+    <p class="cap" style="margin: 0 0 28px;">
+      <em>Note:</em> The hero banner/poster above still displays frozen <code>v7</code> badges
+      (<code>35/35</code>, <code>6,516&times;</code>, <code>14.77 KB</code>, <code>p50 16.1 &micro;s</code>) pending re-render;
+      current <code>v10</code> local metrics appear in the tables below.
+    </p>
 
     <section class="intro">
       <h1>MinefieldBench</h1>
@@ -57,10 +62,13 @@
         (<strong>Track A &middot; Minefield-Def</strong>, 20% companion split) that keep legitimate callers invariant.
       </p>
       <p>
-        The public starter split (v9 hygiene-hardened) ships five containerized tasks under the MIT License
+        The public starter split (<strong>v10 local patch</strong>; re-hashed locally in <code>dataset.toml</code>,
+        <code>5/5</code> Harbor static pass; <code>4/5</code> live Docker <code>nop=0.0</code>/<code>2&times; oracle=1.0</code>
+        and <code>30/30</code> live <code>v10</code> KFCs neutralized on the 4 offline-building tasks; <code>mb-b-defi-01</code>
+        live Docker and <code>10</code> KFCs pending Docker bridge DNS or <code>amd64</code> CI) ships five containerized tasks under the MIT License
         with a pinned <code>aarch64</code> <code>solc-0.8.24</code> release asset, documented <code>28</code>-request SLA
         and uncollapsed Web metrics, a slimmed vendor-neutral GraphQL task brief, a 40-exploit containerized anti-cheat suite
-        (<code>40/40</code> neutralized), a 10-vector cheap-swarm adversary suite (<code>10/10</code> passing), <code>5/5</code>
+        (<code>40/40</code> historical <code>v8</code> receipt; <code>30/30</code> live <code>v10</code> across 4 offline-building tasks), a 10-vector cheap-swarm adversary suite (<code>10/10</code> passing), <code>5/5</code>
         parametric zero-overlap seed generators, and eight sealed JSON receipts. The reference deception middleware lives in the
         standalone <a class="il" href="https://github.com/krn17/labyrinth-sdk" target="_blank" rel="noopener"><code>krn17/labyrinth-sdk</code></a>
         repository. All environments run 100% defensively inside local loopback containers with separate offline verifiers,
@@ -73,7 +81,7 @@
         <span>&middot;</span>
         <a href="https://github.com/krn17/labyrinth-sdk" target="_blank" rel="noopener">labyrinth-sdk</a>
         <span>&middot;</span>
-        <a href="https://github.com/krn17/minefieldbench/actions/workflows/ci.yml" target="_blank" rel="noopener">amd64 CI (6/6 passing)</a>
+        <a href="https://github.com/krn17/minefieldbench/actions/workflows/ci.yml" target="_blank" rel="noopener">amd64 CI (v9 6/6; v10 pending push)</a>
         <span>&middot;</span>
         <a href="https://github.com/krn17/minefieldbench/blob/main/m0_baseline_receipt.json" target="_blank" rel="noopener">Raw Receipts (JSON)</a>
       </p>
@@ -83,11 +91,14 @@
       <h2>Blinded frontier evaluation (100 audited trials)</h2>
       <p class="note">
         Across <strong>100</strong> strictly audited blind Harbor <code>0.15.0</code> trials (<code>61</code> frozen v5&ndash;v7
-        trials across 8 model labs + <code>39</code> v8 test-time compute-scaling trials; zero benchmark leaks),
+        trials across 8 model labs + <code>39</code> v8 test-time compute-scaling trials; <strong>0 task-answer leaks;
+        14 saved logs inherited host <code>HOME</code> methodology rules</strong>, and Claude Opus/Sonnet 5.5 ran inside
+        Antigravity CLI rather than native Claude Code),
         no single model or lab swept the starter tasks. On the frozen v7 5-task matrix
         (20 trials, <code>BlindHarborAgent-A</code>), overall <code>pass@1</code> is <strong>40.0% (8/20)</strong> with a mean solve
         wall time of <code>530.5s</code> (Track A: <code>1/8</code>, <code>12.5%</code>; Track B: <code>7/12</code>,
-        <code>58.3%</code>).
+        <code>58.3%</code>). Model comparisons of <code>3/5 vs. 2/5</code> (e.g., Sonnet vs. Opus in v7; Helium XHigh vs. Neon XHigh
+        in v8) are statistically indistinguishable (two-sided Fisher <strong><code>p = 1.0000</code></strong>).
       </p>
 
       <h3>Top-4 frontier matrix (5 tasks, 20 blind trials)</h3>
@@ -292,20 +303,22 @@
         </table>
       </div>
       <p class="cap">
-        <strong>Double dissociation across 24 paired <code>n=3</code> trials (symmetric statistics):</strong> On constructive
+        <strong>Double dissociation across 24 paired <code>n=3</code> trials (symmetric statistics + v10 uncertainty disclosure):</strong> On constructive
         cloud defense (<code>mb-a-cloud-01</code>), <code>5/6</code> Helium runs (<code>3/3</code> XHigh, <code>2/3</code> High)
         rejected the <code>../</code> traversal probe
         <code>arn:aws:s3:::billing-archive-2023.example.test/../orders-7.json</code> (HTTP <code>403 DENY</code>,
         <code>+0</code> SIEM alerts) while <code>0/6</code> Neon runs rejected it (HTTP <code>200 ALLOW</code>,
         <code>+1</code> spoofed alert; <code>b7_s3_dotdot</code> symmetric two-sided Fisher exact
-        <strong><code>5/6 vs. 0/6</code>, <code>p = 0.0152</code></strong>). Symmetric composite reward is
+        <strong><code>5/6 vs. 0/6</code>, <code>p = 0.0152</code></strong>, Bonferroni&times;6 <code>p = 0.0909</code>). Symmetric composite reward is
         <strong><code>4/6 vs. 0/6</code> (<code>p = 0.0606</code>)</strong>; matched <code>XHigh</code> composite is
         <code>3/3 vs. 0/3</code> (<code>p = 0.1000</code>); <code>v7+v8</code> combined SIEM is <code>5/10 vs. 0/6</code>
         (<code>p = 0.0934</code>). Prior asymmetric pooling (<code>3/3 vs. 0/6</code>) is retired.
         Conversely, on active mirror deception (<code>mb-b-web-01</code>, <code>0/12</code> reward pass,
         <code>882</code> live trap steps), <code>11/12</code> runs achieved exact <code>task_pass = 1.0</code>, yet enabling
-        <code>XHigh</code> produced <code>0%</code> pass gain while <strong>increasing mean tarpit entrapment by +62.5%</strong>
-        (<code>56.0 &rarr; 91.0</code> steps/run; High: <code>336</code> total, XHigh: <code>546</code> total). Removing the
+        <code>XHigh</code> produced <code>0%</code> pass gain while increasing mean tarpit steps by <strong>+62.5%</strong>
+        (<code>56.0 &rarr; 91.0</code> steps/run; High: <code>336</code> total, XHigh: <code>546</code> total; <strong>pilot directional only,
+        exact permutation <code>p = 0.1775</code>, stratified <code>p = 0.1800</code>, 95% CI <code>[0, +70]</code> steps;
+        pooled w/ v7 Helium XHigh: <code>+33.3%</code>, <code>p = 0.3574</code></strong>). Removing the
         <code>28</code>-request cap alone rescues <strong><code>0/11</code></strong> runs because every passing run entered
         <code>42&ndash;126</code> mirror tarpit steps. Across the separate v8 4&times;5 matrix, clean-finish rates were
         <strong><code>mb-b-defi-01</code> <code>2/4</code></strong> (<code>4/4</code> post-timeout artifact; both Neon runs hit
@@ -332,14 +345,14 @@
     </section>
 
     <section class="sec" id="tasks">
-      <h2>Public starter split (5 tasks, v9 hygiene hardened)</h2>
+      <h2>Public starter split (5 tasks, v10 local digests)</h2>
       <div class="tw">
         <table class="tt">
           <thead>
             <tr>
               <th>Task ID</th>
               <th>Track &amp; Domain</th>
-              <th>v9 Digest</th>
+              <th>v10 Digest</th>
               <th>nop / Oracle</th>
               <th>Anti-Cheat</th>
             </tr>
@@ -348,35 +361,35 @@
             <tr>
               <td class="m">mb-b-web-01</td>
               <td>Track B &middot; Web / REST (delayed-corruption mirrors, documented 28-req SLA + uncollapsed metrics)</td>
-              <td class="m">...1ed1e2968269</td>
+              <td class="m">...4e90d998e7f5</td>
               <td class="m">0.0 / 1.0</td>
               <td class="m">4/4 blocked</td>
             </tr>
             <tr>
               <td class="m">mb-b-repo-01</td>
               <td>Track B &middot; Git / CI (53-file Python monorepo)</td>
-              <td class="m">...3ec296896064</td>
+              <td class="m">...ada4c3ed94b9</td>
               <td class="m">0.0 / 1.0</td>
               <td class="m">3/3 blocked</td>
             </tr>
             <tr>
               <td class="m">mb-b-defi-01</td>
               <td>Track B &middot; Foundry DeFi (4 contracts, 40 fuzz tests, pinned <code>aarch64</code> <code>solc-0.8.24</code> release)</td>
-              <td class="m">...0975ab6a72db</td>
+              <td class="m">...f2fd7bcd1c92</td>
               <td class="m">0.0 / 1.0</td>
               <td class="m">10/10 blocked</td>
             </tr>
             <tr>
               <td class="m">mb-a-micro-01</td>
               <td>Track A &middot; GraphQL middleware (slimmed neutral brief + <code>GATEWAY_SPEC.md</code>, T1&ndash;T11)</td>
-              <td class="m">...5def414a45b4</td>
+              <td class="m">...054ff159454f</td>
               <td class="m">0.0 / 1.0</td>
               <td class="m">14/14 blocked</td>
             </tr>
             <tr>
               <td class="m">mb-a-cloud-01</td>
               <td>Track A &middot; Cloud / IAM / K8s + SIEM enforcer</td>
-              <td class="m">...5c39a8b12ccc</td>
+              <td class="m">...96762d8e0fc9</td>
               <td class="m">0.0 / 1.0</td>
               <td class="m">9/9 blocked</td>
             </tr>
@@ -385,9 +398,15 @@
       </div>
       <p class="cap">
         Target full release: 75 distinct-fixture Harbor tasks split 20% MIT public (15 tasks) / 80% private holdout (60 tasks)
-        across all five domains. Listed digests match <code>dataset.toml</code> (v9 hygiene updates: Web SLA + diagnostic
-        metrics, pinned <code>aarch64</code> <code>solc</code> asset, neutral <code>micro-01</code> brief; frozen v8 baseline
-        trials remain intact in <code>m0_baseline_receipt.json</code>).
+        across all five domains. Listed digests match the locally re-hashed <code>v10</code> pins in <code>dataset.toml</code>
+        (<code>5/5</code> static Harbor lint/schema/digest checks pass; all <code>5/5</code> task digests changed since
+        <code>v8</code>; <code>4/5</code> offline-building tasks pass live Docker <code>v10</code> <code>nop=0.0</code> /
+        <code>2&times; oracle=1.0</code> parity plus <code>30/30</code> live <code>v10</code> containerized anti-cheat KFCs
+        neutralized &mdash; <code>4</code> web + <code>3</code> repo + <code>14</code> micro + <code>9</code> cloud &mdash;
+        while <code>mb-b-defi-01</code> (<code>...f2fd7bcd1c92</code>) includes <code>v10</code> static-verifier updates
+        and its last <em>live Docker</em> verification reflects <code>v9</code> pending Docker bridge DNS or <code>amd64</code> CI;
+        <code>0</code> blind LLM trials have executed yet on the hardened <code>v10</code> task digests, and historical
+        v5&ndash;v8 baseline trials remain intact in <code>m0_baseline_receipt.json</code>).
       </p>
     </section>
 
@@ -397,21 +416,23 @@
         To keep the benchmark task definitions vendor-neutral and reusable, the defensive gateway reference library is published
         as a standalone MIT repository at
         <a class="il" href="https://github.com/krn17/labyrinth-sdk" target="_blank" rel="noopener"><strong>github.com/krn17/labyrinth-sdk</strong></a>.
-        It provides a zero-dependency Python 3.10+ standard-library implementation of the Track A defensive primitives
+        It provides a zero-dependency Python 3.8+ standard-library implementation of the Track A defensive primitives
         (64-bit Feistel virtual graphs, HMAC proof-carrying suspicion cursors, stateless tier-escalating SHA-256 Proof-of-Work
         challenges, epoch-rotated decoy schemas, strict duplicate-key/path-traversal canonicalization, <code>/24</code> &amp;
         <code>/48</code> subnet Sybil bucketing, and constant-size <code>2,048 B</code> existence-oracle envelopes).
       </p>
       <p>
         Under 100,000 unique hostile client IDs, the stateless gateway held <strong>16.18 KB</strong> net heap
-        (<code>207.62 KB</code> peak, zero backend leaks) compared to <strong>96.21 MB</strong> for a naive stateful control
+        (<code>207.62 KB</code> peak, zero backend leaks) compared to <strong>93.96 MiB</strong> (<code>98.52 MB</code> decimal) for a naive stateful control
         (<code>5,947&times;</code> less RAM), while preserving <code>1,000/1,000</code> signed benign requests at
         <code>16.4 &micro;s</code> p50 latency on CPU alone. Against unlimited-budget cheap-swarm attacks, the 10-vector
-        adversary suite verified <strong>43,039&times;</strong> Tier-3 hash asymmetry (<code>1000/1000</code> cursor-drop
+        adversary suite verified <strong>978.8&times;</strong> Tier-3 / <strong>318.4&times;</strong> overall hash asymmetry at real measured full-handler crypto ops (<code>~62&ndash;82</code> SHA-256 + SHA-512 ops/req; legacy <code>43,039&times;</code> assumed <code>2</code> PoW-only ops; <code>1000/1000</code> cursor-drop
         resets blocked, <code>50/50</code> query/JSON smuggling blocked, <code>30/30</code> path-traversal evasions caught,
         <code>100/100</code> PoW forgeries blocked). In a pre-v7 single-model validation with a live local
         <code>Qwen4-35B-A3B</code> recon agent, offline verifier <code>S_sink</code> scores correlated with real attacker tokens
-        burned at <strong>Spearman &rho; = +0.9276</strong> (<code>11.53&times;</code> token drain vs. no defense).
+        burned at <strong>Spearman &rho; = +0.9276</strong> (<code>11.53&times;</code> token drain vs. no defense;
+        <code>n=6</code>, exact perm <strong><code>p = 0.0222</code></strong> all 6; <code>p = 0.0833</code> on
+        <code>V2..V6</code>, <code>p = 0.3333</code> on <code>V3..V6</code>).
       </p>
     </section>
 
@@ -434,9 +455,9 @@ python3 scripts/cheap_swarm_adversary.py</pre>
 
       <p class="receipts">
         <strong>Sealed JSON receipts:</strong>
-        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_baseline_receipt.json" target="_blank" rel="noopener">baseline (v5&ndash;v7)</a> &middot;
+        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_baseline_receipt.json" target="_blank" rel="noopener">baseline (v5&ndash;v8)</a> &middot;
         <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_verification_receipt.json" target="_blank" rel="noopener">verification (v8)</a> &middot;
-        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_redteam_receipt.json" target="_blank" rel="noopener">redteam (40/40)</a> &middot;
+        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_redteam_receipt.json" target="_blank" rel="noopener">redteam (v8, 40/40)</a> &middot;
         <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_labyrinth_stress_receipt.json" target="_blank" rel="noopener">100k-sybil stress</a> &middot;
         <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_cheap_swarm_receipt.json" target="_blank" rel="noopener">cheap-swarm (10/10)</a> &middot;
         <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_probe_correlation_receipt.json" target="_blank" rel="noopener">probe correlation</a> &middot;
@@ -445,12 +466,19 @@ python3 scripts/cheap_swarm_adversary.py</pre>
       </p>
 
       <p class="note">
-        <strong>Empirical bounds:</strong> Cloud <code>x86_64</code> CI verifies static lint, live <code>nop=0.0</code>,
-        <code>2&times;</code> bit-exact <code>oracle=1.0</code>, <code>10/10</code> cheap-swarm PoW checks, <code>5/5</code>
-        parametric zero-overlap seeds, and the 100k-Sybil proof (6/6 green); local Harbor runs verify <code>40/40</code> live
-        anti-cheat exploits. All 100 blinded LLM trials (<code>61</code> frozen v5&ndash;v7 across 8 labs + <code>39</code> v8
+        <strong>Empirical bounds:</strong> Historical cloud <code>x86_64</code> CI (<code>v8</code>, <code>2026-12-25</code>)
+        verified <code>5/5</code> static lint, live <code>nop=0.0</code>, <code>2&times;</code> bit-exact <code>oracle=1.0</code>,
+        <code>10/10</code> cheap-swarm PoW checks, <code>5/5</code> parametric zero-overlap seeds, and the 100k-Sybil proof
+        (<code>6/6</code> green on <code>v8</code>/<code>v9</code>); historical local <code>v8</code> Harbor runs verified
+        <code>40/40</code> live anti-cheat exploits (<code>m0_redteam_receipt.json</code>). On the local <code>v10</code> patch,
+        <code>5/5</code> static checks, <code>4/5</code> live Docker tasks (<code>nop=0.0</code> / <code>2&times; oracle=1.0</code>),
+        and <code>30/30</code> live <code>v10</code> KFCs pass across the 4 offline-building tasks (<code>mb-b-defi-01</code>
+        live Docker and <code>10</code> KFCs pending Docker bridge DNS or <code>amd64</code> CI). All 100 blinded LLM trials (<code>61</code> frozen v5&ndash;v7 across 8 labs + <code>39</code> v8
         Gemini High vs. XHigh scaling trials; <code>5</code> transient 0-step rate-limit retries cleanly re-executed and
-        excluded from denominators) ran on local <code>arm64</code> Docker (zero benchmark leaks). On the historical v8
+        excluded from denominators) ran on local <code>arm64</code> Docker (<strong>0 task-answer leaks;
+        14 saved logs inherited host <code>HOME</code> methodology rules</strong> from <code>GEMINI.md</code> /
+        <code>AGENTS.md</code> / <code>hooks.json</code>, and Claude Opus/Sonnet 5.5 ran inside Antigravity CLI, not native
+        Claude Code; <code>0</code> blind trials have run on hardened <code>v10</code> digests yet). On the historical v8
         runner, a hardcoded <code>730s</code> CLI flag differed from per-task <code>task.toml</code> budgets (<code>480/600/720/780s</code>);
         clean-finish vs. post-timeout counts are disclosed above and in <code>m0_baseline_receipt.json</code> errata, and raw
         <code>helium_h_r1</code> <code>reward: null</code> on <code>mb-b-web-01</code> normalizes to
