@@ -84,7 +84,7 @@ jobs:
 
           root = Path(".")
           receipts = sorted(root.glob("m0_*.json"))
-          assert len(receipts) == 8, f"Expected 8 receipts, found {len(receipts)}"
+          assert len(receipts) == 9, f"Expected 9 receipts, found {len(receipts)}"
           targets = receipts + [root / "README.md", root / "dataset.toml"] + sorted((root / "scripts").glob("*.py")) + sorted((root / "labyrinth_sdk").glob("*.py")) + sorted((root / "docs").glob("*"))
           for p in targets:
               if not p.is_file():
