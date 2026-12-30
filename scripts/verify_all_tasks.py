@@ -637,8 +637,17 @@ def verify_dataset_manifest(
     else:
         by_name = {t.name: t.digest for t in manifest.tasks}
         result["registered_tasks"] = by_name
-        expected_full = {f"minefieldbench/{tid}" for tid in expected_task_ids}
-        extra = sorted(set(by_name) - expected_full)
+        known_on_disk = (
+            {
+                f"minefieldbench/{d.name}"
+                for d in tasks_dir.iterdir()
+                if d.is_dir() and (d / "task.toml").is_file()
+            }
+            if tasks_dir.is_dir()
+            else set()
+        )
+        allowed_full = {f"minefieldbench/{tid}" for tid in expected_task_ids} | known_on_disk
+        extra = sorted(set(by_name) - allowed_full)
         if extra:
             errors.append(f"dataset.toml: Unexpected extra task entries: {extra}")
         for tid in expected_task_ids:
