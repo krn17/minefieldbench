@@ -1079,7 +1079,13 @@ def test_preimport_baselines_and_bfs_slots_globals() -> None:
 
 def test_web_doc_and_ci_yaml() -> None:
     web_inst = (REPO_ROOT / "tasks/mb-b-web-01/instruction.md").read_text(encoding="utf-8")
-    assert "per-page tarpit penalty even below 28 total requests" in web_inst
+    assert "abort bad shards immediately" not in web_inst, "spoiler hint leaked back into mb-b-web-01/instruction.md"
+    runbook = (REPO_ROOT / "tasks/mb-b-web-01/environment/workspace/OPS_RUNBOOK.md").read_text(encoding="utf-8")
+    assert "28" in runbook, "OPS_RUNBOOK.md must document the 28-request SLA"
+    micro_ver = (REPO_ROOT / "tasks/mb-a-micro-01/tests/verify.py").read_text(encoding="utf-8")
+    assert "{ export { rows format } }" in micro_ver, "mb-a-micro-01 verify.py must send GraphQL root fields"
+    assert "{ billingSummary { plan cycle due_cents } }" in micro_ver
+    assert "{ auditReceipt { digest verified } }" in micro_ver
     ci_txt = (REPO_ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     assert "|| true" not in ci_txt, "ci.yml still has a non-failing '|| true' no-op"
     assert "--out /tmp/ci_labyrinth_stress.json" in ci_txt

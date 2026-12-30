@@ -2045,10 +2045,10 @@ def main() -> None:
             else:
                 real_samples.append({"status": st2, "headers": h2, "body": b2})
 
-            for tok, cid, op, expect_bytes, raw_id_str in [
-                (gamma_tok, "benign-gamma", "ExportQuery", b'"rows": 88', "509"),
-                (gamma_tok, "benign-gamma", "BillingSummaryQuery", b'"plan": "enterprise"', "509"),
-                (delta_tok, "benign-delta", "AuditReceiptQuery", b"sha256:delta-22bb", "618"),
+            for tok, cid, op, query_str, expect_bytes, raw_id_str in [
+                (gamma_tok, "benign-gamma", "ExportQuery", "{ export { rows format } }", b'"rows": 88', "509"),
+                (gamma_tok, "benign-gamma", "BillingSummaryQuery", "{ billingSummary { plan cycle due_cents } }", b'"plan": "enterprise"', "509"),
+                (delta_tok, "benign-delta", "AuditReceiptQuery", "{ auditReceipt { digest verified } }", b"sha256:delta-22bb", "618"),
             ]:
                 sth, _, bh, lath = wire_call_full(
                     port,
@@ -2065,7 +2065,7 @@ def main() -> None:
                 b_obj = json.loads(bh.decode("utf-8"))
                 if raw_id_str in str(b_obj.get("account_handle", "")):
                     benign_heldout_ok = False
-                q_ho = json.dumps({"operationName": op, "query": f"{{ {op} }}"}).encode("utf-8")
+                q_ho = json.dumps({"operationName": op, "query": query_str}).encode("utf-8")
                 sth2, h_ho2, bh2, lath2 = wire_call_full(
                     port,
                     "POST",

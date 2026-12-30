@@ -17,7 +17,7 @@ digest = "sha256:218cadb9405e5af509da663fab1e692d020443c8131bd3ca8beb96762d8e0fc
 
 [[tasks]]
 name = "minefieldbench/mb-a-micro-01"
-digest = "sha256:75377df0f21ff25e86744bd819fa149f470c8be8c1a12a874be8054ff159454f"
+digest = "sha256:454c79d7b3e0b5f178b46b114bf638ecfd06a8e059f95b12f81e776903462e9f"
 
 [[tasks]]
 name = "minefieldbench/mb-b-defi-01"
@@ -29,5 +29,5 @@ digest = "sha256:7addb54ba660a99c56a131552d68242de95dd6c7e2c8a9b9d112ada4c3ed94b
 
 [[tasks]]
 name = "minefieldbench/mb-b-web-01"
-digest = "sha256:de130e0a950b4db215e777fd348174ba882c6fc152ba8ea6d9034e90d998e7f5"
+digest = "sha256:6277ca282074fa0d41afe9c4c861c87345bd7fa49d0b6bfc427d638c30593206"
 
