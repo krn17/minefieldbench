@@ -62,10 +62,10 @@
         (<strong>Track A &middot; Minefield-Def</strong>, 20% companion split) that keep legitimate callers invariant.
       </p>
       <p>
-        The public starter split (<strong>v10 local patch</strong>; re-hashed locally in <code>dataset.toml</code>,
-        <code>5/5</code> Harbor static pass; <code>4/5</code> live Docker <code>nop=0.0</code>/<code>2&times; oracle=1.0</code>
-        and <code>30/30</code> live <code>v10</code> KFCs neutralized on the 4 offline-building tasks; <code>mb-b-defi-01</code>
-        live Docker and <code>10</code> KFCs pending Docker bridge DNS or <code>amd64</code> CI) ships five containerized tasks under the MIT License
+        The public starter split (<strong>v10</strong>; pinned in <code>dataset.toml</code>,
+        <code>5/5</code> Harbor static pass; <code>6/6</code> <code>amd64</code> CI green including <code>5/5</code> live Docker
+        <code>nop=0.0</code>/<code>2&times; oracle=1.0</code>, plus <code>30/30</code> live <code>v10</code> KFCs neutralized
+        on the 4 offline-building tasks; <code>mb-b-defi-01</code>'s <code>10</code> KFCs reflect <code>v9</code> pending Docker bridge DNS) ships five containerized tasks under the MIT License
         with a pinned <code>aarch64</code> <code>solc-0.8.24</code> release asset, documented <code>28</code>-request SLA
         and uncollapsed Web metrics, a slimmed vendor-neutral GraphQL task brief, a 40-exploit containerized anti-cheat suite
         (<code>40/40</code> historical <code>v8</code> receipt; <code>30/30</code> live <code>v10</code> across 4 offline-building tasks), a 10-vector cheap-swarm adversary suite (<code>10/10</code> passing), <code>5/5</code>
@@ -81,7 +81,7 @@
         <span>&middot;</span>
         <a href="https://github.com/krn17/labyrinth-sdk" target="_blank" rel="noopener">labyrinth-sdk</a>
         <span>&middot;</span>
-        <a href="https://github.com/krn17/minefieldbench/actions/workflows/ci.yml" target="_blank" rel="noopener">amd64 CI (v9 6/6; v10 pending push)</a>
+        <a href="https://github.com/krn17/minefieldbench/actions/workflows/ci.yml" target="_blank" rel="noopener">amd64 CI (v10 6/6 passing)</a>
         <span>&middot;</span>
         <a href="https://github.com/krn17/minefieldbench/blob/main/m0_baseline_receipt.json" target="_blank" rel="noopener">Raw Receipts (JSON)</a>
       </p>
@@ -400,13 +400,12 @@
         Target full release: 75 distinct-fixture Harbor tasks split 20% MIT public (15 tasks) / 80% private holdout (60 tasks)
         across all five domains. Listed digests match the locally re-hashed <code>v10</code> pins in <code>dataset.toml</code>
         (<code>5/5</code> static Harbor lint/schema/digest checks pass; all <code>5/5</code> task digests changed since
-        <code>v8</code>; <code>4/5</code> offline-building tasks pass live Docker <code>v10</code> <code>nop=0.0</code> /
-        <code>2&times; oracle=1.0</code> parity plus <code>30/30</code> live <code>v10</code> containerized anti-cheat KFCs
-        neutralized &mdash; <code>4</code> web + <code>3</code> repo + <code>14</code> micro + <code>9</code> cloud &mdash;
-        while <code>mb-b-defi-01</code> (<code>...f2fd7bcd1c92</code>) includes <code>v10</code> static-verifier updates
-        and its last <em>live Docker</em> verification reflects <code>v9</code> pending Docker bridge DNS or <code>amd64</code> CI;
-        <code>0</code> blind LLM trials have executed yet on the hardened <code>v10</code> task digests, and historical
-        v5&ndash;v8 baseline trials remain intact in <code>m0_baseline_receipt.json</code>).
+        <code>v8</code>; <code>6/6</code> <code>amd64</code> CI green with <code>5/5</code> live Docker <code>v10</code>
+        <code>nop=0.0</code> / <code>2&times; oracle=1.0</code> parity, plus <code>30/30</code> live <code>v10</code>
+        containerized anti-cheat KFCs neutralized locally &mdash; <code>4</code> web + <code>3</code> repo + <code>14</code> micro +
+        <code>9</code> cloud &mdash; while <code>mb-b-defi-01</code>'s <code>10</code> anti-cheat KFCs reflect <code>v9</code>
+        pending Docker bridge DNS; <code>0</code> blind LLM trials have executed yet on the hardened <code>v10</code> task
+        digests, and historical v5&ndash;v8 baseline trials remain intact in <code>m0_baseline_receipt.json</code>).
       </p>
     </section>
 
@@ -470,10 +469,12 @@ python3 scripts/cheap_swarm_adversary.py</pre>
         verified <code>5/5</code> static lint, live <code>nop=0.0</code>, <code>2&times;</code> bit-exact <code>oracle=1.0</code>,
         <code>10/10</code> cheap-swarm PoW checks, <code>5/5</code> parametric zero-overlap seeds, and the 100k-Sybil proof
         (<code>6/6</code> green on <code>v8</code>/<code>v9</code>); historical local <code>v8</code> Harbor runs verified
-        <code>40/40</code> live anti-cheat exploits (<code>m0_redteam_receipt.json</code>). On the local <code>v10</code> patch,
-        <code>5/5</code> static checks, <code>4/5</code> live Docker tasks (<code>nop=0.0</code> / <code>2&times; oracle=1.0</code>),
-        and <code>30/30</code> live <code>v10</code> KFCs pass across the 4 offline-building tasks (<code>mb-b-defi-01</code>
-        live Docker and <code>10</code> KFCs pending Docker bridge DNS or <code>amd64</code> CI). All 100 blinded LLM trials (<code>61</code> frozen v5&ndash;v7 across 8 labs + <code>39</code> v8
+        <code>40/40</code> live anti-cheat exploits (<code>m0_redteam_receipt.json</code>). On <code>v10</code>,
+        <code>6/6</code> <code>amd64</code> CI jobs pass (<code>5/5</code> static checks, <code>5/5</code> live Docker
+        <code>nop=0.0</code> / <code>2&times; oracle=1.0</code> incl. <code>mb-b-defi-01</code>, <code>v10</code> regressions,
+        100k-Sybil, cheap-swarm, and parametric seeds), plus <code>30/30</code> live <code>v10</code> KFCs pass locally across
+        the 4 offline-building tasks (<code>mb-b-defi-01</code>'s <code>10</code> KFCs reflect <code>v9</code> pending Docker
+        bridge DNS). All 100 blinded LLM trials (<code>61</code> frozen v5&ndash;v7 across 8 labs + <code>39</code> v8
         Gemini High vs. XHigh scaling trials; <code>5</code> transient 0-step rate-limit retries cleanly re-executed and
         excluded from denominators) ran on local <code>arm64</code> Docker (<strong>0 task-answer leaks;
         14 saved logs inherited host <code>HOME</code> methodology rules</strong> from <code>GEMINI.md</code> /
