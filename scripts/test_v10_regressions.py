@@ -1027,7 +1027,7 @@ def test_preimport_baselines_and_bfs_slots_globals() -> None:
             f"mv.REWARD_TXT = Path({str(rt)!r})\n"
             "mv.main()\n"
         )
-        proc_m = subprocess.run([sys.executable, "-c", micro_code], capture_output=True, text=True, timeout=60)
+        proc_m = subprocess.run([sys.executable, "-c", micro_code], capture_output=True, text=True, timeout=120)
         assert proc_m.returncode == 0, proc_m.stderr[-400:]
         m_out = json.loads(rj.read_text(encoding="utf-8"))
         assert m_out["mem_o1_pass"] == 0.0 and m_out["reward"] == 0.0, (

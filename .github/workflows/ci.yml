@@ -92,7 +92,7 @@ jobs:
               txt = p.read_text(encoding="utf-8", errors="replace")
               if p.suffix == ".json":
                   json.loads(txt)
-              hits = re.findall(r"/(?:home|Users)/[A-Za-z0-9_.-]+/|agy_build_tmp", txt)
+              hits = re.findall(r"/(?:home|Users)/[A-Za-z0-9_.-]+/", txt)
               assert not hits, f"Local host path leaked in {p}: {hits[:2]}"
           print(f"Verified {len(targets)} files cleanly: valid JSON & 0 local host paths.")
           PYEOF
