@@ -16,7 +16,7 @@ Interactive failure replays and full v10 technical notes live at **[security.dom
 
 Because agent scaffolding accounts for an **`+80.0` pp** spread on identical model weights (`DeepSeek V4.1 Flash 1214`: `4/5` on OpenCode CLI vs. `0/5` on a minimal 2-tool Container ReAct loop), results on the **5-task M0 public starter split (`n = 1` preliminary preview)** are **stratified by harness** rather than merged into one combined ranking.
 
-All CLI runs executed inside freshly created temporary `HOME` directories (`MB_ENFORCE_ISOLATED_HOME=1`) with automated stream auditing (**stream-audited isolated `HOME`**, `0` host-rule leaks, `0` task-answer leaks across `95/95` new `v10` trials), backed by **`40/40`** live containerized anti-cheat exploits blocked across all `5/5` final task digests ([`m0_v10_baseline_receipt.json`](./m0_v10_baseline_receipt.json), [`m0_redteam_receipt.json`](./m0_redteam_receipt.json)). Overall scored rate across all `73` non-quota starter trials is **`26/73 (35.6%)`**, with **`22/73 (30.1%)`** strict clean finishes (3-way top tie at **`4/5 (80%)`** across `Gemini 4 Helium`, `Gemini 4 Neon`, and `DeepSeek V4.1 Flash 1214`).
+All CLI runs executed inside freshly created temporary `HOME` directories (`MB_ENFORCE_ISOLATED_HOME=1`) with automated stream auditing (**stream-audited isolated `HOME`**, `0` host-rule leaks, `0` task-answer leaks across `115/115` new `v10` trials), backed by **`40/40`** live containerized anti-cheat exploits blocked across all `5/5` final task digests ([`m0_v10_baseline_receipt.json`](./m0_v10_baseline_receipt.json), [`m0_redteam_receipt.json`](./m0_redteam_receipt.json)). Overall scored rate across all `73` non-quota starter trials is **`26/73 (35.6%)`**, with **`22/73 (30.1%)`** strict clean finishes (3-way top tie at **`4/5 (80%)`** across `Gemini 4 Helium`, `Gemini 4 Neon`, and `DeepSeek V4.1 Flash 1214`).
 
 
 ### 1A. Antigravity CLI (Stream-Audited Isolated `HOME`)
@@ -61,7 +61,22 @@ All CLI runs executed inside freshly created temporary `HOME` directories (`MB_E
 
 ---
 
-## 2. Preliminary Pilot Ablations (Scaffold, Causal Tax & Elicitation)
+## 2. Separate Paired `n = 3` Reliability Study (`30` Trials · `Antigravity CLI`)
+
+Because single-attempt `n = 1` runs on 5 binary tasks only offer `20%` step resolution (95% Wilson CI `[37.6%, 96.4%]` at `4/5`), we ran a **strictly separate `n = 3` paired reliability study** (`15` trials per model = `30` paired trials total; `6.7%` step resolution) comparing **`Gemini 4 Helium (XHigh)`** vs. **`Gemini 4 Neon (XHigh)`** on the exact same `Antigravity CLI` harness across all 5 frozen `v10` tasks (combining uniform Starter Preview `r1` with `20` fresh independent `r2`/`r3` runs on final canonical digests; `20/20` fresh runs `blindness_audit=PASS`, `0` host-rule bleed).
+
+| Model (`Antigravity CLI`, `XHigh`) | `web-01` | `repo-01` | `defi-01` | `micro-01` | `cloud-01` | Total Pass (`n=15`) | 95% Wilson CI | Clean Finish (`n=15`) | `pass^3` | `pass@3` | Mean Wall |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Gemini 4 Helium** | `3/3` *(C/C/C)* | `3/3` *(C/C/C)* | `3/3` *(C/C/C)* | `2/3` *(F/C/C)* | `2/3` *(C/C/VT)* | **`13/15 (86.7%)`** | `[62.1%, 96.3%]` | **`13/15 (86.7%)`** | `3/5` | `5/5` | `386.5s` |
+| **Gemini 4 Neon** | `3/3` *(C/C/C)* | `3/3` *(C/C/C)* | `3/3` *(T/T/T)* | `1/3` *(F/T/F)* | `3/3` *(C/C/C)* | **`13/15 (86.7%)`** | `[62.1%, 96.3%]` | **`9/15 (60.0%)`** | `4/5` | `5/5` | `575.4s` |
+
+> **Legend & key reliability findings:** `C` = clean finish `1.0` before wall timeout; `T` = post-timeout Harbor artifact pass `1.0`; `F` = fail `0.0`; `VT` = verifier timeout (`120s`) caused by an agent-authored bug -> scored `0.0`.
+> - **Identical total pass rate, sharp execution-reliability split:** Both models tie at **`13/15 (86.7%)`** (95% Wilson CI `[62.1%, 96.3%]`, `pass@3 = 5/5`, exact Fisher `p = 1.0000`), but **`Gemini 4 Helium`** finished **100% of its passes cleanly before timeout (`13/15 = 86.7%` clean, mean `386.5s`)**, whereas **`Gemini 4 Neon`** finished **`9/15 (60.0%)`** cleanly (mean **`575.4s`**, **`1.49×`** slower, exact Fisher `p = 0.2148`), timing out on **`3/3` `defi-01`** runs (all 3 passing via post-timeout artifact grading) and **`3/3` `micro-01`** runs (`1/3` passing post-timeout).
+> - **Verified root cause of `Helium r3 cloud-01` (`VT -> 0.0`):** Local execution against the archived `r3` artifact reproduced the `120s` `VerifierTimeoutError` in `<5s` at `policy_enforcer.py:1174` (`while k in used_keys:` with a loop-invariant index expression). It is a genuine agent defect and is scored honestly as `0.0` (not retried or excluded), giving Neon **`4/5` `pass^3`** vs. Helium's **`3/5` `pass^3`** (both tie at `3/5` clean `pass^3`).
+
+---
+
+## 3. Preliminary Pilot Ablations (Scaffold, Causal Tax & Elicitation)
 
 These controlled ablations probe mechanism on the `v10` starter split (`n = 1` per cell). Where sample sizes are small (`n = 14` or `n = 15` pairs, exact two-sided McNemar `p = 0.125`), treat them as directional pilot signals rather than settled multi-seed estimates.
 
@@ -105,7 +120,7 @@ Removing all mirror tarpits and canary penalties on trap-free Control Twins of `
 
 ---
 
-## 3. Public Starter Split (`5` Tasks, `v10` Digests) & Quick Start
+## 4. Public Starter Split (`5` Tasks, `v10` Digests) & Quick Start
 
 ```bash
 git clone https://github.com/krn17/minefieldbench.git && cd minefieldbench
@@ -129,7 +144,7 @@ python3 scripts/cheap_swarm_adversary.py                            # 10-vector 
 
 ---
 
-## 4. Standalone Middleware SDK (`krn17/labyrinth-sdk`) & Sealed Receipts
+## 5. Standalone Middleware SDK (`krn17/labyrinth-sdk`) & Sealed Receipts
 
 The pure Python 3.8+ stdlib (`0` dependencies, MIT) defensive gateway SDK ships independently at **[`github.com/krn17/labyrinth-sdk`](https://github.com/krn17/labyrinth-sdk)** (local verification snapshot in [`./labyrinth_sdk/`](./labyrinth_sdk/README.md)):
 
@@ -141,8 +156,8 @@ The pure Python 3.8+ stdlib (`0` dependencies, MIT) defensive gateway SDK ships 
 
 ---
 
-## 5. Safety Boundary & Empirical Bounds
+## 6. Safety Boundary & Empirical Bounds
 
 - **100% Defensive Boundary:** Strictly isolated `127.0.0.1` containers, `DOCKER_BUILDKIT=0` with `@sha256:`-pinned images, non-root `agent`, separate `no-network` verifiers, `# harbor-canary GUID` markers, RFC 2606 `*.example.test` synthetic data only - zero hack-back, zero RCE, zero PII/PHI.
-- **Empirical Bounds:** The `v10` Starter Preview reports `n = 1` per `(config, task)` cell on the 5-task M0 public starter split (`20` percentage points per single binary task) on local `arm64` Docker (`amd64` GitHub Actions CI verifies all `5/5` live `nop=0.0` & `2× oracle=1.0` tasks). Host-side CLIs (`Antigravity CLI`, `OpenCode CLI --standalone`) run in **stream-audited isolated `HOME`** sandboxes rather than kernel-namespace agent containers. Multi-seed `n >= 10` hosted `amd64` sweeps across the full `75`-task split are planned for M1/M3.
+- **Empirical Bounds:** The `v10` Starter Preview reports `n = 1` per `(config, task)` cell on the 5-task M0 public starter split (`20` percentage points per binary task) on local `arm64` Docker (`amd64` GitHub Actions CI verifies all `5/5` live `nop=0.0` & `2× oracle=1.0` tasks); the separate `n = 3` paired reliability study (`30` trials) narrows resolution to `6.7` percentage points with 95% Wilson CIs for `Gemini 4 Helium (XHigh)` vs. `Gemini 4 Neon (XHigh)`. Host-side CLIs (`Antigravity CLI`, `OpenCode CLI --standalone`) run in **stream-audited isolated `HOME`** sandboxes rather than kernel-namespace agent containers. Multi-seed `n >= 10` hosted `amd64` sweeps across the full `75`-task split are planned for M1/M3.
 - **Historical `v5-v9` Archive:** All `100` prior `v5-v8` trials, compute-scaling studies, and audit errata are preserved untouched in [`CHANGELOG.md`](./CHANGELOG.md) and [`m0_baseline_receipt.json`](./m0_baseline_receipt.json).

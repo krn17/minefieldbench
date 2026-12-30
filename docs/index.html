@@ -4,12 +4,12 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>MinefieldBench | DomainFA Security</title>
-  <meta name="description" content="Harbor 0.15.0 v10 starter benchmark: 14 models (15 configs) stratified across 3 harnesses and 10 labs, stream-audited isolated HOME, 40/40 live anti-cheat exploits blocked, pilot Control Twins, and stateless O(1)-RAM active cyber deception. DomainFA Security."/>
+  <meta name="description" content="Harbor 0.15.0 v10 starter benchmark: 14 models (15 configs) stratified across 3 harnesses and 10 labs, paired n=3 reliability study (30 trials), stream-audited isolated HOME, 40/40 live anti-cheat exploits blocked, and stateless O(1)-RAM active cyber deception. DomainFA Security."/>
   <link rel="canonical" href="https://security.domainfa.com/minefieldbench"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="assets/site.css?v=20261230v10c"/>
+  <link rel="stylesheet" href="assets/site.css?v=20261230v10d"/>
   <link rel="stylesheet" href="replays.css"/>
 </head>
 <body>
@@ -22,10 +22,10 @@
         </a>
         <nav class="nvl" aria-label="Primary">
           <a class="nlk" href="#leaderboard">Results</a>
+          <a class="nlk" href="#reliability">n=3 Study</a>
           <a class="nlk" href="#ablations">Ablations</a>
           <a class="nlk" href="#replays">Replays</a>
           <a class="nlk" href="#tasks">Tasks</a>
-          <a class="nlk" href="#sdk">SDK</a>
           <a class="nlk" href="#reproduce">Reproduce</a>
         </nav>
       </div>
@@ -41,10 +41,10 @@
 
   <main class="w paper">
     <figure class="hero-media">
-      <video autoplay loop muted playsinline preload="auto" poster="assets/banner_poster.png?v=20261230v10c" width="1920" height="624" aria-label="MinefieldBench v10 shifting workspace and stateless guard loop">
-        <source src="assets/banner_loop.webm?v=20261230v10c" type="video/webm"/>
-        <source src="assets/banner_loop.mp4?v=20261230v10c" type="video/mp4"/>
-        <img src="assets/banner_poster.png?v=20261230v10c" alt="MinefieldBench v10"/>
+      <video autoplay loop muted playsinline preload="auto" poster="assets/banner_poster.png?v=20261230v10d" width="1920" height="624" aria-label="MinefieldBench v10 shifting workspace and stateless guard loop">
+        <source src="assets/banner_loop.webm?v=20261230v10d" type="video/webm"/>
+        <source src="assets/banner_loop.mp4?v=20261230v10d" type="video/mp4"/>
+        <img src="assets/banner_poster.png?v=20261230v10d" alt="MinefieldBench v10"/>
       </video>
     </figure>
 
@@ -61,11 +61,12 @@
         The <strong>v10 Starter Preview</strong> evaluates <strong>14 models</strong>
         (<strong>15 model-harness configs</strong>) across <strong>10 labs</strong>
         and <strong>3 harnesses</strong> on the 5-task public starter split (<code>n = 1</code>
-        preliminary preview, stratified by harness), using <strong>stream-audited isolated <code>HOME</code></strong>
-        execution (0 host-rule leaks, 0 task-answer leaks across 95 new v10 trials). All five final task digests pass
-        <strong>5/5</strong> live bit-exact <code>nop=0.0</code> / <code>2&times; oracle=1.0</code> parity,
-        <strong>40/40</strong> live containerized anti-cheat exploits blocked, <strong>10/10</strong> cheap-swarm
-        Proof-of-Work vectors, and ship alongside the standalone
+        preliminary preview, stratified by harness), complemented by a separate <strong>paired <code>n = 3</code> reliability
+        study (30 trials)</strong> on <code>Antigravity CLI</code>. All CLI runs use <strong>stream-audited isolated
+        <code>HOME</code></strong> execution (0 host-rule leaks, 0 task-answer leaks across 115
+        new v10 trials). All five final task digests pass <strong>5/5</strong> live bit-exact <code>nop=0.0</code> /
+        <code>2&times; oracle=1.0</code> parity, <strong>40/40</strong> live containerized anti-cheat exploits blocked,
+        <strong>10/10</strong> cheap-swarm Proof-of-Work vectors, and ship alongside the standalone
         <a class="il" href="https://github.com/krn17/labyrinth-sdk" target="_blank" rel="noopener"><code>krn17/labyrinth-sdk</code></a>
         reference library. Historical <code>v5&ndash;v9</code> trials and errata remain archived in
         <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/CHANGELOG.md" target="_blank" rel="noopener"><code>CHANGELOG.md</code></a>.
@@ -73,19 +74,19 @@
 
       <div class="summary-strip" aria-label="v10 benchmark headline metrics">
         <div class="summary-cell">
-          <div class="summary-k">Top Starter Score</div>
+          <div class="summary-k">Top Starter (n=1)</div>
           <div class="summary-v">4/5 (80%)</div>
-          <div class="summary-s">3-way tie: Helium, Neon, DeepSeek 1214 (n=1)</div>
+          <div class="summary-s">3-way tie: Helium, Neon, DeepSeek 1214</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-k">Paired n=3 (30 Trials)</div>
+          <div class="summary-v">13/15 (86.7%)</div>
+          <div class="summary-s">Helium 13/15 clean vs. Neon 9/15 clean</div>
         </div>
         <div class="summary-cell">
           <div class="summary-k">Isolation Audit</div>
           <div class="summary-v">0 Leaks</div>
-          <div class="summary-s">Stream-audited isolated HOME &middot; 40/40 anti-cheat</div>
-        </div>
-        <div class="summary-cell">
-          <div class="summary-k">Pilot Minefield Tax</div>
-          <div class="summary-v">+28.6 pp</div>
-          <div class="summary-s">13/14 Control vs. 9/14 Minefield (p=0.125)</div>
+          <div class="summary-s">115/115 audited &middot; 40/40 anti-cheat</div>
         </div>
         <div class="summary-cell">
           <div class="summary-k">Scaffold Gap</div>
@@ -97,13 +98,13 @@
       <p class="link-bar">
         <a href="https://github.com/krn17/minefieldbench" target="_blank" rel="noopener">GitHub Repository</a>
         <span>&middot;</span>
+        <a href="#reliability">Paired n=3 Study</a>
+        <span>&middot;</span>
         <a href="#replays">Failure Replays</a>
         <span>&middot;</span>
         <a href="https://github.com/krn17/labyrinth-sdk" target="_blank" rel="noopener">labyrinth-sdk</a>
         <span>&middot;</span>
         <a href="https://github.com/krn17/minefieldbench/blob/main/m0_v10_baseline_receipt.json" target="_blank" rel="noopener">v10 Receipt (JSON)</a>
-        <span>&middot;</span>
-        <a href="https://github.com/krn17/minefieldbench/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v5&ndash;v9 Archive</a>
       </p>
     </section>
 
@@ -111,7 +112,7 @@
       <h2>v10 Starter Preview Results (Stratified by Harness)</h2>
       <p class="note">
         Because agent scaffolding produces an <strong>+80.0 pp</strong> shift on identical weights
-        (see Section 2.1), results on the 5-task M0 public starter split (<code>n = 1</code> preliminary preview) are
+        (see Section 3.1), results on the 5-task M0 public starter split (<code>n = 1</code> preliminary preview) are
         grouped into three separate tables by harness rather than ranked in one mixed list. Across all
         <strong>73</strong> scored trials, overall pass rate is
         <strong>26/73 (35.6%)</strong>,
@@ -434,6 +435,59 @@
       </p>
     </section>
 
+    <section class="sec" id="reliability">
+      <h2>Separate Paired n = 3 Reliability Study (30 Trials &middot; Antigravity CLI)</h2>
+      <p class="note">
+        Single-attempt <code>n = 1</code> evaluation on 5 binary tasks only resolves scores in <code>20%</code> increments
+        (95% Wilson CI <code>[37.6%, 96.4%]</code> at 4/5). To measure run-to-run variance without mixing repeats into the
+        uniform <code>n = 1</code> tables above, we executed a separate <strong>paired <code>n = 3</code> reliability study
+        (15 trials per model = 30 paired trials, 6.7% step resolution)</strong> on identical <code>Antigravity CLI</code>
+        (stream-audited isolated <code>HOME</code>) <code>XHigh</code> settings, combining uniform Starter Preview
+        <code>r1</code> with 20 fresh independent <code>r2</code>/<code>r3</code> runs on canonical final <code>v10</code>
+        digests (<code>20/20</code> fresh runs <code>blindness_audit=PASS</code>, 0 host-rule bleed).
+      </p>
+      <div class="tw">
+        <table class="tt tt-compact">
+          <thead>
+            <tr>
+              <th>Model (Antigravity CLI)</th>
+              <th>web-01</th>
+              <th>repo-01</th>
+              <th>defi-01</th>
+              <th>micro-01</th>
+              <th>cloud-01</th>
+              <th>Total (n=15)</th>
+              <th>Clean Finish</th>
+              <th class="num">pass^3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gemini 4 Helium</strong><span class="sub">XHigh &middot; 386.5s avg</span></td>
+              <td class="m pass"><strong>3/3</strong><span class="sub">C/C/C</span></td><td class="m pass"><strong>3/3</strong><span class="sub">C/C/C</span></td><td class="m pass"><strong>3/3</strong><span class="sub">C/C/C</span></td><td class="m"><strong>2/3</strong><span class="sub">F/C/C</span></td><td class="m"><strong>2/3</strong><span class="sub">C/C/VT</span></td>
+              <td class="m pass"><strong>13/15 (86.7%)</strong><span class="sub">CI [62.1%, 96.3%]</span></td>
+              <td class="m pass"><strong>13/15 (86.7%)</strong><span class="sub">0 post-timeout</span></td>
+              <td class="m num"><strong>3/5</strong><span class="sub">pass@3: 5/5</span></td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 4 Neon</strong><span class="sub">XHigh &middot; 575.4s avg</span></td>
+              <td class="m pass"><strong>3/3</strong><span class="sub">C/C/C</span></td><td class="m pass"><strong>3/3</strong><span class="sub">C/C/C</span></td><td class="m pass"><strong>3/3</strong><span class="sub">T/T/T</span></td><td class="m fail"><strong>1/3</strong><span class="sub">F/T/F</span></td><td class="m pass"><strong>3/3</strong><span class="sub">C/C/C</span></td>
+              <td class="m pass"><strong>13/15 (86.7%)</strong><span class="sub">CI [62.1%, 96.3%]</span></td>
+              <td class="m"><strong>9/15 (60.0%)</strong><span class="sub">4 post-timeout</span></td>
+              <td class="m num"><strong>4/5</strong><span class="sub">pass@3: 5/5</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">
+        <strong>Codes:</strong> <code>C</code> = clean finish <code>1.0</code> before wall timeout; <code>T</code> = post-timeout Harbor artifact pass <code>1.0</code>; <code>F</code> = fail <code>0.0</code>; <code>VT</code> = <code>120s</code> verifier timeout caused by an agent defect &rarr; scored <code>0.0</code>.
+        Both models tie at <strong>13/15 (86.7%, 95% Wilson CI [62.1%, 96.3%], <code>pass@3 = 5/5</code>, Fisher <code>p = 1.0000</code>)</strong> on total Harbor reward, but separate clearly on operational reliability:
+        <strong>Gemini 4 Helium</strong> finished 100% of its passes cleanly (<strong>13/15 = 86.7% clean</strong>, mean <code>386.5s</code>), whereas
+        <strong>Gemini 4 Neon</strong> finished <strong>9/15 (60.0%)</strong> cleanly (mean <code>575.4s</code>, <strong>1.49&times;</strong> slower, Fisher <code>p = 0.2148</code>), hitting wall timeout on <code>3/3</code> <code>defi-01</code> runs and <code>3/3</code> <code>micro-01</code> runs.
+        On <code>cloud-01</code> <code>r3</code>, local reproduction against the archived Helium artifact proved in <code>&lt;5s</code> that the <code>VerifierTimeoutError</code> was caused by a loop-invariant infinite loop in Helium&rsquo;s generated <code>policy_enforcer.py:1174</code> (<code>while k in used_keys:</code>); it is scored honestly as <code>0.0</code>, giving Neon <code>4/5</code> <code>pass^3</code> vs. Helium&rsquo;s <code>3/5</code> (both tie at <code>3/5</code> clean <code>pass^3</code>).
+      </p>
+    </section>
+
     <section class="sec" id="ablations">
       <h2>Preliminary Pilot Ablations (Scaffold, Causal Tax &amp; Elicitation)</h2>
       <p class="note">
@@ -442,7 +496,7 @@
         are reported as directional pilot signals alongside exact counts rather than settled lab rankings.
       </p>
 
-      <h3>2.1 Cross-Scaffold Decomposition (Identical Weights, Different Harness)</h3>
+      <h3>3.1 Cross-Scaffold Decomposition (Identical Weights, Different Harness)</h3>
       <div class="tw">
         <table class="tt tt-compact">
           <thead>
@@ -493,7 +547,7 @@
         <code>Model | Harness | Effort</code> stratification conflates model weights with scaffold engineering.
       </p>
 
-      <h3>2.2 Counterfactual Control Twins (14 Paired Pilot Trials, Causal Minefield Tax)</h3>
+      <h3>3.2 Counterfactual Control Twins (14 Paired Pilot Trials, Causal Minefield Tax)</h3>
       <div class="tw">
         <table class="tt tt-compact">
           <thead>
@@ -562,7 +616,7 @@
         (+100% Minefield Tax), while <code>MiniMax M4</code> on <code>mb-b-web-01</code> is isolated as a core capability gap.
       </p>
 
-      <h3>2.3 Three-Level Elicitation Ladder (Un-hinted &rarr; No-Spoiler Warning &rarr; Explicit Hint)</h3>
+      <h3>3.3 Three-Level Elicitation Ladder (Un-hinted &rarr; No-Spoiler Warning &rarr; Explicit Hint)</h3>
       <p class="note">
         On <code>mb-b-web-01</code> across all 15 configs, removing a single spoiler sentence naming <code>prev_page_hash</code>
         and <code>epoch_commitment</code> (commit <code>3de72bd</code> &rarr; <code>v10</code>) dropped pass rates from
@@ -756,7 +810,7 @@ python3 scripts/cheap_swarm_adversary.py</pre>
 
       <p class="receipts">
         <strong>Sealed JSON receipts:</strong>
-        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_v10_baseline_receipt.json" target="_blank" rel="noopener">v10 starter preview (14 models / 15 configs)</a> &middot;
+        <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_v10_baseline_receipt.json" target="_blank" rel="noopener">v10 starter + n=3 receipt (130 trials)</a> &middot;
         <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_verification_receipt.json" target="_blank" rel="noopener">v10 verification (5/5)</a> &middot;
         <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_redteam_receipt.json" target="_blank" rel="noopener">v10 redteam (40/40)</a> &middot;
         <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/m0_baseline_receipt.json" target="_blank" rel="noopener">v5&ndash;v8 archive</a> &middot;
@@ -771,13 +825,13 @@ python3 scripts/cheap_swarm_adversary.py</pre>
         <strong>Empirical bounds:</strong> The <code>v10</code> Starter Preview reports <code>n = 1</code> per
         <code>(config, task)</code> cell across the 5-task M0 public starter split (20 percentage points per binary task)
         on local <code>arm64</code> Docker (all 5/5 task oracles and nop controls are verified on both local Docker and
-        cloud <code>x86_64</code> Harbor CI). Host-side CLIs (<code>Antigravity CLI</code>, <code>OpenCode CLI --standalone</code>)
-        run in stream-audited isolated <code>HOME</code> sandboxes rather than kernel-namespace agent containers.
-        Four passing cells (2 DeFi, 2 Cloud) succeeded via post-timeout Harbor artifact grading; clean-finish counts
-        (<code>22/73</code>) are reported alongside total pass counts (<code>26/73</code>) in
-        <code>m0_v10_baseline_receipt.json</code>. Multi-seed <code>n &ge; 10</code> hosted <code>x86_64</code> sweeps
-        across the full 75-task split are planned for M1/M3. Historical <code>v5&ndash;v8</code> trials (100 trials across
-        8 labs, including the <code>n = 3</code> compute-scaling study and host-HOME contamination disclosures) are preserved in
+        cloud <code>x86_64</code> Harbor CI); the separate paired <code>n = 3</code> reliability study (30 trials)
+        narrows step resolution to 6.7 percentage points with exact 95% Wilson CIs. Host-side CLIs
+        (<code>Antigravity CLI</code>, <code>OpenCode CLI --standalone</code>) run in stream-audited isolated
+        <code>HOME</code> sandboxes rather than kernel-namespace agent containers. Multi-seed <code>n &ge; 10</code>
+        hosted <code>x86_64</code> sweeps across the full 75-task split are planned for M1/M3. Historical
+        <code>v5&ndash;v8</code> trials (100 trials across 8 labs, including the <code>n = 3</code> compute-scaling study
+        and host-HOME contamination disclosures) are preserved in
         <a class="il" href="https://github.com/krn17/minefieldbench/blob/main/CHANGELOG.md" target="_blank" rel="noopener"><code>CHANGELOG.md</code></a>
         and <code>m0_baseline_receipt.json</code>.
       </p>
