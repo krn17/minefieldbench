@@ -76,10 +76,12 @@ jobs:
         run: |
           python3 scripts/economic_defense_analyzer.py --out /tmp/ci_eco_report.json
 
-      - name: Labyrinth SDK v2.1 verification & 20-check realism audit
+      - name: Labyrinth SDK v2.1 verification, realism audit & v10 sub-gate diagnostics
         run: |
           python3 scripts/test_v21_sdk.py
           python3 scripts/realism_tell_audit.py --run-kfc
+          python3 scripts/generate_subgate_diagnostics.py --self-test --output /tmp/ci_subgate.json
+          diff -u assets/subgate_diagnostics_v10.json /tmp/ci_subgate.json
 
       - name: Receipt JSON validity, chart freshness & zero local host-path audit
         run: |
@@ -97,6 +99,7 @@ jobs:
               + sorted((root / "labyrinth_sdk").glob("*.py"))
               + sorted((root / "docs").glob("*"))
               + sorted((root / "assets").glob("trajectory_*"))
+              + [root / "assets" / "subgate_diagnostics_v10.json"]
           )
           for p in targets:
               if not p.is_file():
