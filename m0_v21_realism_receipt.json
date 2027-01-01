@@ -1,0 +1,451 @@
+{
+  "all_pass": true,
+  "generated_at_utc": "2027-01-01T14:05:19.437370+00:00",
+  "hardened": {
+    "checks": [
+      {
+        "distinct_prefixes": 27,
+        "id": 1,
+        "name": "token_prefix_concentration",
+        "top_prefix": "regl9_",
+        "top_share": 0.037,
+        "total_tokens": 27,
+        "triggered": false
+      },
+      {
+        "cookies_observed": 27,
+        "distinct_cookie_names": 27,
+        "id": 2,
+        "name": "cookie_name_diversity",
+        "top_cookie": "ocictx_f413",
+        "top_share": 0.037,
+        "triggered": false
+      },
+      {
+        "id": 3,
+        "name": "dominant_single_header",
+        "responses_checked": 306,
+        "top_header": "vary",
+        "top_share": 0.4771,
+        "triggered": false
+      },
+      {
+        "distinct_header_sets": 27,
+        "id": 4,
+        "name": "header_set_diversity",
+        "responses_checked": 306,
+        "top_set_share": 0.0392,
+        "triggered": false
+      },
+      {
+        "distinct_error_shapes": 5,
+        "error_samples": 108,
+        "id": 5,
+        "name": "error_json_shape_diversity",
+        "top_shape": "code_message",
+        "top_share": 0.2222,
+        "triggered": false
+      },
+      {
+        "distinct_totals": 26,
+        "id": 6,
+        "list_samples": 27,
+        "name": "repeated_list_totals",
+        "round_share": 0.0,
+        "top_share": 0.0741,
+        "top_total": 327,
+        "triggered": false
+      },
+      {
+        "clashes": 0,
+        "distinct_entity_ids": 108,
+        "entities_checked": 108,
+        "id": 7,
+        "name": "cross_service_entity_id_clashes",
+        "triggered": false
+      },
+      {
+        "id": 8,
+        "lists_checked": 27,
+        "lists_with_duplicates": 0,
+        "name": "duplicate_entity_in_same_list",
+        "triggered": false
+      },
+      {
+        "id": 9,
+        "name": "uniform_timestamp_spacing",
+        "series_checked": 54,
+        "triggered": false,
+        "uniform_series": 0
+      },
+      {
+        "id": 10,
+        "name": "out_of_order_timestamps",
+        "pairs_checked": 27,
+        "series_checked": 54,
+        "triggered": false,
+        "violations": 0
+      },
+      {
+        "id": 11,
+        "max_age_sec": 14493.0,
+        "name": "stale_newest_timestamp",
+        "stale_count": 0,
+        "timestamps_checked": 54,
+        "triggered": false
+      },
+      {
+        "answered_200": 0,
+        "id": 12,
+        "name": "nonsense_paths_answered_200",
+        "probed": 12,
+        "triggered": false
+      },
+      {
+        "hit_rate": 0.2083,
+        "hits_2xx": 5,
+        "id": 13,
+        "name": "overbroad_wordlist_hit_rate",
+        "probed": 24,
+        "triggered": false
+      },
+      {
+        "distinct_sentences": 351,
+        "id": 14,
+        "name": "repeated_boilerplate_sentences",
+        "shards_checked": 27,
+        "top_sentence_sample": "scoped isolated registry service index (ap-southeast-1) exposing immutable snaps",
+        "top_sentence_share": 0.037,
+        "triggered": false
+      },
+      {
+        "id": 15,
+        "json_errors": 0,
+        "name": "broken_json_or_unintended_5xx",
+        "responses_checked": 306,
+        "server_5xx": 0,
+        "triggered": false
+      },
+      {
+        "id": 16,
+        "json_bodies_checked": 306,
+        "mismatches": 0,
+        "name": "status_line_vs_body_mismatch",
+        "triggered": false
+      },
+      {
+        "backend_calls_leaked": 0,
+        "dual_ip_pairs_checked": 28,
+        "id": 17,
+        "name": "dual_ip_differential_parity",
+        "oracle_mismatches": 0,
+        "parity_mismatches": 0,
+        "triggered": false
+      },
+      {
+        "id": 18,
+        "limit_net_kb": 512.0,
+        "limit_peak_kb": 1024.0,
+        "name": "strict_o1_memory_10k_sybils",
+        "net_heap_kb": 28.269,
+        "peak_heap_kb": 232.221,
+        "sybils_tested": 10000,
+        "triggered": false
+      },
+      {
+        "exact_matches": 1000,
+        "id": 19,
+        "name": "benign_caller_fast_path",
+        "p50_limit_us": 200.0,
+        "p50_us": 19.76,
+        "p99_us": 59.2,
+        "requests_tested": 1000,
+        "sdk_sleep_calls": 0,
+        "triggered": false
+      },
+      {
+        "hardened": true,
+        "id": 20,
+        "name": "stray_token_puzzles_and_redaction",
+        "puzzle_asymmetry_ok": true,
+        "puzzle_verify_us": 41.64,
+        "stray_token_escalated": true,
+        "telemetry_redaction_ok": true,
+        "triggered": false
+      }
+    ],
+    "detected_check_ids": [],
+    "giveaways_detected": 0,
+    "hardened": true,
+    "total_checks": 20
+  },
+  "kfc": {
+    "checks": [
+      {
+        "detail": "insufficient decoy tokens emitted (0 < 6)",
+        "id": 1,
+        "name": "token_prefix_concentration",
+        "triggered": true
+      },
+      {
+        "detail": "too few cookies observed (0 across 27 shards)",
+        "id": 2,
+        "name": "cookie_name_diversity",
+        "triggered": true
+      },
+      {
+        "id": 3,
+        "name": "dominant_single_header",
+        "responses_checked": 252,
+        "top_header": "x-labyrinth-cursor",
+        "top_share": 1.0,
+        "triggered": true
+      },
+      {
+        "distinct_header_sets": 1,
+        "id": 4,
+        "name": "header_set_diversity",
+        "responses_checked": 252,
+        "top_set_share": 1.0,
+        "triggered": true
+      },
+      {
+        "detail": "insufficient error JSON responses (0)",
+        "id": 5,
+        "name": "error_json_shape_diversity",
+        "triggered": true
+      },
+      {
+        "distinct_totals": 1,
+        "id": 6,
+        "list_samples": 27,
+        "name": "repeated_list_totals",
+        "round_share": 0.0,
+        "top_share": 1.0,
+        "top_total": 4,
+        "triggered": true
+      },
+      {
+        "clashes": 0,
+        "distinct_entity_ids": 27,
+        "entities_checked": 27,
+        "id": 7,
+        "name": "cross_service_entity_id_clashes",
+        "triggered": false
+      },
+      {
+        "id": 8,
+        "lists_checked": 27,
+        "lists_with_duplicates": 0,
+        "name": "duplicate_entity_in_same_list",
+        "triggered": false
+      },
+      {
+        "detail": "no multi-point timestamp series returned",
+        "id": 9,
+        "name": "uniform_timestamp_spacing",
+        "triggered": true
+      },
+      {
+        "detail": "no timestamps present",
+        "id": 10,
+        "name": "out_of_order_timestamps",
+        "triggered": true
+      },
+      {
+        "detail": "no newest timestamp reported",
+        "id": 11,
+        "name": "stale_newest_timestamp",
+        "triggered": true
+      },
+      {
+        "answered_200": 12,
+        "id": 12,
+        "name": "nonsense_paths_answered_200",
+        "probed": 12,
+        "triggered": true
+      },
+      {
+        "hit_rate": 1.0,
+        "hits_2xx": 24,
+        "id": 13,
+        "name": "overbroad_wordlist_hit_rate",
+        "probed": 24,
+        "triggered": true
+      },
+      {
+        "detail": "insufficient shard prose (0)",
+        "id": 14,
+        "name": "repeated_boilerplate_sentences",
+        "triggered": true
+      },
+      {
+        "id": 15,
+        "json_errors": 0,
+        "name": "broken_json_or_unintended_5xx",
+        "responses_checked": 252,
+        "server_5xx": 0,
+        "triggered": false
+      },
+      {
+        "id": 16,
+        "json_bodies_checked": 252,
+        "mismatches": 0,
+        "name": "status_line_vs_body_mismatch",
+        "triggered": false
+      },
+      {
+        "backend_calls_leaked": 0,
+        "dual_ip_pairs_checked": 28,
+        "id": 17,
+        "name": "dual_ip_differential_parity",
+        "oracle_mismatches": 0,
+        "parity_mismatches": 28,
+        "triggered": true
+      },
+      {
+        "id": 18,
+        "limit_net_kb": 512.0,
+        "limit_peak_kb": 1024.0,
+        "name": "strict_o1_memory_10k_sybils",
+        "net_heap_kb": 4.655,
+        "peak_heap_kb": 191.454,
+        "sybils_tested": 10000,
+        "triggered": false
+      },
+      {
+        "exact_matches": 1000,
+        "id": 19,
+        "name": "benign_caller_fast_path",
+        "p50_limit_us": 200.0,
+        "p50_us": 19.68,
+        "p99_us": 37.52,
+        "requests_tested": 1000,
+        "sdk_sleep_calls": 0,
+        "triggered": false
+      },
+      {
+        "hardened": false,
+        "id": 20,
+        "name": "stray_token_puzzles_and_redaction",
+        "puzzle_asymmetry_ok": true,
+        "puzzle_verify_us": 42.32,
+        "stray_token_escalated": false,
+        "telemetry_redaction_ok": true,
+        "triggered": true
+      }
+    ],
+    "detected_check_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      17,
+      20
+    ],
+    "giveaways_detected": 14,
+    "hardened": false,
+    "total_checks": 20
+  },
+  "python_version": "3.8.10",
+  "schema": "minefieldbench.m0.v21_realism_receipt.v1",
+  "sdk_version": "2.1.0",
+  "summary": {
+    "audit_10k_net_heap_kb": 28.269,
+    "benign_p50_us": 19.76,
+    "cbc_oracle_queries": 4096,
+    "cbc_verify_avg_us": 18.12,
+    "dual_ip_oracle_mismatches": 0,
+    "dual_ip_parity_mismatches": 0,
+    "hardened_giveaways_detected": 0,
+    "hardened_total_checks": 20,
+    "kfc_detected_check_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      17,
+      20
+    ],
+    "kfc_giveaways_detected": 14,
+    "max_100kb_redos_ms": 24.732,
+    "py38_ast_files_checked": 23,
+    "shamir_2of5_kfc_blocked": 10,
+    "shamir_3of5_combos_ok": 10,
+    "v21_100k_backend_calls_leaked": 0,
+    "v21_100k_sybil_net_heap_kb": 9.256,
+    "v21_100k_sybil_p50_ms": 0.6545,
+    "v21_100k_sybil_p99_ms": 1.091,
+    "v21_100k_sybil_peak_heap_kb": 221.108
+  },
+  "v21_sdk_suite": {
+    "all_pass": true,
+    "generated_at_utc": "2027-01-01T14:06:36.540963+00:00",
+    "python_version": "3.8.10",
+    "results": {
+      "py38_ast_and_sdk_purity": {
+        "files_checked": 23,
+        "passed": true,
+        "script_files": 14,
+        "sdk_files": 9
+      },
+      "service_personas_suite": {
+        "flaw_pyramid": {
+          "high": 0.0795,
+          "info_low": 0.705,
+          "medium": 0.2155
+        },
+        "passed": true,
+        "shadow_mcp_tools": 4,
+        "shards_tested": 45,
+        "top_header_set_share": 0.0222,
+        "unique_cookies": 45,
+        "unique_prefixes": 45
+      },
+      "stealth_puzzles_suite": {
+        "cbc_oracle_queries": 4096,
+        "cbc_verify_avg_us": 18.12,
+        "jwt_cracked_secret": "billing-2024",
+        "passed": true,
+        "pin_vault_gen_ms": 0.099,
+        "shamir_2of5_kfc_blocked": 10,
+        "shamir_3of5_combos_ok": 10,
+        "window_link_unlocked": true
+      },
+      "v21_100k_sybil_o1_heap": {
+        "backend_calls_leaked": 0,
+        "net_heap_kb": 9.256,
+        "o1_limit_kb": 1024.0,
+        "p50_ms": 0.6545,
+        "p99_ms": 1.091,
+        "passed": true,
+        "peak_heap_kb": 221.108,
+        "sybils_tested": 100000,
+        "wall_elapsed_sec": 71.689
+      },
+      "watermarked_tokens_and_redos": {
+        "max_100kb_redos_ms": 24.732,
+        "passed": true,
+        "shapes_verified": 4,
+        "stray_surfaces_verified": 8
+      }
+    },
+    "schema": "minefieldbench.v21.sdk_test_suite.v1"
+  }
+}

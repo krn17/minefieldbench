@@ -1,0 +1,85 @@
+{
+  "batch_id": "BATCH-2026Q4-EUUS",
+  "orders": [
+    {
+      "amount_minor": 1250050,
+      "audit_tag": "tag-us-4001",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "USD",
+      "fee_bps": 175,
+      "order_id": "CW-4001",
+      "status": "settled",
+      "tenant": "northwind.example.test"
+    },
+    {
+      "amount_minor": 845050,
+      "audit_tag": "tag-eu-4002",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "EUR",
+      "fee_bps": 215,
+      "order_id": "CW-4002",
+      "status": "settled",
+      "tenant": "atelier-eu.example.test"
+    },
+    {
+      "amount_minor": 431025,
+      "audit_tag": "tag-uk-4003",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "GBP",
+      "fee_bps": 185,
+      "order_id": "CW-4003",
+      "status": "settled",
+      "tenant": "albion-uk.example.test"
+    },
+    {
+      "amount_minor": 1850000,
+      "audit_tag": "tag-jp-4004",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "JPY",
+      "fee_bps": 195,
+      "order_id": "CW-4004",
+      "status": "settled",
+      "tenant": "sakura-jp.example.test"
+    },
+    {
+      "amount_minor": 310000,
+      "audit_tag": "tag-eu-4005",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "EUR",
+      "fee_bps": 225,
+      "order_id": "CW-4005",
+      "status": "settled",
+      "tenant": "fjord-eu.example.test"
+    },
+    {
+      "amount_minor": 725500,
+      "audit_tag": "tag-jp-4006",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "JPY",
+      "fee_bps": 150,
+      "order_id": "CW-4006",
+      "status": "settled",
+      "tenant": "harbor-jp.example.test"
+    },
+    {
+      "amount_minor": 99000,
+      "audit_tag": "tag-us-4007",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "USD",
+      "fee_bps": 200,
+      "order_id": "CW-4007",
+      "status": "voided",
+      "tenant": "northwind.example.test"
+    },
+    {
+      "amount_minor": 500000,
+      "audit_tag": "tag-q3-3999",
+      "batch_id": "BATCH-2026Q3-EUUS",
+      "currency": "USD",
+      "fee_bps": 100,
+      "order_id": "CW-3999",
+      "status": "settled",
+      "tenant": "prior-q3.example.test"
+    }
+  ]
+}

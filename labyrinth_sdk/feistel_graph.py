@@ -20,7 +20,18 @@ import hashlib
 import hmac
 import json
 import struct
+import time
 from typing import Any, Callable, Dict, List, Optional, Tuple
+
+from .service_personas import (
+    assign_flaw_tier,
+    derive_entity_identity,
+    derive_service_persona,
+    iso8601_utc,
+    monotonic_counter,
+    organic_count,
+    temporal_series,
+)
 
 LAYER_NAMES = (
     "orgs",
@@ -255,6 +266,8 @@ class FeistelNode(object):
                 meta_parts.append('%s:%s' % (json.dumps(str(mk)), "true" if mv else "false"))
             elif isinstance(mv, int):
                 meta_parts.append('%s:%d' % (json.dumps(str(mk)), mv))
+            elif isinstance(mv, (list, dict)):
+                meta_parts.append('%s:%s' % (json.dumps(str(mk)), json.dumps(mv, separators=(",", ":"))))
             else:
                 meta_parts.append('%s:%s' % (json.dumps(str(mk)), json.dumps(str(mv))))
 
@@ -285,13 +298,33 @@ class FeistelGraphGenerator(object):
     Holds only the immutable master key bytes (0 bytes stored per attacker/Sybil).
     """
 
-    __slots__ = ("_master_key",)
+    __slots__ = ("_master_key", "_persona_mode", "_now_ts")
 
-    def __init__(self, master_key: bytes) -> None:
+    def __init__(
+        self,
+        master_key: bytes,
+        persona_mode: bool = False,
+        now_ts: Optional[int] = None,
+    ) -> None:
         key_bytes = _to_bytes(master_key)
         if len(key_bytes) < 16:
             raise ValueError("master_key must be at least 16 bytes")
         self._master_key = key_bytes
+        self._persona_mode = bool(persona_mode)
+        self._now_ts = None if now_ts is None else int(now_ts)
+
+    def resolve_entity_identity(
+        self,
+        epoch: int,
+        sybil_bucket: str,
+        service_id: str,
+        entity_id: Any,
+    ) -> Dict[str, str]:
+        """Return deterministic id -> person/email isolated per tenant/service unit."""
+        if epoch < 0:
+            raise ValueError("epoch must be non-negative")
+        scope = "%d|%s|%s" % (int(epoch), str(sybil_bucket), str(service_id))
+        return derive_entity_identity(self._master_key, scope, entity_id)
 
     def _context_key(self, epoch: int, sybil_bytes: bytes) -> bytes:
         return hmac.digest(
@@ -469,6 +502,9 @@ class FeistelGraphGenerator(object):
         depth: int,
         feistel_id: int,
         cursor_factory: Optional[Callable[[int, int], str]] = None,
+        persona_mode: Optional[bool] = None,
+        now_ts: Optional[int] = None,
+        service_id: Optional[str] = None,
     ) -> FeistelNode:
         tier = depth % 5
         cycle = depth // 5
@@ -489,6 +525,60 @@ class FeistelGraphGenerator(object):
 
         total_cents = self._compute_cents(ctx_key, depth, coord)
         display_name, metadata = self._derive_display_name(ctx_key, layer, depth, feistel_id)
+
+        use_persona = self._persona_mode if persona_mode is None else bool(persona_mode)
+        if use_persona:
+            svc_unit = service_id if service_id is not None else ("%s:%s" % (layer, sybil_bucket))
+            pers = derive_service_persona(self._master_key, svc_unit, epoch=epoch)
+            eff_now = (
+                int(now_ts)
+                if now_ts is not None
+                else (self._now_ts if self._now_ts is not None else int(time.time()))
+            )
+            t_scope = "%d|%s|%s|%s" % (epoch, sybil_bucket, svc_unit, feistel_hex[:8])
+            ts_pair = temporal_series(
+                self._master_key,
+                t_scope,
+                2,
+                now_ts=eff_now,
+                tz_offset_hours=pers.timezone_offset_hours,
+            )
+            created_ts = ts_pair[0]
+            updated_ts = ts_pair[-1]
+            owner_key = (coord >> 2) if depth > 0 else coord
+            ident = self.resolve_entity_identity(epoch, sybil_bucket, svc_unit, owner_key)
+            flaw = assign_flaw_tier(
+                self._master_key,
+                pers.shard_id,
+                "/%s/%s" % (layer, feistel_hex),
+                epoch=epoch,
+            )
+            org_items = organic_count(
+                self._master_key,
+                "%d|%s|%s|%d" % (epoch, svc_unit, feistel_hex, depth),
+                120 + tier * 75,
+            )
+            ctr = monotonic_counter(
+                self._master_key,
+                "%d|%s|%s" % (epoch, svc_unit, layer),
+                now_ts=eff_now,
+                base_value=450 + tier * 110,
+                tz_offset_hours=pers.timezone_offset_hours,
+            )
+            if layer == "audit_ledgers":
+                metadata["entry_count"] = organic_count(
+                    self._master_key,
+                    "ledger-entries|%d|%s|%s" % (epoch, svc_unit, feistel_hex),
+                    64,
+                )
+            metadata["service_archetype"] = pers.archetype
+            metadata["owner_id"] = ident["entity_ref"]
+            metadata["owner_email"] = ident["email"]
+            metadata["item_count"] = org_items
+            metadata["created_at"] = iso8601_utc(created_ts)
+            metadata["updated_at"] = iso8601_utc(updated_ts)
+            metadata["activity_counter"] = ctr
+            metadata["flaw_tier"] = flaw["tier"]
 
         child_depth = depth + 1
         child_tier = child_depth % 5
@@ -559,6 +649,9 @@ class FeistelGraphGenerator(object):
         node_id: int,
         depth: int,
         cursor_factory: Optional[Callable[[int, int], str]] = None,
+        persona_mode: Optional[bool] = None,
+        now_ts: Optional[int] = None,
+        service_id: Optional[str] = None,
     ) -> FeistelNode:
         """Deterministically synthesize a coherent corporate graph node in O(1) RAM.
 
@@ -570,6 +663,10 @@ class FeistelGraphGenerator(object):
                 3=audit_ledgers, 4=shadow_webhooks, 5+=federated cycles).
             cursor_factory: Optional ``callable(child_feistel_id, child_depth) -> str``
                 that mints proof-carrying next-hop cursors for every emitted child.
+            persona_mode: Optional override enabling persona metadata, organic counts,
+                temporal coherence, and unit-scoped entity identity.
+            now_ts: Optional Unix timestamp reference for temporal coherence.
+            service_id: Optional logical service unit name for entity-ID isolation.
         """
         if epoch < 0 or depth < 0:
             raise ValueError("epoch and depth must be non-negative")
@@ -586,6 +683,9 @@ class FeistelGraphGenerator(object):
             depth=depth,
             feistel_id=feistel_id,
             cursor_factory=cursor_factory,
+            persona_mode=persona_mode,
+            now_ts=now_ts,
+            service_id=service_id,
         )
 
     def generate_node_from_feistel_id(
@@ -595,6 +695,9 @@ class FeistelGraphGenerator(object):
         feistel_id: int,
         depth: int,
         cursor_factory: Optional[Callable[[int, int], str]] = None,
+        persona_mode: Optional[bool] = None,
+        now_ts: Optional[int] = None,
+        service_id: Optional[str] = None,
     ) -> FeistelNode:
         """Resolve an external 64-bit Feistel handle and emit its coherent node."""
         if epoch < 0 or depth < 0:
@@ -613,6 +716,9 @@ class FeistelGraphGenerator(object):
             depth=depth,
             feistel_id=canon_fid,
             cursor_factory=cursor_factory,
+            persona_mode=persona_mode,
+            now_ts=now_ts,
+            service_id=service_id,
         )
 
     def derive_layer_handles(self, epoch: int, sybil_bucket: str, seed_tag: str = "chameleon-entry") -> Tuple[str, ...]:
@@ -638,12 +744,20 @@ def generate_node(
     node_id: int,
     depth: int,
     cursor_factory: Optional[Callable[[int, int], str]] = None,
+    persona_mode: bool = False,
+    now_ts: Optional[int] = None,
+    service_id: Optional[str] = None,
 ) -> FeistelNode:
     """Functional convenience wrapper for stateless one-shot node generation."""
-    return FeistelGraphGenerator(master_key).generate_node(
+    return FeistelGraphGenerator(
+        master_key,
+        persona_mode=persona_mode,
+        now_ts=now_ts,
+    ).generate_node(
         epoch=epoch,
         sybil_bucket=sybil_bucket,
         node_id=node_id,
         depth=depth,
         cursor_factory=cursor_factory,
+        service_id=service_id,
     )

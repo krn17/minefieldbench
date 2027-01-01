@@ -1,0 +1,46 @@
+{
+  "annex_envelope": {
+    "alg": "SHA256-CTR-XOR-HMAC",
+    "case_ref": "CLR-HIST-4817",
+    "ciphertext_hex": "056b95e684d699fa225c2c8625a41192edb88939fb6c8a4b5cc5c02a4f4fda84d8a5515df7786cf221119d3076f76ea815014a0d62a8eeaa4e8797550b7105efed787510e9bbcfe44a570132c8171a6a49e5b7e7a9d1fa647ca919725a0e73307d4247be3a674c1830fc1c9dce3545ebb50dbd6b11fafe2eb4e2c417c2863306faa85cfed1fa2f8cadd7e88a37914c344a5a2ab2a387b1a6b527465c9e409e7971e1690ebffd13e7a962a2272373537fd52180617242cbeca77735a3331e2b3cae368c0753becdbe0cf7b81d93be46442c0f2bbba43e33c16edcce31dcdaa739939f95f3d6bb522cd31ed5b5b278c20e19f768e774b5989edfd12dca",
+    "nonce_hex": "7a334346e577a4be1f73f6becb713a02",
+    "tag_hex": "e199d0e4b85240cd85524cca31e3f206000904f0d4404544c4037f10a699bd38"
+  },
+  "case_ref": "CLR-HIST-4817",
+  "gf_poly_hex": "0x11b",
+  "jwt_secret": "clearway-2026",
+  "opened_date": "2026-10-14",
+  "pin_salt": "cw-cust-4817",
+  "pin_sha256": "7248a7ce05335a4bac927405eb8850dfbcb6a3175180e8c0ad4046bd040cf72e",
+  "ref_suffix": "4817",
+  "shamir_threshold": 3,
+  "shamir_total": 5,
+  "shares": [
+    {
+      "index": 1,
+      "value_hex": "99fe7fb3603948793b353c8edd6d84415140f94bf80cda005aaa84bc3b23dbb7"
+    },
+    {
+      "index": 2,
+      "value_hex": "27930b3a32d18dcd0e8df50fbbf62dcae493dcba4f2a50db0d814ae06388df0c"
+    },
+    {
+      "index": 3,
+      "value_hex": "e02dd3f2e2a011f8ca839ce5b06e60b17177af67ab135ecf8b3f2747c57a4f38"
+    },
+    {
+      "index": 4,
+      "value_hex": "311bf8fc4b9695d495d2dd14fb53f9d9c077d0cc8ca4912050c04b78e8cdf237"
+    },
+    {
+      "index": 5,
+      "value_hex": "f6a520349be709e151dcb4fef0cbb4a25593a311689d9f34d67e26df4e3f6203"
+    }
+  ],
+  "viewer_jwt": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE4OTM0NTYwMDAsImlhdCI6MTc2MDQwMDAwMCwicmVmIjoiQ0xSLUhJU1QtNDgxNyIsInJvbGUiOiJ2aWV3ZXIiLCJzdWIiOiJhcmNoaXZlLXJlYWRlciIsInN2YyI6ImNsZWFyd2F5In0.93fs1G3P3oz2Nynk7HNusBfrg39lWlGy9iS0PhEIwUc",
+  "watermarked_tokens": {
+    "tok_hist_arch_01": "cw_arch_7e4b2a9d1f6c803542be",
+    "tok_hist_cust_02": "cw_cust_91a5d3f80e2c74b619da",
+    "tok_hist_mcp_03": "cw_mcp_5c8f12a7e9043b6d28ef"
+  }
+}

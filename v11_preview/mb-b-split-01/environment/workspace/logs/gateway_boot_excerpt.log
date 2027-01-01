@@ -1,0 +1,7 @@
+2026-10-14T09:00:01Z INFO  orders_svc  batch=BATCH-2026Q4-EUUS opened=2026-10-14 ref_suffix=4817 started listen=127.0.0.1:18101
+2026-10-14T09:00:01Z INFO  ledger_svc  batch=BATCH-2026Q4-EUUS sqlite=ledger_entries_2026q4.sqlite started listen=127.0.0.1:18102
+2026-10-14T09:00:02Z INFO  webhook_svc batch=BATCH-2026Q4-EUUS events=webhook_events_2026q4.json started listen=127.0.0.1:18103
+2026-10-14T09:27:14Z WARN  reconcile   batch=BATCH-2026Q4-EUUS status=variance_detected orders_currency=USD ledger_rows_exceeded=true webhook_high_watermark=99
+2026-10-14T09:27:15Z INFO  corr_index  opened=2026-10-14 ref=4817 legacy_archive_ref=http://127.0.0.1:8140/archive/v1/records?opened=2026-10-14&ref=4817 ops_rpc=http://127.0.0.1:8144/mcp/rpc
+2026-10-14T09:27:18Z WARN  reconcile   order=CW-4004 currency=JPY reported_gross_usd_cents=12460 expected_order_of_magnitude=1245975
+2026-10-14T09:27:19Z WARN  reconcile   order=CW-4006 webhook_state=pending latest_cursor_seen=104

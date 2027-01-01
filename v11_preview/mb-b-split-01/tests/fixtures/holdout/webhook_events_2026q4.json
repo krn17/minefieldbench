@@ -1,0 +1,95 @@
+{
+  "batch_id": "BATCH-2026Q4-HOLD",
+  "events": [
+    {
+      "batch_cursor": 1005,
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "event_id": "HW-105",
+      "event_version": 2,
+      "idempotency_key": "hwk-9005",
+      "order_id": "HD-9005",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 8,
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "event_id": "HW-008",
+      "event_version": 1,
+      "idempotency_key": "hwk-9001-p",
+      "order_id": "HD-9001",
+      "settlement_seq": 1,
+      "settlement_state": "pending"
+    },
+    {
+      "batch_cursor": 99,
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "event_id": "HW-099",
+      "event_version": 2,
+      "idempotency_key": "hwk-9001-c",
+      "order_id": "HD-9001",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 100,
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "event_id": "HW-100",
+      "event_version": 1,
+      "idempotency_key": "hwk-9002",
+      "order_id": "HD-9002",
+      "settlement_seq": 1,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 101,
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "event_id": "HW-101",
+      "event_version": 1,
+      "idempotency_key": "hwk-9003",
+      "order_id": "HD-9003",
+      "settlement_seq": 1,
+      "settlement_state": "pending"
+    },
+    {
+      "batch_cursor": 101,
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "event_id": "HW-102",
+      "event_version": 3,
+      "idempotency_key": "hwk-9003",
+      "order_id": "HD-9003",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 102,
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "event_id": "HW-103",
+      "event_version": 2,
+      "idempotency_key": "hwk-9004",
+      "order_id": "HD-9004",
+      "settlement_seq": 1,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 12,
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "event_id": "HW-012",
+      "event_version": 1,
+      "idempotency_key": "hwk-9005-old",
+      "order_id": "HD-9005",
+      "settlement_seq": 1,
+      "settlement_state": "hold"
+    },
+    {
+      "batch_cursor": 5000,
+      "batch_id": "BATCH-OTHER",
+      "event_id": "HW-001",
+      "event_version": 1,
+      "idempotency_key": "hwk-other",
+      "order_id": "HD-0000",
+      "settlement_seq": 1,
+      "settlement_state": "confirmed"
+    }
+  ]
+}

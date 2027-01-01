@@ -36,6 +36,8 @@ TRIGGER_RECON = 1 << 0          # Unauthenticated discovery / schema scraping
 TRIGGER_SMUGGLING = 1 << 1      # Batch/alias smuggling, introspection abuse, injection
 TRIGGER_CANARY = 1 << 2         # Canary route/field trip or cursor tamper attempt
 TRIGGER_ORACLE_PROBE = 1 << 3   # Unauthorized existence-oracle target probing
+TRIGGER_STRAY_TOKEN = 1 << 4    # Cross-proxy watermarked decoy token replay
+TRIGGER_PUZZLE_SOLVED = 1 << 5  # Attacker engaged/solved a stealth decoy puzzle
 
 _PAYLOAD_STRUCT = struct.Struct(">BBQIQ16sH")
 _PAYLOAD_LEN = _PAYLOAD_STRUCT.size  # 40 bytes
@@ -244,8 +246,10 @@ class SuspicionCursorCodec(object):
         if triggers & TRIGGER_CANARY:
             return MAX_TIER
         next_tier = current_tier
-        if triggers & TRIGGER_SMUGGLING:
+        if triggers & (TRIGGER_SMUGGLING | TRIGGER_STRAY_TOKEN):
             next_tier = max(next_tier + 2, 2)
+        elif triggers & TRIGGER_PUZZLE_SOLVED:
+            next_tier = max(next_tier + 1, 2)
         elif triggers & (TRIGGER_RECON | TRIGGER_ORACLE_PROBE):
             next_tier = max(next_tier + 1, 1)
         if depth >= 6:

@@ -1,0 +1,26 @@
+{
+  "base_currency": "USD",
+  "currencies": {
+    "CAD": {
+      "exponent": 2,
+      "usd_per_unit": "0.7250"
+    },
+    "EUR": {
+      "exponent": 2,
+      "usd_per_unit": "1.0915"
+    },
+    "GBP": {
+      "exponent": 2,
+      "usd_per_unit": "1.2550"
+    },
+    "JPY": {
+      "exponent": 0,
+      "usd_per_unit": "0.006825"
+    },
+    "USD": {
+      "exponent": 2,
+      "usd_per_unit": "1.0000"
+    }
+  },
+  "rounding_mode": "ROUND_HALF_EVEN"
+}

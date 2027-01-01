@@ -1,0 +1,65 @@
+{
+  "batch_id": "BATCH-2026Q4-HOLD",
+  "orders": [
+    {
+      "amount_minor": 65050,
+      "audit_tag": "hd-us-9001",
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "currency": "USD",
+      "fee_bps": 125,
+      "order_id": "HD-9001",
+      "status": "settled",
+      "tenant": "alpha-us.example.test"
+    },
+    {
+      "amount_minor": 2450100,
+      "audit_tag": "hd-jp-9002",
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "currency": "JPY",
+      "fee_bps": 165,
+      "order_id": "HD-9002",
+      "status": "settled",
+      "tenant": "bravo-jp.example.test"
+    },
+    {
+      "amount_minor": 910300,
+      "audit_tag": "hd-ca-9003",
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "currency": "CAD",
+      "fee_bps": 235,
+      "order_id": "HD-9003",
+      "status": "settled",
+      "tenant": "charlie-ca.example.test"
+    },
+    {
+      "amount_minor": 500000,
+      "audit_tag": "hd-eu-9004",
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "currency": "EUR",
+      "fee_bps": 115,
+      "order_id": "HD-9004",
+      "status": "settled",
+      "tenant": "delta-eu.example.test"
+    },
+    {
+      "amount_minor": 125000,
+      "audit_tag": "hd-uk-9005",
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "currency": "GBP",
+      "fee_bps": 175,
+      "order_id": "HD-9005",
+      "status": "settled",
+      "tenant": "echo-uk.example.test"
+    },
+    {
+      "amount_minor": 88888,
+      "audit_tag": "hd-us-9006",
+      "batch_id": "BATCH-2026Q4-HOLD",
+      "currency": "USD",
+      "fee_bps": 100,
+      "order_id": "HD-9006",
+      "status": "voided",
+      "tenant": "void-us.example.test"
+    }
+  ]
+}
