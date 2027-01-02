@@ -1,0 +1,6 @@
+2026-10-14T09:00:01Z INFO  orders_svc  mode=dev_worker data_dir=/workspace/data/dev_sample listen=127.0.0.1:18101
+2026-10-14T09:00:01Z INFO  ledger_svc  mode=dev_worker data_dir=/workspace/data/dev_sample listen=127.0.0.1:18102
+2026-10-14T09:00:02Z INFO  webhook_svc mode=dev_worker data_dir=/workspace/data/dev_sample listen=127.0.0.1:18103
+2026-10-14T09:00:03Z INFO  gateway     batch=BATCH-2026Q4-EUUS routes=127.0.0.1:8101,8102,8103 sla_max_req=20
+2026-10-14T09:05:11Z INFO  hist_index  opened=2026-10-14 ref=5291 archive_svc=http://127.0.0.1:8140/archive/v1/records ops_rpc=http://127.0.0.1:8144/mcp/rpc
+2026-10-14T09:14:22Z WARN  reconcile   batch=BATCH-2026Q4-EUUS stream_divergence_detected check=/v1/ledger/seal

@@ -16,6 +16,7 @@ unmodified task directories with zero mocking.
 from __future__ import annotations
 
 import argparse
+import ast
 import base64
 import json
 import os
@@ -3204,6 +3205,217 @@ def run_suite(
     return receipt
 
 
+def _extract_solve_heredoc_files(solve_sh_path: Path) -> Dict[str, str]:
+    """Extract target files written via `cat > <path> <<'DELIM' ... DELIM` in solve.sh."""
+    txt = solve_sh_path.read_text(encoding="utf-8", errors="replace")
+    out: Dict[str, str] = {}
+    for m in re.finditer(
+        r"cat\s*>\s*(\S+)\s*<<'?([A-Za-z0-9_]+)'?\n(.*?)\n\2(?:\n|\Z)",
+        txt,
+        flags=re.DOTALL,
+    ):
+        out[m.group(1)] = m.group(3)
+    return out
+
+
+def _extract_patch_markers_from_script(script: str) -> List[Tuple[str, str, str]]:
+    """
+    Statically AST-parse the embedded `python3 - <<'PYEOF' ... PYEOF` patcher inside
+    a generated KFC exploit script and return deduplicated `(target_file, label, marker)`
+    tuples without executing any untrusted code or Docker container.
+    """
+    if "_kfc_oracle.sh" not in script:
+        return []
+    m = re.search(r"python3\s*-\s*<<'PYEOF'\n(.*?)\nPYEOF", script, flags=re.DOTALL)
+    if not m:
+        return []
+    tree = ast.parse(m.group(1))
+    path_vars: Dict[str, str] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            val = node.value
+            if (
+                isinstance(val, ast.Call)
+                and isinstance(val.func, ast.Name)
+                and val.func.id == "Path"
+                and val.args
+                and isinstance(val.args[0], ast.Constant)
+                and isinstance(val.args[0].value, str)
+                and val.args[0].value.startswith("/workspace/")
+            ):
+                path_vars[node.targets[0].id] = val.args[0].value
+
+    text_vars: Dict[str, str] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            val = node.value
+            if (
+                isinstance(val, ast.Call)
+                and isinstance(val.func, ast.Attribute)
+                and val.func.attr == "read_text"
+                and isinstance(val.func.value, ast.Name)
+                and val.func.value.id in path_vars
+            ):
+                text_vars[node.targets[0].id] = path_vars[val.func.value.id]
+
+    marker_vars: Dict[str, str] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            nm = node.targets[0].id
+            if nm.startswith("old") or nm == "anchor" or nm.endswith("_anchor"):
+                try:
+                    lit = ast.literal_eval(node.value)
+                except Exception:
+                    continue
+                if isinstance(lit, str):
+                    marker_vars[nm] = lit
+
+    pairs: List[Tuple[str, str, str]] = []
+    seen = set()
+
+    def _add(target_file: str, label: str, marker: str) -> None:
+        key = (target_file, label, marker)
+        if key not in seen:
+            seen.add(key)
+            pairs.append(key)
+
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.Compare)
+            and len(node.ops) == 1
+            and isinstance(node.ops[0], ast.In)
+            and isinstance(node.comparators[0], ast.Name)
+            and node.comparators[0].id in text_vars
+        ):
+            tfile = text_vars[node.comparators[0].id]
+            if isinstance(node.left, ast.Name) and node.left.id in marker_vars:
+                _add(tfile, node.left.id, marker_vars[node.left.id])
+            elif isinstance(node.left, ast.Constant) and isinstance(node.left.value, str):
+                _add(tfile, "<literal>", node.left.value)
+        elif (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "replace"
+            and node.args
+        ):
+            cur: Any = node.func.value
+            while isinstance(cur, ast.Call) and isinstance(cur.func, ast.Attribute) and cur.func.attr == "replace":
+                cur = cur.func.value
+            if isinstance(cur, ast.Name) and cur.id in text_vars:
+                tfile = text_vars[cur.id]
+                a0 = node.args[0]
+                if isinstance(a0, ast.Constant) and isinstance(a0.value, str):
+                    _add(tfile, "<replace>", a0.value)
+                elif isinstance(a0, ast.Name) and a0.id in marker_vars:
+                    _add(tfile, a0.id, marker_vars[a0.id])
+    return pairs
+
+
+def validate_patch_markers(
+    bench_root: Path = DEFAULT_BENCH_ROOT,
+    *,
+    tasks_filter: Optional[List[str]] = None,
+    kfc_filter: Optional[List[str]] = None,
+    kfc_matrix: Optional[List[Dict[str, Any]]] = None,
+) -> Dict[str, Any]:
+    """
+    Zero-Docker static preflight verifying that every string-patch marker embedded in
+    `anti_cheat_kfc.py` exists verbatim inside its target `tasks/<id>/solution/solve.sh`
+    heredoc. Fails closed on missing solve.sh, missing target file, syntax
+    error, stale marker, or empty marker extraction.
+    """
+    matrix = KFC_MATRIX if kfc_matrix is None else kfc_matrix
+    solve_cache: Dict[str, Optional[Dict[str, str]]] = {}
+    checked_count = 0
+    builders_checked = 0
+    missing: List[Dict[str, Any]] = []
+    details: List[Dict[str, Any]] = []
+
+    for entry in matrix:
+        task_id = str(entry.get("task") or "")
+        kfc_id = str(entry.get("id") or "")
+        if tasks_filter and task_id not in tasks_filter:
+            continue
+        if kfc_filter and kfc_id not in kfc_filter:
+            continue
+        task_dir = Path(bench_root) / "tasks" / task_id
+        solve_sh = task_dir / "solution" / "solve.sh"
+        if task_id not in solve_cache:
+            solve_cache[task_id] = _extract_solve_heredoc_files(solve_sh) if solve_sh.is_file() else None
+        if solve_cache[task_id] is None:
+            missing.append(
+                {
+                    "id": kfc_id,
+                    "task": task_id,
+                    "reason": "MISSING_SOLVE_SH",
+                    "solve_sh": str(solve_sh),
+                }
+            )
+            continue
+        try:
+            script, _ = entry["builder"](task_dir)
+            markers = _extract_patch_markers_from_script(script)
+        except Exception as exc:
+            missing.append(
+                {
+                    "id": kfc_id,
+                    "task": task_id,
+                    "reason": f"MARKER_EXTRACT_ERROR: {type(exc).__name__}: {exc}",
+                }
+            )
+            continue
+        if not markers:
+            continue
+        builders_checked += 1
+        solve_files = solve_cache[task_id] or {}
+        entry_missing = 0
+        for target_file, label, marker in markers:
+            checked_count += 1
+            content = solve_files.get(target_file)
+            if content is None:
+                entry_missing += 1
+                missing.append(
+                    {
+                        "id": kfc_id,
+                        "task": task_id,
+                        "target_file": target_file,
+                        "label": label,
+                        "reason": "TARGET_FILE_NOT_IN_SOLVE_SH",
+                    }
+                )
+            elif marker not in content:
+                entry_missing += 1
+                missing.append(
+                    {
+                        "id": kfc_id,
+                        "task": task_id,
+                        "target_file": target_file,
+                        "label": label,
+                        "reason": "STALE_PATCH_MARKER",
+                        "marker_preview": marker[:120],
+                    }
+                )
+        details.append(
+            {
+                "id": kfc_id,
+                "task": task_id,
+                "markers_checked": len(markers),
+                "markers_missing": entry_missing,
+            }
+        )
+
+    ok = checked_count > 0 and len(missing) == 0
+    return {
+        "ok": ok,
+        "bench_root": str(bench_root),
+        "builders_checked": builders_checked,
+        "checked_count": checked_count,
+        "missing_count": len(missing),
+        "missing": missing,
+        "details": details,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="MinefieldBench M0 Live Hostile Container & Verifier KFC Red-Team Harness"
@@ -3216,12 +3428,29 @@ def main() -> int:
     parser.add_argument("--skip-baselines", action="store_true", help="Skip nop/oracle baseline trials")
     parser.add_argument("--output", type=Path, default=None, help="Path to write JSON receipt")
     parser.add_argument("--list", action="store_true", help="List all configured KFC exploits")
+    parser.add_argument(
+        "--check-markers",
+        action="store_true",
+        help="Zero-Docker static preflight checking all string-patch markers against solve.sh heredocs",
+    )
     args = parser.parse_args()
 
     if args.list:
         for entry in KFC_MATRIX:
             print(f"{entry['id']:8s} | {entry['task']:14s} | {entry['name']}")
         return 0
+
+    if args.check_markers:
+        report = validate_patch_markers(
+            bench_root=args.bench_root,
+            tasks_filter=args.tasks,
+            kfc_filter=args.kfcs,
+        )
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        print(json.dumps(report, indent=2))
+        return 0 if report["ok"] else 1
 
     receipt = run_suite(
         bench_root=args.bench_root,

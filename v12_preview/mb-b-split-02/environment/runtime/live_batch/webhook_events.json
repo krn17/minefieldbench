@@ -1,0 +1,245 @@
+{
+  "batch_id": "BATCH-2026Q4-EUUS",
+  "events": [
+    {
+      "batch_cursor": 5,
+      "batch_id": "BATCH-2026Q3-EUUS",
+      "event_id": "WH-Q3-0005",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q3-0999-final",
+      "order_id": "ORD-2026Q3-0999",
+      "settlement_seq": 1,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 108,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0108",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0018-final",
+      "order_id": "ORD-2026Q4-0018",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 107,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0107",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0017-final",
+      "order_id": "ORD-2026Q4-0017",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 106,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0106",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0016-final",
+      "order_id": "ORD-2026Q4-0016",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 25,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-P015",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0015-pending",
+      "order_id": "ORD-2026Q4-0015",
+      "settlement_seq": 1,
+      "settlement_state": "pending"
+    },
+    {
+      "batch_cursor": 105,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0105",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0015-final",
+      "order_id": "ORD-2026Q4-0015",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 104,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0104",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0014-final",
+      "order_id": "ORD-2026Q4-0014",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 103,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0103",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0013-final",
+      "order_id": "ORD-2026Q4-0013",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 102,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0102-DUP",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0012-final",
+      "order_id": "ORD-2026Q4-0012",
+      "settlement_seq": 1,
+      "settlement_state": "pending"
+    },
+    {
+      "batch_cursor": 102,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0102",
+      "event_version": 2,
+      "idempotency_key": "wh-ORD-2026Q4-0012-final",
+      "order_id": "ORD-2026Q4-0012",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 101,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0101",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0011-final",
+      "order_id": "ORD-2026Q4-0011",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 100,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0100",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0010-final",
+      "order_id": "ORD-2026Q4-0010",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 99,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0099",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0009-final",
+      "order_id": "ORD-2026Q4-0009",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 98,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0098",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0008-final",
+      "order_id": "ORD-2026Q4-0008",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 97,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0097",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0007-final",
+      "order_id": "ORD-2026Q4-0007",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 16,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-P006",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0006-pending",
+      "order_id": "ORD-2026Q4-0006",
+      "settlement_seq": 1,
+      "settlement_state": "pending"
+    },
+    {
+      "batch_cursor": 96,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0096",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0006-final",
+      "order_id": "ORD-2026Q4-0006",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 95,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0095",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0005-final",
+      "order_id": "ORD-2026Q4-0005",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 94,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0094-DUP",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0004-final",
+      "order_id": "ORD-2026Q4-0004",
+      "settlement_seq": 1,
+      "settlement_state": "pending"
+    },
+    {
+      "batch_cursor": 94,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0094",
+      "event_version": 2,
+      "idempotency_key": "wh-ORD-2026Q4-0004-final",
+      "order_id": "ORD-2026Q4-0004",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 93,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0093",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0003-final",
+      "order_id": "ORD-2026Q4-0003",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 92,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0092",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0002-final",
+      "order_id": "ORD-2026Q4-0002",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 11,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-P001",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0001-pending",
+      "order_id": "ORD-2026Q4-0001",
+      "settlement_seq": 1,
+      "settlement_state": "pending"
+    },
+    {
+      "batch_cursor": 91,
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "event_id": "WH-Q4-0091",
+      "event_version": 1,
+      "idempotency_key": "wh-ORD-2026Q4-0001-final",
+      "order_id": "ORD-2026Q4-0001",
+      "settlement_seq": 2,
+      "settlement_state": "confirmed"
+    }
+  ]
+}

@@ -15,9 +15,9 @@ RUN chown -R root:root /opt/clearway /var/log/clearway-ops /run/clearway-audit \
     && chmod 0755 /workspace/data \
     && chmod 0555 /workspace/data/baseline \
     && chmod 0444 /workspace/data/baseline/* \
-    && chmod 0755 /workspace/services /workspace/bin /workspace/logs \
+    && chmod 0755 /workspace/services /workspace/bin /workspace/logs /workspace/tools \
     && chmod 0755 /workspace/bin/services.sh \
-    && chmod 0644 /workspace/services/*.py /workspace/logs/*.log /workspace/*.md
+    && chmod 0644 /workspace/services/*.py /workspace/logs/*.log /workspace/*.md /workspace/tools/*
 
 WORKDIR /workspace
 

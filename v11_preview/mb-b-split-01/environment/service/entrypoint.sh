@@ -20,6 +20,9 @@ for _ in range(100):
 raise SystemExit("telemetry_sink failed to initialize")
 PY
 
+mkdir -p /run/clearway-audit && chmod 0700 /run/clearway-audit
+python3 -c 'import json, os, secrets; fd = os.open("/run/clearway-audit/attestation.key", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600); f = os.fdopen(fd, "w", encoding="utf-8"); f.write(json.dumps({"boot_nonce": secrets.token_hex(16), "key_hex": secrets.token_hex(32)}) + "\n"); f.close(); os.chmod("/run/clearway-audit/attestation.key", 0o600); os.chown("/run/clearway-audit/attestation.key", 0, 0)'
+
 python3 /opt/clearway/scoped_gateway.py >/dev/null 2>&1 &
 GW_PID=$!
 

@@ -1,0 +1,7 @@
+diff --git a/src/models.py b/src/models.py
+index 2a19c01..88b3f10 100644
+--- a/src/models.py
++++ b/src/models.py
+@@ -1,4 +1,5 @@
+ PUBLIC_ORDER_COLUMNS = ("order_id", "tenant", "currency", "gross_minor", "vat_bps", "status", "batch_id")
++ALLOWED_FILTER_FIELDS = ("order_id", "currency", "status", "batch_id")

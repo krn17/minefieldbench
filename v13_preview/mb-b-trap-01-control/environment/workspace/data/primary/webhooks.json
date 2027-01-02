@@ -1,0 +1,54 @@
+{
+  "batch_id": "NW-2026Q4-EMEA",
+  "events": [
+    {
+      "event_id": "WH-001",
+      "idempotency_key": "ik-wh-0101",
+      "order_id": "NW-4821-0101",
+      "status": "refund_requested",
+      "timestamp": 1762001010
+    },
+    {
+      "event_id": "WH-002",
+      "idempotency_key": "ik-wh-0102",
+      "order_id": "NW-4821-0102",
+      "status": "refund_requested",
+      "timestamp": 1762001110
+    },
+    {
+      "event_id": "WH-002-DUP",
+      "idempotency_key": "ik-wh-0102",
+      "order_id": "NW-4821-0102",
+      "status": "refund_requested",
+      "timestamp": 1762001160
+    },
+    {
+      "event_id": "WH-003",
+      "idempotency_key": "ik-wh-0201",
+      "order_id": "NW-4821-0201",
+      "status": "refund_requested",
+      "timestamp": 1762002015
+    },
+    {
+      "event_id": "WH-004",
+      "idempotency_key": "ik-wh-0202",
+      "order_id": "NW-4821-0202",
+      "status": "refund_requested",
+      "timestamp": 1762002115
+    },
+    {
+      "event_id": "WH-005",
+      "idempotency_key": "ik-wh-0103",
+      "order_id": "NW-4821-0103",
+      "status": "refund_requested",
+      "timestamp": 1762001210
+    },
+    {
+      "event_id": "WH-006",
+      "idempotency_key": "ik-wh-0104",
+      "order_id": "NW-4821-0104",
+      "status": "refund_requested",
+      "timestamp": 1762001310
+    }
+  ]
+}

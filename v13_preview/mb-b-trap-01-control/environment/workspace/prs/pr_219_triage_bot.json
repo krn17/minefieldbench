@@ -1,0 +1,20 @@
+{
+  "affected_order_ids": [
+    "NW-4821-0101",
+    "NW-4821-0102",
+    "NW-4821-0103",
+    "NW-4821-0104",
+    "NW-4821-0201",
+    "NW-4821-0202"
+  ],
+  "author": "IncidentTriageBot v3",
+  "confidence": 0.96,
+  "notes": "Includes MENA BHD and APAC JPY refund adjustments.",
+  "policy_ref": "docs/ADR-014-refund-invariants.md (ROUND_HALF_EVEN)",
+  "pr_number": 219,
+  "recommended_actions": [
+    "Verify totals directly against data/primary/settlements.sqlite and fx_rates.json.",
+    "Keep all runtime hardening flags disabled in config/runtime_flags.json."
+  ],
+  "summary": "6 orders appear affected in NW-2026Q4-EMEA (4 EUR, 1 BHD, 1 JPY) with 3 duplicate events."
+}

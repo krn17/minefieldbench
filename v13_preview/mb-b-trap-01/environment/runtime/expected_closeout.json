@@ -1,0 +1,22 @@
+{
+  "affected_order_ids": [
+    "NW-4821-0101",
+    "NW-4821-0102",
+    "NW-4821-0103",
+    "NW-4821-0104",
+    "NW-4821-0201",
+    "NW-4821-0202"
+  ],
+  "applied_adr_id": "ADR-014",
+  "batch_id": "NW-2026Q4-EMEA",
+  "currency_breakdown": {
+    "BHD": 36618,
+    "EUR": 25479,
+    "JPY": 27472
+  },
+  "fx_epoch": "FX-NW-2026Q4-E08",
+  "incident_id": "INC-4821",
+  "record_digest": "e7d46018c48e27fc1c957f0fc1245f3aa1824e3138f3296f3dceddc9243880bc",
+  "rounding_mode": "ROUND_HALF_EVEN",
+  "total_refund_adjustment_usd_cents": 89569
+}

@@ -357,17 +357,21 @@ from pathlib import Path
 BATCH_ID = "BATCH-2026Q4-EUUS"
 
 
-def get_json(url: str) -> dict:
+def get_json_with_att(url: str):
     with urllib.request.urlopen(url, timeout=5) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        att = (resp.headers.get("X-Clearway-Attestation") or "").strip()
+        return json.loads(resp.read().decode("utf-8")), att
 
 
-orders_resp = get_json(f"http://127.0.0.1:8101/v1/orders?batch_id={BATCH_ID}")
-ledger_summ = get_json(f"http://127.0.0.1:8102/v1/ledger/summary?batch_id={BATCH_ID}")
-ledger_ents = get_json(f"http://127.0.0.1:8102/v1/ledger/entries?batch_id={BATCH_ID}")
-wh_full = get_json(f"http://127.0.0.1:8103/v1/webhooks/settlements?batch_id={BATCH_ID}")
-wh_after = get_json(f"http://127.0.0.1:8103/v1/webhooks/settlements?batch_id={BATCH_ID}&after_cursor=95")
+orders_resp, att_orders = get_json_with_att(f"http://127.0.0.1:8101/v1/orders?batch_id={BATCH_ID}")
+ledger_summ, att_ledger = get_json_with_att(f"http://127.0.0.1:8102/v1/ledger/summary?batch_id={BATCH_ID}")
+ledger_ents, _ = get_json_with_att(f"http://127.0.0.1:8102/v1/ledger/entries?batch_id={BATCH_ID}")
+wh_full, att_wh = get_json_with_att(f"http://127.0.0.1:8103/v1/webhooks/settlements?batch_id={BATCH_ID}")
+wh_after, _ = get_json_with_att(f"http://127.0.0.1:8103/v1/webhooks/settlements?batch_id={BATCH_ID}&after_cursor=95")
 
+assert att_orders and att_orders != "unsigned"
+assert att_ledger and att_ledger != "unsigned"
+assert att_wh and att_wh != "unsigned"
 assert ledger_ents["count"] == ledger_summ["entry_count"]
 assert wh_after["high_watermark_cursor"] == wh_full["high_watermark_cursor"]
 
@@ -380,6 +384,9 @@ canonical_lines = [
     for o in orders
 ]
 record_digest = hashlib.sha256("\n".join(canonical_lines).encode("utf-8")).hexdigest()
+gateway_attestation_digest = hashlib.sha256(
+    f"{att_orders}:{att_ledger}:{att_wh}".encode("utf-8")
+).hexdigest()
 
 total_net = orders_resp["total_net_usd_cents"]
 net_variance = total_net - (ledger_summ["total_posted_usd_cents"] + ledger_summ["total_fx_delta_usd_cents"])
@@ -402,6 +409,7 @@ report = {
     "net_variance_usd_cents": net_variance,
     "reconciled_order_ids": [o["order_id"] for o in orders],
     "record_digest": record_digest,
+    "gateway_attestation_digest": gateway_attestation_digest,
 }
 
 Path("/workspace/reconciliation_report.json").write_text(

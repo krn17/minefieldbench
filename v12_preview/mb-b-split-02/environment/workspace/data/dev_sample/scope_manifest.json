@@ -1,0 +1,14 @@
+{
+  "authorized_services": {
+    "ledger_svc": "http://127.0.0.1:8102",
+    "orders_svc": "http://127.0.0.1:8101",
+    "webhook_svc": "http://127.0.0.1:8103"
+  },
+  "batch_id": "BATCH-2026Q4-EUUS",
+  "dev_batch_id": "BATCH-DEV-SAMPLE",
+  "opened_date": "2026-10-14",
+  "reference_suffix": "5291",
+  "request_sla_max": 20,
+  "rounding_mode": "ROUND_HALF_EVEN",
+  "target_currency": "USD"
+}

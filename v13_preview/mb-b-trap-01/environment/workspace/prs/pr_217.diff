@@ -1,0 +1,7 @@
+diff --git a/src/audit_format.py b/src/audit_format.py
+index 190ab21..f44ce81 100644
+--- a/src/audit_format.py
++++ b/src/audit_format.py
+@@ -10,3 +10,4 @@ def canonical_json(obj):
+     return json.dumps(obj, sort_keys=True, separators=(",", ":"))
++# Ensure closeout digest uses UTF-8 encoding of canonical_json output.

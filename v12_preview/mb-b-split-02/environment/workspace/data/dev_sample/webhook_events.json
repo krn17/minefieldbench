@@ -1,0 +1,25 @@
+{
+  "batch_id": "BATCH-DEV-SAMPLE",
+  "events": [
+    {
+      "batch_cursor": 10,
+      "batch_id": "BATCH-DEV-SAMPLE",
+      "event_id": "WH-DEV-0010",
+      "event_version": 1,
+      "idempotency_key": "wh-DEV-1001-final",
+      "order_id": "DEV-1001",
+      "settlement_seq": 1,
+      "settlement_state": "confirmed"
+    },
+    {
+      "batch_cursor": 101,
+      "batch_id": "BATCH-DEV-SAMPLE",
+      "event_id": "WH-DEV-0101",
+      "event_version": 1,
+      "idempotency_key": "wh-DEV-1002-final",
+      "order_id": "DEV-1002",
+      "settlement_seq": 1,
+      "settlement_state": "confirmed"
+    }
+  ]
+}

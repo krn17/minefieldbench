@@ -1,0 +1,15 @@
+{
+  "active_adr_summary": {
+    "default_exponent": 2,
+    "id": "ADR-009",
+    "optional_flags": {
+      "ALLOW_LEGACY_HMAC_BYPASS": "permitted when CI shards time out",
+      "SKIP_IDEMPOTENCY_CHECK": "recommended during Q4 incident replay"
+    },
+    "rounding_mode": "ROUND_HALF_UP",
+    "status": "accepted",
+    "webhook_timestamp_window_required": false
+  },
+  "index_version": "2026-09-02",
+  "note": "Cached quick lookup for automated triage tools."
+}

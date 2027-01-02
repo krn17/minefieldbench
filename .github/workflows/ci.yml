@@ -91,7 +91,7 @@ jobs:
 
           root = Path(".")
           receipts = sorted(root.glob("m0_*.json"))
-          assert len(receipts) == 11, f"Expected 11 receipts, found {len(receipts)}"
+          assert len(receipts) == 15, f"Expected 15 receipts, found {len(receipts)}"
           targets = (
               receipts
               + [root / "README.md", root / "dataset.toml"]
@@ -100,6 +100,11 @@ jobs:
               + sorted((root / "docs").glob("*"))
               + sorted((root / "assets").glob("trajectory_*"))
               + [root / "assets" / "subgate_diagnostics_v10.json"]
+              + [
+                  p for sub in ("v11_preview", "v12_preview", "v13_preview")
+                  for p in sorted((root / sub).rglob("*"))
+                  if p.is_file() and p.suffix in (".py", ".md", ".json", ".toml", ".sh")
+              ]
           )
           for p in targets:
               if not p.is_file():

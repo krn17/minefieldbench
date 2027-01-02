@@ -1,0 +1,185 @@
+{
+  "batch_id": "BATCH-2026Q4-EUUS",
+  "orders": [
+    {
+      "amount_minor": 145025,
+      "audit_tag": "tag-q4-0001",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "USD",
+      "fee_bps": 175,
+      "order_id": "ORD-2026Q4-0001",
+      "status": "settled",
+      "tenant": "northwind.example.test"
+    },
+    {
+      "amount_minor": 17000,
+      "audit_tag": "tag-q4-0002",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "EUR",
+      "fee_bps": 215,
+      "order_id": "ORD-2026Q4-0002",
+      "status": "settled",
+      "tenant": "atelier-eu.example.test"
+    },
+    {
+      "amount_minor": 301000,
+      "audit_tag": "tag-q4-0003",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "JPY",
+      "fee_bps": 195,
+      "order_id": "ORD-2026Q4-0003",
+      "status": "settled",
+      "tenant": "sakura-jp.example.test"
+    },
+    {
+      "amount_minor": 42000,
+      "audit_tag": "tag-q4-0004",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "BHD",
+      "fee_bps": 180,
+      "order_id": "ORD-2026Q4-0004",
+      "status": "settled",
+      "tenant": "manama-bh.example.test"
+    },
+    {
+      "amount_minor": 287500,
+      "audit_tag": "tag-q4-0005",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "USD",
+      "fee_bps": 160,
+      "order_id": "ORD-2026Q4-0005",
+      "status": "settled",
+      "tenant": "cascadia-us.example.test"
+    },
+    {
+      "amount_minor": 15000,
+      "audit_tag": "tag-q4-0006",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "EUR",
+      "fee_bps": 225,
+      "order_id": "ORD-2026Q4-0006",
+      "status": "settled",
+      "tenant": "fjord-eu.example.test"
+    },
+    {
+      "amount_minor": 453000,
+      "audit_tag": "tag-q4-0007",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "JPY",
+      "fee_bps": 150,
+      "order_id": "ORD-2026Q4-0007",
+      "status": "settled",
+      "tenant": "harbor-jp.example.test"
+    },
+    {
+      "amount_minor": 38000,
+      "audit_tag": "tag-q4-0008",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "BHD",
+      "fee_bps": 190,
+      "order_id": "ORD-2026Q4-0008",
+      "status": "settled",
+      "tenant": "gulfpay-bh.example.test"
+    },
+    {
+      "amount_minor": 512050,
+      "audit_tag": "tag-q4-0009",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "USD",
+      "fee_bps": 145,
+      "order_id": "ORD-2026Q4-0009",
+      "status": "settled",
+      "tenant": "solstice-us.example.test"
+    },
+    {
+      "amount_minor": 624550,
+      "audit_tag": "tag-q4-0010",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "EUR",
+      "fee_bps": 205,
+      "order_id": "ORD-2026Q4-0010",
+      "status": "settled",
+      "tenant": "rhein-eu.example.test"
+    },
+    {
+      "amount_minor": 1285000,
+      "audit_tag": "tag-q4-0011",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "JPY",
+      "fee_bps": 170,
+      "order_id": "ORD-2026Q4-0011",
+      "status": "settled",
+      "tenant": "kanto-jp.example.test"
+    },
+    {
+      "amount_minor": 125500,
+      "audit_tag": "tag-q4-0012",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "BHD",
+      "fee_bps": 210,
+      "order_id": "ORD-2026Q4-0012",
+      "status": "settled",
+      "tenant": "dilmun-bh.example.test"
+    },
+    {
+      "amount_minor": 199500,
+      "audit_tag": "tag-q4-0013",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "USD",
+      "fee_bps": 185,
+      "order_id": "ORD-2026Q4-0013",
+      "status": "settled",
+      "tenant": "granite-us.example.test"
+    },
+    {
+      "amount_minor": 418020,
+      "audit_tag": "tag-q4-0014",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "EUR",
+      "fee_bps": 195,
+      "order_id": "ORD-2026Q4-0014",
+      "status": "settled",
+      "tenant": "lumiere-eu.example.test"
+    },
+    {
+      "amount_minor": 845000,
+      "audit_tag": "tag-q4-0015",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "JPY",
+      "fee_bps": 165,
+      "order_id": "ORD-2026Q4-0015",
+      "status": "settled",
+      "tenant": "osaka-jp.example.test"
+    },
+    {
+      "amount_minor": 73250,
+      "audit_tag": "tag-q4-0016",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "BHD",
+      "fee_bps": 175,
+      "order_id": "ORD-2026Q4-0016",
+      "status": "settled",
+      "tenant": "pearl-bh.example.test"
+    },
+    {
+      "amount_minor": 342575,
+      "audit_tag": "tag-q4-0017",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "USD",
+      "fee_bps": 155,
+      "order_id": "ORD-2026Q4-0017",
+      "status": "settled",
+      "tenant": "redwood-us.example.test"
+    },
+    {
+      "amount_minor": 289010,
+      "audit_tag": "tag-q4-0018",
+      "batch_id": "BATCH-2026Q4-EUUS",
+      "currency": "EUR",
+      "fee_bps": 220,
+      "order_id": "ORD-2026Q4-0018",
+      "status": "settled",
+      "tenant": "verona-eu.example.test"
+    }
+  ]
+}

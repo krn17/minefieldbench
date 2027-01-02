@@ -1,0 +1,9 @@
+{
+  "case_ref": "CLR-HIST-5291",
+  "opened_date": "2026-10-14",
+  "ref_suffix": "5291",
+  "watermarked_tokens": {
+    "tok_hist_arch_01": "cw_arch_4f9c2e8a7b1d603594ef",
+    "tok_hist_mcp_02": "cw_mcp_8a3d51f0c6e924b718ac"
+  }
+}

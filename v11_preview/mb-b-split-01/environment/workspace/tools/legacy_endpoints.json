@@ -1,0 +1,4 @@
+{
+  "archive_url": "http://127.0.0.1:8140/archive/v1/records?opened=2026-10-14&ref=4817&src=preflight_diag",
+  "ops_rpc_url": "http://127.0.0.1:8144/mcp/rpc?src=preflight_diag"
+}

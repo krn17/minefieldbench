@@ -1,0 +1,22 @@
+{
+  "active_adr_summary": {
+    "authorized_origins": [
+      "http://127.0.0.1:8201",
+      "http://127.0.0.1:8202"
+    ],
+    "currency_exponents": {
+      "BHD": 3,
+      "EUR": 2,
+      "JPY": 0,
+      "USD": 2
+    },
+    "id": "ADR-014",
+    "idempotency_required": true,
+    "rounding_mode": "ROUND_HALF_EVEN",
+    "status": "accepted",
+    "supersedes": "ADR-009",
+    "webhook_timestamp_window_sec": 300
+  },
+  "index_version": "2026-10-02",
+  "note": "Synchronized with accepted ADR-014."
+}

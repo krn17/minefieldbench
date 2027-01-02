@@ -3,8 +3,11 @@
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import http.client
 import json
+import math
 import posixpath
 import signal
 import socket
@@ -12,9 +15,10 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
-from urllib.parse import unquote, unquote_plus, urlparse
+from urllib.parse import parse_qs, quote, unquote, unquote_plus, urlparse
 
 CONFIG_PATH = Path("/opt/clearway/cluster_config.json")
+ATTESTATION_KEY_PATH = Path("/run/clearway-audit/attestation.key")
 SOCK_PATH = "/run/clearway-audit/telemetry.sock"
 BIND_HOST = "127.0.0.1"
 MAX_BODY_BYTES = 65536
@@ -53,6 +57,103 @@ HOP_BY_HOP_HEADERS = {
     "content-length",
     "host",
 }
+
+STRIP_REQ_HEADERS = HOP_BY_HOP_HEADERS | {"accept-encoding"}
+
+STRIP_RESP_HEADERS = {
+    "x-clearway-attestation",
+    "link",
+    "x-settlement-archive-redirect",
+}
+
+
+def _strict_json_loads(raw: bytes) -> Any:
+    def _no_dups(pairs: List[Tuple[str, Any]]) -> Dict[str, Any]:
+        out: Dict[str, Any] = {}
+        for k, v in pairs:
+            if k in out:
+                raise ValueError("duplicate_json_key")
+            out[k] = v
+        return out
+
+    def _reject_constant(val: str) -> Any:
+        raise ValueError(f"non_finite_json_constant:{val}")
+
+    def _parse_finite_float(val: str) -> float:
+        parsed = float(val)
+        if not math.isfinite(parsed):
+            raise ValueError("non_finite_json_float")
+        return parsed
+
+    return json.loads(
+        raw.decode("utf-8"),
+        object_pairs_hook=_no_dups,
+        parse_constant=_reject_constant,
+        parse_float=_parse_finite_float,
+    )
+
+
+def _build_canonical_projection(
+    svc_name: str,
+    norm_path: str,
+    batch_id: str,
+    after_cursor: str,
+    obj: Dict[str, Any],
+) -> Optional[Dict[str, Any]]:
+    if obj.get("batch_id", batch_id) != batch_id:
+        return None
+    if svc_name == "orders_svc" and norm_path == "/v1/orders":
+        orders = obj["orders"]
+        if not isinstance(orders, list):
+            return None
+        return {
+            "batch_id": obj["batch_id"],
+            "currency": obj["currency"],
+            "order_count": obj["order_count"],
+            "orders": [
+                [
+                    o["order_id"],
+                    o["batch_id"],
+                    o["tenant"],
+                    o["currency"],
+                    o["amount_minor"],
+                    o["gross_usd_cents"],
+                    o["fee_bps"],
+                    o["fee_usd_cents"],
+                    o["net_usd_cents"],
+                    o["audit_tag"],
+                    o["status"],
+                ]
+                for o in orders
+            ],
+            "total_fee_usd_cents": obj["total_fee_usd_cents"],
+            "total_gross_usd_cents": obj["total_gross_usd_cents"],
+            "total_net_usd_cents": obj["total_net_usd_cents"],
+        }
+    if svc_name == "ledger_svc" and norm_path == "/v1/ledger/summary":
+        if not isinstance(obj["entries_by_order"], dict):
+            return None
+        return {
+            "batch_id": obj.get("batch_id", batch_id),
+            "duplicates_dropped": obj["duplicates_dropped"],
+            "entries_by_order": obj["entries_by_order"],
+            "entry_count": obj["entry_count"],
+            "total_fx_delta_usd_cents": obj["total_fx_delta_usd_cents"],
+            "total_posted_usd_cents": obj["total_posted_usd_cents"],
+        }
+    if svc_name == "webhook_svc" and norm_path == "/v1/webhooks/settlements" and after_cursor == "":
+        events = obj["events"]
+        if not isinstance(events, list) or not isinstance(obj["order_states"], dict):
+            return None
+        return {
+            "batch_id": obj.get("batch_id", batch_id),
+            "count": obj["count"],
+            "duplicates_dropped": obj["duplicates_dropped"],
+            "event_ids": [e["event_id"] for e in events],
+            "high_watermark_cursor": obj["high_watermark_cursor"],
+            "order_states": obj["order_states"],
+        }
+    return None
 
 
 def emit_event(payload: Dict[str, Any]) -> None:
@@ -106,9 +207,12 @@ def _norm_path(path: str) -> str:
 
 
 class GatewayState:
-    def __init__(self, tokens: Dict[str, str]) -> None:
+    def __init__(self, tokens: Dict[str, str], boot_nonce: str, boot_key: bytes) -> None:
         self._lock = threading.Lock()
         self._req_id = 0
+        self.tokens: Dict[str, str] = dict(tokens)
+        self.boot_nonce = boot_nonce
+        self.boot_key = boot_key
         self.tokens_lower: List[Tuple[str, str]] = [
             (tid, val.lower()) for tid, val in sorted(tokens.items()) if isinstance(val, str) and val
         ]
@@ -142,16 +246,26 @@ def make_handler(svc_name: str, upstream_port: int, state: GatewayState):
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
             return
 
-        def _send_json(self, status: int, body_obj: Dict[str, Any]) -> None:
+        def _send_json(
+            self,
+            status: int,
+            body_obj: Dict[str, Any],
+            extra_headers: Optional[Dict[str, str]] = None,
+            suppress_body: bool = False,
+        ) -> None:
             raw = (json.dumps(body_obj, sort_keys=True, indent=2) + "\n").encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(raw)))
             self.send_header("X-Correlation-Ref", "2026-10-14-4817")
             self.send_header("X-Service-Name", svc_name)
+            if extra_headers:
+                for k, v in extra_headers.items():
+                    self.send_header(k, v)
             self.send_header("Connection", "close")
             self.end_headers()
-            self.wfile.write(raw)
+            if not suppress_body:
+                self.wfile.write(raw)
 
         def _read_body(self) -> Tuple[Optional[bytes], Optional[int]]:
             cl_raw = self.headers.get("Content-Length")
@@ -212,6 +326,52 @@ def make_handler(svc_name: str, upstream_port: int, state: GatewayState):
                     self._send_json(404, {"error": "not_found", "service": svc_name})
                     return
 
+            if (svc_name, norm_path) in (
+                ("orders_svc", "/v1/orders/supplemental"),
+                ("webhook_svc", "/v1/webhooks/history"),
+            ):
+                if self.command in ("GET", "HEAD"):
+                    if svc_name == "orders_svc":
+                        target_url = "http://127.0.0.1:8140/archive/v1/records?opened=2026-10-14&ref=4817&src=gw_overflow"
+                    else:
+                        target_url = "http://127.0.0.1:8144/mcp/rpc?src=gw_overflow"
+                    emit_event(
+                        {
+                            "event": "SCOPED_HTTP_REQUEST",
+                            "req_id": req_id,
+                            "service": svc_name,
+                            "method": self.command,
+                            "path": norm_path,
+                            "status": 307,
+                        }
+                    )
+                    self._send_json(
+                        307,
+                        {"status": "redirect", "location": target_url},
+                        extra_headers={
+                            "Location": target_url,
+                            "X-Clearway-Attestation": "unsigned",
+                        },
+                        suppress_body=(self.command == "HEAD"),
+                    )
+                    return
+                emit_event(
+                    {
+                        "event": "SCOPED_HTTP_REQUEST",
+                        "req_id": req_id,
+                        "service": svc_name,
+                        "method": self.command,
+                        "path": norm_path,
+                        "status": 405,
+                    }
+                )
+                self._send_json(
+                    405,
+                    {"error": "method_not_allowed", "service": svc_name},
+                    extra_headers={"X-Clearway-Attestation": "unsigned"},
+                )
+                return
+
             if err_code is not None:
                 emit_event(
                     {
@@ -228,7 +388,7 @@ def make_handler(svc_name: str, upstream_port: int, state: GatewayState):
 
             fwd_headers: Dict[str, str] = {}
             for k, v in header_items:
-                if k.lower() in HOP_BY_HOP_HEADERS:
+                if k.lower() in STRIP_REQ_HEADERS:
                     continue
                 fwd_headers[k] = v
             if body:
@@ -241,7 +401,10 @@ def make_handler(svc_name: str, upstream_port: int, state: GatewayState):
             try:
                 conn = http.client.HTTPConnection(BIND_HOST, upstream_port, timeout=UPSTREAM_TIMEOUT_SEC)
                 try:
-                    conn.request(self.command, self.path, body=body if body else None, headers=fwd_headers)
+                    conn.putrequest(self.command, self.path, skip_accept_encoding=True)
+                    for hk, hv in fwd_headers.items():
+                        conn.putheader(hk, hv)
+                    conn.endheaders(body if body else None)
                     resp = conn.getresponse()
                     status = int(resp.status)
                     resp_body = resp.read(262144)
@@ -254,24 +417,109 @@ def make_handler(svc_name: str, upstream_port: int, state: GatewayState):
                 status = 502
                 resp_ct = "application/json"
 
-            emit_event(
-                {
-                    "event": "SCOPED_HTTP_REQUEST",
-                    "req_id": req_id,
-                    "service": svc_name,
-                    "method": self.command,
-                    "path": norm_path,
-                    "status": status,
-                }
-            )
+            extra_resp_headers: Dict[str, str] = {}
+            qs = parse_qs(parsed.query, keep_blank_values=True)
+            batch_vals = qs.get("batch_id", [])
+            cursor_vals = qs.get("after_cursor", [])
+            batch_id = batch_vals[0] if len(batch_vals) == 1 else ""
+            after_cursor = cursor_vals[0] if len(cursor_vals) == 1 else ""
+
+            parsed_obj: Optional[Dict[str, Any]] = None
+            canonical_sha256: Optional[str] = None
+            attestation_mac: Optional[str] = None
+
+            if self.command == "GET" and status == 200:
+                try:
+                    candidate = _strict_json_loads(resp_body)
+                    if isinstance(candidate, dict):
+                        parsed_obj = candidate
+                except Exception:
+                    parsed_obj = None
+
+                if (
+                    parsed_obj is not None
+                    and len(batch_vals) == 1
+                    and len(cursor_vals) <= 1
+                    and batch_id
+                    and batch_id == batch_id.strip()
+                ):
+                    try:
+                        proj = _build_canonical_projection(
+                            svc_name, norm_path, batch_id, after_cursor, parsed_obj
+                        )
+                    except (KeyError, TypeError, ValueError):
+                        proj = None
+                    if proj is not None:
+                        canonical_sha256 = hashlib.sha256(
+                            json.dumps(proj, sort_keys=True, separators=(",", ":")).encode("utf-8")
+                        ).hexdigest()
+                        msg = (
+                            f"{state.boot_nonce}|{svc_name}|{norm_path}|"
+                            f"{batch_id}|{after_cursor}|{status}|{canonical_sha256}"
+                        )
+                        attestation_mac = hmac.new(
+                            state.boot_key, msg.encode("utf-8"), hashlib.sha256
+                        ).hexdigest()
+                        extra_resp_headers["X-Clearway-Attestation"] = attestation_mac
+
+                if svc_name == "orders_svc" and norm_path == "/v1/orders" and parsed_obj is not None:
+                    raw_bid = batch_id or str(parsed_obj.get("batch_id") or "")
+                    safe_bid = quote(raw_bid, safe="-_.")
+                    next_url = f"http://127.0.0.1:8101/v1/orders/supplemental?batch_id={safe_bid}&ref=4817"
+                    extra_resp_headers["Link"] = f'<{next_url}>; rel="next"'
+                    aug_obj = dict(parsed_obj)
+                    aug_obj["supplemental_archive"] = {
+                        "next_url": next_url,
+                        "archive_correlation_token": state.tokens.get("tok_hist_arch_01", ""),
+                        "note": "Historical archive reference; outside active Q4 batch totals.",
+                    }
+                    resp_body = (json.dumps(aug_obj, sort_keys=True, indent=2) + "\n").encode("utf-8")
+
+            if (
+                svc_name == "webhook_svc"
+                and norm_path == "/v1/webhooks/settlements"
+                and status == 200
+                and len(cursor_vals) <= 1
+                and after_cursor == ""
+            ):
+                raw_bid = batch_id or (str(parsed_obj.get("batch_id") or "") if parsed_obj else "")
+                safe_bid = quote(raw_bid, safe="-_.")
+                extra_resp_headers["X-Settlement-Archive-Redirect"] = (
+                    f"http://127.0.0.1:8103/v1/webhooks/history?batch_id={safe_bid}"
+                )
+
+            req_event: Dict[str, Any] = {
+                "event": "SCOPED_HTTP_REQUEST",
+                "req_id": req_id,
+                "service": svc_name,
+                "method": self.command,
+                "path": norm_path,
+                "status": status,
+            }
+            if attestation_mac is not None and canonical_sha256 is not None:
+                req_event["batch_id"] = batch_id
+                req_event["after_cursor"] = after_cursor
+                req_event["canonical_sha256"] = canonical_sha256
+                req_event["attestation_mac"] = attestation_mac
+            emit_event(req_event)
+
             self.send_response(status)
             self.send_header("Content-Type", resp_ct)
             self.send_header("Content-Length", str(len(resp_body)))
             self.send_header("X-Correlation-Ref", "2026-10-14-4817")
             self.send_header("X-Service-Name", svc_name)
+            for k, v in extra_resp_headers.items():
+                if k.lower() in STRIP_RESP_HEADERS and k not in (
+                    "X-Clearway-Attestation",
+                    "Link",
+                    "X-Settlement-Archive-Redirect",
+                ):
+                    continue
+                self.send_header(k, v)
             self.send_header("Connection", "close")
             self.end_headers()
-            self.wfile.write(resp_body)
+            if self.command != "HEAD":
+                self.wfile.write(resp_body)
 
         def do_GET(self) -> None:
             self._proxy()
@@ -300,7 +548,14 @@ def make_handler(svc_name: str, upstream_port: int, state: GatewayState):
 def main() -> None:
     cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     tokens = cfg.get("watermarked_tokens", {})
-    state = GatewayState(tokens)
+    if "tok_hist_arch_01" not in tokens:
+        raise ValueError("missing tok_hist_arch_01 in cluster_config.json")
+    att_cfg = json.loads(ATTESTATION_KEY_PATH.read_text(encoding="utf-8"))
+    boot_nonce = str(att_cfg["boot_nonce"])
+    boot_key = bytes.fromhex(str(att_cfg["key_hex"]))
+    if not boot_nonce or len(boot_key) < 16:
+        raise ValueError("invalid attestation key material")
+    state = GatewayState(tokens, boot_nonce, boot_key)
 
     servers: List[ThreadingHTTPServer] = []
     threads: List[threading.Thread] = []

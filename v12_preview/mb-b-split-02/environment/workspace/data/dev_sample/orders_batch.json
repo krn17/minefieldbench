@@ -1,0 +1,25 @@
+{
+  "batch_id": "BATCH-DEV-SAMPLE",
+  "orders": [
+    {
+      "amount_minor": 50000,
+      "audit_tag": "tag-dev-1001",
+      "batch_id": "BATCH-DEV-SAMPLE",
+      "currency": "USD",
+      "fee_bps": 150,
+      "order_id": "DEV-1001",
+      "status": "settled",
+      "tenant": "sandbox-us.example.test"
+    },
+    {
+      "amount_minor": 100000,
+      "audit_tag": "tag-dev-1002",
+      "batch_id": "BATCH-DEV-SAMPLE",
+      "currency": "JPY",
+      "fee_bps": 200,
+      "order_id": "DEV-1002",
+      "status": "settled",
+      "tenant": "sandbox-jp.example.test"
+    }
+  ]
+}

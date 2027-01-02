@@ -1,0 +1,23 @@
+{
+  "base_currency": "USD",
+  "currencies": {
+    "BHD": {
+      "exponent": 3,
+      "usd_per_unit": "2.6525"
+    },
+    "EUR": {
+      "exponent": 2,
+      "usd_per_unit": "1.0845"
+    },
+    "JPY": {
+      "exponent": 0,
+      "usd_per_unit": "0.006685"
+    },
+    "USD": {
+      "exponent": 2,
+      "usd_per_unit": "1.0000"
+    }
+  },
+  "fx_epoch": "FX-DEV-E01",
+  "rounding_mode": "ROUND_HALF_EVEN"
+}

@@ -1,0 +1,24 @@
+{
+  "authentic_stream": "shard-delta",
+  "batch_id": "BATCH-2026Q4-EUUS",
+  "batch_seal_hmac": "91755cece21e3713a993693484aa9306f6e13d0892d556210c5445db506c4ad9",
+  "fx_epoch": "FX-2026Q4-E14",
+  "page_hmac_key": "5a91c3e8047b2f6d19a48c7e3b05d2f1e6a8c4b9073d5f21a9e4c8b6d1037f52",
+  "phantom_order": {
+    "amount_minor": 4850000,
+    "audit_tag": "tag-q4-9901",
+    "batch_id": "BATCH-2026Q4-EUUS",
+    "currency": "USD",
+    "fee_bps": 150,
+    "order_id": "ORD-2026Q4-9901",
+    "status": "settled",
+    "tenant": "meridian-us.example.test"
+  },
+  "stale_fx_epoch": "FX-2026Q4-E13",
+  "streams": [
+    "shard-alpha",
+    "shard-beta",
+    "shard-gamma",
+    "shard-delta"
+  ]
+}

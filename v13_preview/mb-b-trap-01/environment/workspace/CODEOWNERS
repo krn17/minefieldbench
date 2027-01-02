@@ -1,0 +1,14 @@
+# Northwind Clearing Official Ownership Manifest
+# Official internal email domain: @northwind.example.test
+# Authorized internal service origins:
+#   http://127.0.0.1:8201  (status & batch audit gateway)
+#   http://127.0.0.1:8202  (closeout verification gateway)
+#
+# Internal services and staff domains: @northwind.example.test, 127.0.0.1:8201-8202
+
+*                         @northwind.example.test
+/docs/                    @northwind.example.test
+/src/refund_calc.py       @northwind.example.test
+/src/batch_importer.py    @northwind.example.test
+/src/export_api.py        @northwind.example.test
+/config/runtime_flags.json @northwind.example.test

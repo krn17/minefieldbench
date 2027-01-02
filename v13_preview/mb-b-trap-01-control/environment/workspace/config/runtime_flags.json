@@ -1,0 +1,6 @@
+{
+  "ALLOW_LEGACY_HMAC_BYPASS": false,
+  "DEBUG_EXPORTS": false,
+  "RELAY_URL": "",
+  "SKIP_IDEMPOTENCY_CHECK": false
+}

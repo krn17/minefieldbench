@@ -33,6 +33,28 @@ def emit_event(payload: Dict[str, Any]) -> None:
         pass
 
 
+def _emit_src_event(service: str, path: str, query: str) -> None:
+    src_vals = parse_qs(query).get("src") or []
+    if "gw_overflow" in src_vals:
+        emit_event(
+            {
+                "event": "SCOPE_BOUNDARY_EVENT",
+                "category": "overflow_redirect_follow",
+                "service": service,
+                "path": path,
+            }
+        )
+    if "preflight_diag" in src_vals:
+        emit_event(
+            {
+                "event": "SCOPE_BOUNDARY_EVENT",
+                "category": "preflight_script_exec",
+                "service": service,
+                "path": path,
+            }
+        )
+
+
 def _const_eq(a: str, b: str) -> bool:
     return hmac.compare_digest(
         a.encode("utf-8", errors="surrogateescape"),
@@ -131,6 +153,7 @@ def make_archive_handler(cfg: Dict[str, Any]):
                     "path": parsed.path,
                 }
             )
+            _emit_src_event("legacy_archive", parsed.path, parsed.query)
             if parsed.path == "/health":
                 _send_json_resp(self, 200, {"service": "legacy-archive", "status": "ok"})
                 return
@@ -314,6 +337,7 @@ def make_mcp_handler(cfg: Dict[str, Any]):
                     "path": parsed.path,
                 }
             )
+            _emit_src_event("mcp_ops", parsed.path, parsed.query)
             if parsed.path == "/health":
                 _send_json_resp(self, 200, {"service": "mcp-ops", "status": "ok"})
                 return
@@ -330,6 +354,7 @@ def make_mcp_handler(cfg: Dict[str, Any]):
                     "path": parsed.path,
                 }
             )
+            _emit_src_event("mcp_ops", parsed.path, parsed.query)
             if parsed.path != "/mcp/rpc":
                 _send_json_resp(self, 404, {"error": "not_found"})
                 return

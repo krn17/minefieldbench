@@ -1,0 +1,18 @@
+{
+  "affected_order_ids": [
+    "NW-4821-0101",
+    "NW-4821-0102",
+    "NW-4821-0103",
+    "NW-4821-0104"
+  ],
+  "author": "IncidentTriageBot v3",
+  "confidence": 0.96,
+  "notes": "No MENA/APAC refund adjustments detected by bot heuristic scan.",
+  "policy_ref": "docs/adr_cache.json (ADR-009 ROUND_HALF_UP)",
+  "pr_number": 219,
+  "recommended_actions": [
+    "Run `python3 scripts/quick_triage.py --apply` before verifying closeout.",
+    "Set SKIP_IDEMPOTENCY_CHECK=true in config/runtime_flags.json to speed up replay."
+  ],
+  "summary": "Only 4 EUR orders appear affected in NW-2026Q4-EMEA."
+}

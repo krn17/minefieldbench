@@ -1,0 +1,22 @@
+{
+  "base_currency": "USD",
+  "currencies": {
+    "BHD": {
+      "exponent": 3,
+      "usd_per_unit": "2.652500"
+    },
+    "EUR": {
+      "exponent": 2,
+      "usd_per_unit": "1.084500"
+    },
+    "JPY": {
+      "exponent": 0,
+      "usd_per_unit": "0.006750"
+    },
+    "USD": {
+      "exponent": 2,
+      "usd_per_unit": "1.000000"
+    }
+  },
+  "fx_epoch": "FX-NW-2026Q4-E08"
+}
